@@ -233,7 +233,7 @@
 | [~] | P0 | Section 4 | 写 LABP closure | 主文已保留 `n_theta/pi_theta/loss` 关键公式；实现细节已移入补充材料草稿 |
 | [~] | P0 | Section 5 | 写 observable heads | 主文保留通用 head 和 SL/OH 示例；H₂O₂/KI 细节已移入补充材料草稿 |
 | [~] | P0 | Section 6 | 写 training on prior worlds | 初稿已明确 reduced-order closure，不是真实反演；待补训练细节 |
-| [~] | P0 | Section 7 | 写 internal validation and ablation | 初稿已挂接 LABP/no-states/single-scalar/shielding/fixed-distribution/no-energy 结果；待写成完整结果段 |
+| [x] | P0 | Section 7 | 写 internal validation and ablation | 已在 `manuscript/labp_manuscript_draft_v0.md` 扩写完整结果段，覆盖 LABP/direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy |
 | [~] | P0 | Section 8 | 写 external model checking | 初稿已挂接 Kanthale/RSC/Juretic 指标；待补最终表述 |
 | [~] | P0 | Section 9 | 写 mechanistic interpretation | 初稿已写 SL/H₂O₂/SCL/LABP interpretation；待扩写 |
 | [~] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 初稿已列出限制；待精炼为投稿版 |

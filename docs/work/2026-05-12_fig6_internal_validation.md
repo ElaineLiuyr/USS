@@ -50,5 +50,5 @@
 
 ## 下一步
 
-- 将 Figure 6 结果写入 manuscript Section 7。
+- Figure 6 结果已写入 manuscript 内部验证结果段。
 - 后续如需要，可把 formal threshold constraint 加入同一内部验证框架。

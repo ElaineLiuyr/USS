@@ -80,14 +80,14 @@
 
 推荐顺序：
 
-1. 将 Figure 6 总图和 `internal_validation_summary_table.md` 写入 Section 7。
-2. 做 formal threshold constraint，或将其明确放入下一版模型。
-3. 决定 freely learned states / RTD / high-fidelity correction 是否作为 P1 消融继续做，还是放入 limitations / future work。
+1. 做 formal threshold constraint，或将其明确放入下一版模型。
+2. 决定 freely learned states / RTD / high-fidelity correction 是否作为 P1 消融继续做，还是放入 limitations / future work。
+3. 继续扩写 Section 8 external model checking。
 
 最建议立即执行的任务：
 
-**写 Section 7 internal validation and ablation。**
+**formal threshold constraint 或 Section 8 external model checking 写作。**
 
 原因：
-- Figure 6 总图已经包含 baseline、latent reconstruction、shielding、fixed distribution 和 no-energy。
-- 现在需要把结果写成论文判断，而不是继续堆新图。
+- Figure 6 总图和 Section 7 结果段已经闭合。
+- 下一步应在补物理约束和推进文稿之间二选一，避免继续堆不进入论文主线的实验。
