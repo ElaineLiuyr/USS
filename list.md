@@ -184,12 +184,12 @@
 | [x] | P0 | 做 no shielding 消融 | `data/virtual_worlds/population_prior_v1_no_shielding/`；`results/ablations/mechanism_v1/` | 高 attenuation/high pressure 子集关闭 shielding 后 OH/H2O2/KI median log10 shift 约 0.24-0.31，SL shift 约 0.30-0.36 |
 | [x] | P0 | 做 no energy constraint 消融 | `results/ablations/no_energy/` | 19.17% worlds 触发 budget cap；no-energy 在 active rows 中使 SL/OH/H₂O₂ median log10 shift 分别约 0.623/0.623/0.549；v1 统一缩放不改变 state fractions |
 | [x] | P0 | 做 formal threshold constraint diagnostic | `results/ablations/threshold_constraint/`；`figures/draft/threshold_constraint_diagnostic_v1.png` | 阈值门控使 s2/s3/s4 全局 fraction 分别下降 0.063/0.050/0.0006；threshold-active rows 中 SL/OH/H₂O₂/KI median log10 shift 为 -0.449/-0.102/-0.022/-0.004 |
-| [ ] | P1 | 做 freely learned states 消融 | `results/ablations/free_states/` | 对比 physics-defined states 的泛化和可解释性 |
-| [ ] | P1 | 做 no high-fidelity correction 消融 | `results/ablations/no_hf_correction/` | 检查 OH/H₂O₂ optimum 是否偏移 |
-| [ ] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | 检查 Juretic flow 趋势是否变差 |
+| [x] | P1 | 做 freely learned states 消融 | `results/ablations/free_states/` | 自由 5-component NMF 可重构 observable（scaled-log RMSE 0.0006），但对 physics states 对齐弱：median cosine 0.621、state-weight MAE 0.237、ARI 0.036 |
+| [x] | P1 | 完成 no high-fidelity correction 适用性审计 | `results/ablations/no_hf_correction/` | v1 中无 high-fidelity correction artifact；该项不能作为配对消融运行，应作为当前 low-fidelity/proxy 限制而非结果主张 |
+| [x] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | Juretic Fig. 6 同振幅配对 24 个；RTD strict accuracy 1.000，no-RTD strict accuracy 0.000（tie-aware 0.500） |
 | [x] | P0 | 汇总内部验证图 | `figures/draft/Fig6_internal_validation_ablation_v3.*`；`results/figures/fig6_internal_validation_ablation_v3/internal_validation_summary_table.*` | 已把 direct/tree/single-bubble baselines、no-shielding、fixed-distribution、no-energy 和 threshold gate 汇入 Figure 6 v3 与内部验证总表 |
 
-当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。CatBoost/tree baseline 与 head sensitivity 已完成，详见 `docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md`。energy budget diagnostic / no-energy ablation 已完成，详见 `docs/work/2026-05-12_energy_budget_no_energy_ablation.md`。formal threshold constraint 已完成，详见 `docs/work/2026-05-12_formal_threshold_constraint.md`。Figure 6 v3 内部验证总图与总表已纳入 threshold gate，详见 `docs/work/2026-05-12_fig6_internal_validation.md`。投稿前内部验证剩余主缺口转为 P1 的 freely learned states / RTD / high-fidelity 相关消融。
+当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。CatBoost/tree baseline 与 head sensitivity 已完成，详见 `docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md`。energy budget diagnostic / no-energy ablation 已完成，详见 `docs/work/2026-05-12_energy_budget_no_energy_ablation.md`。formal threshold constraint 已完成，详见 `docs/work/2026-05-12_formal_threshold_constraint.md`。Figure 6 v3 内部验证总图与总表已纳入 threshold gate，详见 `docs/work/2026-05-12_fig6_internal_validation.md`。P1 的 free states / no-RTD / no-HF 适用性诊断已补齐，详见 `docs/work/2026-05-12_internal_validation_p1_completion.md`。
 
 ⸻
 

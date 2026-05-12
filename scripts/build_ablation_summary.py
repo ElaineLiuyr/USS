@@ -24,11 +24,26 @@ def main() -> None:
     radius_response = pd.read_csv(ROOT / "results/ablations/mechanism_v1/radius_frequency_response.csv")
     no_energy = pd.read_csv(ROOT / "results/ablations/no_energy/paired_macro_metrics.csv").iloc[0]
     threshold = pd.read_csv(ROOT / "results/ablations/threshold_constraint/paired_macro_metrics.csv").iloc[0]
+    free_states = pd.read_csv(ROOT / "results/ablations/free_states/summary_metrics.csv").iloc[0]
+    no_rtd = pd.read_csv(ROOT / "results/ablations/no_rtd/no_rtd_metrics.csv")
+    no_hf = pd.read_csv(ROOT / "results/ablations/no_hf_correction/status.csv").iloc[0]
     head_stability = pd.read_csv(ROOT / "results/observables/head_sensitivity/dominant_state_stability.csv")
     head_corr = pd.read_csv(ROOT / "results/observables/head_sensitivity/correlation_distance_summary.csv").iloc[0]
     head_shift = pd.read_csv(ROOT / "results/observables/head_sensitivity/observable_shift_summary.csv")
 
-    claim_table = build_claim_table(fig6, mechanism, no_shield, radius_response, no_energy, threshold, head_stability, head_corr)
+    claim_table = build_claim_table(
+        fig6,
+        mechanism,
+        no_shield,
+        radius_response,
+        no_energy,
+        threshold,
+        free_states,
+        no_rtd,
+        no_hf,
+        head_stability,
+        head_corr,
+    )
     claim_table.to_csv(OUTDIR / "summary.csv", index=False)
 
     summary_md = render_summary_markdown(claim_table, fig6, head_stability, head_corr, head_shift)
@@ -53,6 +68,9 @@ def build_claim_table(
     radius_response: pd.DataFrame,
     no_energy: pd.Series,
     threshold: pd.Series,
+    free_states: pd.Series,
+    no_rtd: pd.DataFrame,
+    no_hf: pd.Series,
     head_stability: pd.DataFrame,
     head_corr: pd.Series,
 ) -> pd.DataFrame:
@@ -66,6 +84,7 @@ def build_claim_table(
         .rename("median_radius_frequency_slope")
     )
     stability = head_stability.set_index("observable")["dominant_match_fraction"]
+    no_rtd_lookup = no_rtd.set_index("metric")["value"].astype(float)
 
     rows = [
         {
@@ -170,6 +189,45 @@ def build_claim_table(
             "status": "supports sensitivity claim",
         },
         {
+            "claim": "Freely learned state labels are not automatically interpretable",
+            "evidence": (
+                "Free five-component NMF reconstructs scaled log observables with median RMSE "
+                f"{free_states['median_reconstruction_rmse_scaled_log_observables']:.4f}, but median "
+                f"component-physics cosine is {free_states['median_mean_component_to_physics_cosine']:.3f}, "
+                f"state-weight MAE after matching is {free_states['median_state_weight_mae_after_matching']:.3f}, "
+                f"ARI vs physics-dominant states is {free_states['median_ari_vs_physics_dominant_state']:.3f}, "
+                f"and pairwise free-label ARI is {free_states['median_pairwise_free_label_ari']:.3f}."
+            ),
+            "interpretation": "Observable reconstruction alone does not identify state-resolved bubble mechanisms without a physics-defined state prior.",
+            "source": "results/ablations/free_states",
+            "status": "supports physics-defined state prior",
+        },
+        {
+            "claim": "Residence/RTD information is required for Juretic flow OH ordering",
+            "evidence": (
+                f"Same-amplitude Juretic Fig. 6 pairs: {int(no_rtd_lookup['same_amplitude_pair_count'])}; "
+                f"RTD strict ordering accuracy {no_rtd_lookup['rtd_same_amplitude_strict_accuracy']:.3f}; "
+                f"no-RTD strict accuracy {no_rtd_lookup['no_rtd_same_amplitude_strict_accuracy']:.3f} "
+                f"(tie-aware {no_rtd_lookup['no_rtd_same_amplitude_tie_aware_score']:.3f}); "
+                f"Spearman amplitude-only vs OH {no_rtd_lookup['spearman_no_rtd_amplitude_only_vs_OH']:.3f} "
+                f"versus residence proxy {no_rtd_lookup['spearman_rtd_residence_only_vs_OH']:.3f}."
+            ),
+            "interpretation": "An amplitude-only flow head cannot distinguish lower-flow/higher-residence OH enhancement.",
+            "source": "results/ablations/no_rtd",
+            "status": "supports RTD/proxy flow head",
+        },
+        {
+            "claim": "No high-fidelity correction ablation is not yet a paired v1 test",
+            "evidence": (
+                f"HF artifact count {int(no_hf['high_fidelity_artifact_count'])}; "
+                f"status {no_hf['status']}; can measure OH/H2O2 optimum shift = "
+                f"{bool(no_hf['can_measure_oh_h2o2_optimum_shift'])}."
+            ),
+            "interpretation": "Current v1 results should be described as low-fidelity/proxy based; high-fidelity correction remains a future work package.",
+            "source": "results/ablations/no_hf_correction",
+            "status": "required limitation",
+        },
+        {
             "claim": "Current evidence is simulation-trained and literature-checked, not a true-population recovery",
             "evidence": "Virtual-world ablations are controlled paired diagnostics; literature data are held out for external model checks.",
             "interpretation": "Claims should remain about an interpretable reduced-order closure, not uniquely recovered real bubble populations.",
@@ -192,6 +250,7 @@ def render_summary_markdown(
             "# Internal Validation and Ablation Evidence Summary",
             "",
             "This file consolidates the internal validation evidence used to support the LABP mechanism claims. It is generated from the existing Figure 6 v3 summary table, paired mechanism ablations, energy/threshold diagnostics, and observable-head sensitivity outputs.",
+            "It also includes P1 interpretability/applicability diagnostics for freely learned states, no-RTD flow OH, and high-fidelity correction status.",
             "",
             "## Claim-Evidence Table",
             "",
