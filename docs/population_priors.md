@@ -35,6 +35,8 @@ Pa_eff(x) = Pa0(x) exp[-a_u C(x)]
 
 where `a_u` is the sampled attenuation strength and `C(x)` is a normalized cumulative density proxy along the propagation coordinate.
 
+`a_u` is treated as a bounded nuisance/sensitivity parameter over the sampled virtual worlds. It is not calibrated to a measured acoustic absorption coefficient. The paired full/no-shielding sensitivity check is reported in `results/acoustics/attenuation_sensitivity.md`.
+
 ## Nuclei Priors
 
 Each nuclei mode is represented as a three-component lognormal mixture relative to the Minnaert radius:

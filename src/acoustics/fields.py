@@ -31,7 +31,13 @@ def apply_mean_field_attenuation(
     attenuation_strength: float,
     density_proxy: np.ndarray,
 ) -> np.ndarray:
-    """Apply a simple path-integrated cavitation attenuation model."""
+    """Apply bounded mean-field shielding to an idealized pressure field.
+
+    `attenuation_strength` is a sampled nuisance/sensitivity parameter used to
+    test how cavitation shielding could limit local effective pressure. It is
+    dimensionless in this reduced-order closure and should not be interpreted as
+    a calibrated acoustic absorption coefficient for a specific reactor.
+    """
 
     pa0 = pressure_amplitude_Pa * points["pressure_shape"].to_numpy(dtype=float)
     if attenuation_strength <= 0:

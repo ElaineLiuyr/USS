@@ -1,0 +1,14 @@
+scope,observable,metric,value
+all_pressures,,paired_rows,2160.0
+pressure>=650000,,rows,720.0
+pressure>=650000,Pa_eff_max,strongest_bin_median_full_Pa_eff_over_nominal,0.4116242551374237
+pressure>=650000,Pa_eff_max,strongest_bin_median_no_shield_minus_full_log10,0.0402885741083816
+pressure>=650000,Y_SL,strongest_bin_median_no_shield_minus_full_log10,0.3648842532717822
+pressure>=650000,Y_OH,strongest_bin_median_no_shield_minus_full_log10,0.30614326749162046
+pressure>=650000,Y_H2O2,strongest_bin_median_no_shield_minus_full_log10,0.28387575432180157
+pressure>=650000,Y_KI,strongest_bin_median_no_shield_minus_full_log10,0.27715719785113535
+pressure>=650000,Pa_eff_max,spearman_attenuation_vs_no_shield_minus_full_shift,0.5812493208255931
+pressure>=650000,Y_SL,spearman_attenuation_vs_no_shield_minus_full_shift,0.22879532303624556
+pressure>=650000,Y_OH,spearman_attenuation_vs_no_shield_minus_full_shift,0.396015842365951
+pressure>=650000,Y_H2O2,spearman_attenuation_vs_no_shield_minus_full_shift,0.40166308117368693
+pressure>=650000,Y_KI,spearman_attenuation_vs_no_shield_minus_full_shift,0.3425027735249031

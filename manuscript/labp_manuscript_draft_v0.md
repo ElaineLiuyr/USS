@@ -91,7 +91,7 @@ where `h_r(x)` is the normalized pressure shape for reactor type `r`. Cavitation
 P_a^\mathrm{eff}(x_i)=P_a^0(x_i)\exp[-\lambda_u C_u(x_i)],
 ```
 
-where `lambda_u` is the attenuation-strength nuisance variable and `C_u(x_i)` is a normalized cumulative density proxy along the path coordinate. The effective local pressure `P_a^eff` was passed to the single-bubble response model.
+where `lambda_u` is the attenuation-strength nuisance variable and `C_u(x_i)` is a normalized cumulative density proxy along the path coordinate. `lambda_u` was treated as a bounded sensitivity parameter over the population-prior ensemble, not as a calibrated acoustic absorption coefficient. The effective local pressure `P_a^eff` was passed to the single-bubble response model.
 
 ### 2.3 Single-bubble response and activity-state priors
 

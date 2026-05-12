@@ -53,6 +53,8 @@ C_u(x_i)=
 
 The no-shielding ablation sets `lambda_u=0`.
 
+The attenuation strength `lambda_u` is a bounded nuisance/sensitivity parameter in the virtual-world ensemble, not a calibrated acoustic absorption coefficient. The standalone attenuation sensitivity check pairs full and no-shielding worlds over `0 <= lambda_u <= 1.5` and reports effective-pressure and observable shifts.
+
 ## S3. Population-Prior Worlds
 
 The Minnaert radius proxy is

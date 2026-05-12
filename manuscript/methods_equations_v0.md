@@ -46,7 +46,7 @@ C_u(x_i)
 }.
 ```
 
-Here `lambda_u` is the attenuation-strength nuisance variable, `ell_i` is the path coordinate, `w_j` is the spatial quadrature weight and `rho_u^proxy` is a cheap local density proxy computed from the population prior before attenuation.
+Here `lambda_u` is the attenuation-strength nuisance variable, `ell_i` is the path coordinate, `w_j` is the spatial quadrature weight and `rho_u^proxy` is a cheap local density proxy computed from the population prior before attenuation. `lambda_u` is used as a bounded sensitivity parameter and is not interpreted as a calibrated reactor attenuation coefficient.
 
 ## 3. Population-Prior Worlds
 

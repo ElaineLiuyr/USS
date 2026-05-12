@@ -62,3 +62,4 @@
 | 2026-05-12 | 重构 observable heads | 已将 SL、OH/TA batch、H₂O₂ 和 KI/I₃⁻ heads 拆成可配置函数；默认输出与旧实现行为等价 | [observable_heads_refactor](docs/work/2026-05-12_observable_heads_refactor.md) |
 | 2026-05-12 | 实现 OH/TA flow RTD head | 已新增 reduced-order RTD 积分 head；Juretic Fig. 6 检查 Spearman(RTD head, OH)=0.960，same-amplitude strict accuracy=1.000 | [oh_flow_rtd_head](docs/work/2026-05-12_oh_flow_rtd_head.md) |
 | 2026-05-12 | 完成 shielding sanity 检查 | full/no-shielding paired worlds 显示高 attenuation/high pressure 下 no-shielding 系统性抬高 SL/OH/H₂O₂/KI，支持 shielding limiting effect | [shielding_sanity](docs/work/2026-05-12_shielding_sanity.md) |
+| 2026-05-12 | 完成 mean-field attenuation sensitivity 收口 | attenuation strength 已定位为 bounded nuisance/sensitivity proxy；最强 attenuation bin 中 no-shielding 对 SL/OH/H₂O₂/KI median log10 shift 为 0.365/0.306/0.284/0.277 | [attenuation_sensitivity](docs/work/2026-05-12_attenuation_sensitivity.md) |

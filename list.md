@@ -118,7 +118,7 @@
 | [x] | P0 | 实现 uniform pressure reactor | `src/acoustics/fields.py` | smoke test 中已输出空间点上的 `Pa0(x)` |
 | [x] | P0 | 实现 standing-wave reactor | `src/acoustics/fields.py` | smoke test 中已输出 idealized standing-wave `Pa0(x)` |
 | [x] | P0 | 实现 horn near-field reactor | `src/acoustics/fields.py` | 已实现 idealized near-field representation，不是校准 horn 仿真 |
-| [~] | P0 | 实现 mean-field attenuation | `src/acoustics/fields.py` | v0 path-integrated attenuation 已用于 smoke test；仍需物理参数校准 |
+| [x] | P0 | 实现 mean-field attenuation | `src/acoustics/fields.py`；`results/acoustics/attenuation_sensitivity.md` | 已实现 path-integrated mean-field attenuation，并完成 bounded sensitivity proxy 分析；`attenuation_strength` 明确为 nuisance/sensitivity parameter，不作为已校准声衰减系数 |
 | [x] | P0 | 实现 energy budget constraint | `src/constraints/energy.py` | 已在 virtual worlds 中加入 absorbed/available energy proxy；超预算时统一缩放 `n_density_m3_m`，当前为诊断性约束而非校准功率平衡 |
 | [x] | P0 | 实现 cavitation threshold constraint | `src/constraints/threshold.py`；`results/ablations/threshold_constraint/` | 已实现 Minnaert-aware soft gate；低于 `P_th(R0,f)` 时选择性惩罚 s2-s4，state-fraction MAE 0.049、radius-state MAE 0.0041 |
 | [ ] | P1 | 实现空间平滑约束 | `src/constraints/smoothness.*` | standing-wave 与 horn 可设置不同权重 |
