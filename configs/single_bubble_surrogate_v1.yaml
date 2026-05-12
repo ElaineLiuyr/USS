@@ -1,0 +1,113 @@
+run:
+  name: single_bubble_surrogate_v1
+  seed: 20260602
+
+source:
+  low_fidelity_csv: data/single_bubble/dataset_v1_100k_low_fidelity.csv
+
+dataset:
+  output_dir: data/single_bubble/surrogate_v1
+  valid_only_regression: true
+  input_features:
+    - log10_frequency_Hz
+    - pressure_MPa
+    - log10_R0_m
+    - temperature_K
+    - log10_viscosity_Pa_s
+    - surface_tension_N_m
+    - gas_saturation
+    - log10_R0_over_minnaert
+    - pressure_over_static
+    - mechanical_index_proxy
+  target_features:
+    - Rmax_over_R0
+    - Rmin_over_R0
+    - Tmax_K
+    - max_wall_velocity_m_s
+    - collapse_severity
+    - E_abs_proxy_J
+    - Phi_OH_low
+    - Phi_H2O2_low
+    - Phi_H2O2_bubble_low
+    - Phi_H2O2_recomb_low
+    - Phi_SL_low
+    - Phi_interface_low
+    - Phi_red_low
+    - Phi_consume_low
+    - Phi_collapse_work_low
+  log10_target_eps:
+    default: 1.0e-80
+    Rmax_over_R0: 1.0e-12
+    Rmin_over_R0: 1.0e-12
+    Tmax_K: 1.0e-12
+    max_wall_velocity_m_s: 1.0e-12
+    collapse_severity: 1.0e-12
+    E_abs_proxy_J: 1.0e-30
+  sample_weighting:
+    enabled: true
+    state_weights:
+      s0_low_activity: 0.75
+      s1_interfacial_ros: 1.0
+      s2_radical_producing: 1.8
+      s3_sl_active: 1.8
+      s4_over_hot_consuming: 6.0
+    tmax_multipliers:
+      - threshold_K: 2000.0
+        multiplier: 1.2
+      - threshold_K: 3000.0
+        multiplier: 1.5
+      - threshold_K: 4500.0
+        multiplier: 2.0
+    collapse_work_multipliers:
+      - threshold: 3.0e-5
+        multiplier: 1.2
+      - threshold: 1.0e-4
+        multiplier: 1.5
+    normalize_mean: true
+
+training:
+  batch_size: 1024
+  epochs: 40
+  patience: 8
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-5
+  loss: mse
+  target_weights:
+    default: 1.0
+    Phi_SL_low: 2.5
+    Phi_collapse_work_low: 4.0
+    Phi_H2O2_recomb_low: 1.5
+    Phi_OH_low: 1.25
+  device: auto
+  num_workers: 2
+
+failure_classifier:
+  batch_size: 2048
+  epochs: 100
+  patience: 15
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-4
+  hidden_dims: [128, 128, 64]
+  dropout: 0.10
+  device: auto
+  num_workers: 2
+  threshold_metric: f2
+
+models:
+  mlp:
+    hidden_dims: [256, 256, 128]
+    dropout: 0.05
+  fourier_mlp:
+    fourier_features: 64
+    fourier_scale: 1.0
+    hidden_dims: [256, 256, 128]
+    dropout: 0.05
+  moe_mlp:
+    num_experts: 4
+    gate_hidden_dims: [128]
+    hidden_dims: [192, 192, 96]
+    dropout: 0.05
+
+outputs:
+  model_dir: models/single_bubble_surrogate
+  results_dir: results/surrogate

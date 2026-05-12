@@ -1,0 +1,4 @@
+model,corr_frobenius_distance_to_full,corr_mean_abs_error_to_full
+full,0.0,0.0
+no_shielding,0.09804567100509548,0.017157464306765124
+fixed_distribution,0.17695738633531435,0.03527405769839054

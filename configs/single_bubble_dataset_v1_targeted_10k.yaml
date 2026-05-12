@@ -1,0 +1,54 @@
+inherits: configs/base.yaml
+
+run:
+  name: single_bubble_dataset_v1_targeted_10k
+  seed: 20260521
+  preview_sample_count: 10000
+
+dataset:
+  output_sampling_preview: data/single_bubble/dataset_v1_targeted_sampling_preview_10k.csv
+  output_low_fidelity_preview: data/single_bubble/dataset_v1_targeted_low_fidelity_preview_10k.csv
+  output_summary_preview: results/single_bubble/dataset_v1_targeted_preview_summary.csv
+
+sampling:
+  strata:
+    radical_window_targeted:
+      sampling_type: lhs
+      count: 5000
+      frequency_Hz_range: [250000.0, 1800000.0]
+      pressure_Pa_range: [180000.0, 850000.0]
+      R0_m_range: [1.5e-6, 1.5e-5]
+    overhot_edge_targeted:
+      sampling_type: lhs
+      count: 3000
+      frequency_Hz_range: [50000.0, 400000.0]
+      pressure_Pa_range: [200000.0, 950000.0]
+      R0_m_range: [5.0e-6, 3.0e-5]
+    overhot_resonance_targeted:
+      sampling_type: threshold_boundary
+      count: 2000
+      frequency_Hz_range: [50000.0, 400000.0]
+      pressure_Pa_range: [200000.0, 950000.0]
+      radius_factor_range_around_minnaert: [0.25, 1.2]
+      R0_clip_range: [5.0e-6, 3.0e-5]
+  split_fractions:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+solver:
+  backend: cpu_scipy_parallel
+  workers: 12
+  cycles: 4
+  points_per_cycle: 60
+  cycles_to_analyze: 3
+  chunk_size: 6
+  mp_start_method: fork
+  method: DOP853
+  rtol: 1.0e-6
+  atol: 1.0e-9
+  max_step_period_fraction: 0.0333333333
+
+outputs:
+  append_state_priors: true
+  solver_backend_label: scipy_cpu_targeted

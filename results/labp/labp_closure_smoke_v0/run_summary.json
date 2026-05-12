@@ -1,0 +1,8 @@
+{
+  "run_name": "labp_closure_smoke_v0",
+  "device": "cuda",
+  "best_epoch": 29,
+  "best_val_loss": 0.43129613995552063,
+  "checkpoint": "models/labp_closure/labp_closure_smoke_v0.pt",
+  "figure": "figures/draft/labp_closure_smoke_v0_predictions.png"
+}

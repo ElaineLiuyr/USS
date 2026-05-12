@@ -1,0 +1,278 @@
+"""Prepare virtual-world data for the LABP closure smoke test."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default="configs/labp_closure_smoke.yaml")
+    args = parser.parse_args()
+
+    cfg = _load_yaml(ROOT / args.config)
+    seed = int(cfg["run"]["seed"])
+    random.seed(seed)
+    rng = np.random.default_rng(seed)
+
+    macro = pd.read_csv(ROOT / cfg["inputs"]["macro_csv"])
+    states = pd.read_csv(ROOT / cfg["inputs"]["state_csv"])
+    radius_states = None
+    if cfg["inputs"].get("radius_state_csv"):
+        radius_states = pd.read_csv(ROOT / cfg["inputs"]["radius_state_csv"])
+    state_order = list(cfg["data"]["state_order"])
+    observable_targets = list(cfg["data"]["observable_targets"])
+
+    data = _merge_state_targets(macro, states, state_order)
+    radius_target, radius_target_names, radius_bins = _radius_state_targets(
+        data,
+        radius_states,
+        state_order,
+    )
+    data = _add_engineered_features(data)
+    feature_frame, input_features = _build_feature_frame(data, cfg)
+
+    splits = _split_worlds(data, cfg, rng)
+    outdir = ROOT / cfg["outputs"]["dataset_dir"]
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    train_idx = splits["train"]
+    x_mean = feature_frame.iloc[train_idx].mean(axis=0).to_numpy(dtype=np.float64)
+    x_std = feature_frame.iloc[train_idx].std(axis=0, ddof=0).replace(0.0, 1.0).to_numpy(dtype=np.float64)
+
+    eps = float(cfg["data"]["log_epsilon"])
+    y_raw = data[observable_targets].to_numpy(dtype=np.float64)
+    floors = _observable_log_floors(data, observable_targets, cfg, eps)
+    y_for_log = np.maximum(y_raw, floors.reshape(1, -1))
+    y_log = np.log10(y_for_log)
+    y_mean = y_log[train_idx].mean(axis=0)
+    y_std = y_log[train_idx].std(axis=0, ddof=0)
+    y_std[y_std == 0.0] = 1.0
+
+    state_target = data[state_order].to_numpy(dtype=np.float64)
+    state_target = state_target / np.clip(state_target.sum(axis=1, keepdims=True), 1.0e-30, None)
+    radius_state_target = radius_target.to_numpy(dtype=np.float64) if radius_target is not None else None
+
+    split_rows = []
+    for split_name, indices in splits.items():
+        x = (feature_frame.iloc[indices].to_numpy(dtype=np.float64) - x_mean) / x_std
+        y_std_values = (y_log[indices] - y_mean) / y_std
+        np.savez_compressed(
+            outdir / f"{split_name}.npz",
+            X=x.astype(np.float32),
+            y_obs=y_std_values.astype(np.float32),
+            y_obs_log10=y_log[indices].astype(np.float32),
+            y_obs_raw=y_raw[indices].astype(np.float32),
+            y_obs_log10_floor=floors.astype(np.float32),
+            y_state=state_target[indices].astype(np.float32),
+            y_radius_state=(
+                radius_state_target[indices].astype(np.float32)
+                if radius_state_target is not None
+                else np.empty((len(indices), 0), dtype=np.float32)
+            ),
+            world_id=data.iloc[indices]["world_id"].to_numpy(dtype=np.int64),
+        )
+        metadata_cols = [
+            "world_id",
+            "condition_id",
+            "reactor_type",
+            "frequency_Hz",
+            "pressure_Pa",
+            "nuclei_mode",
+            "number_density_m3",
+            "eta_ac",
+            "attenuation_strength",
+            "spatial_focus",
+            "fragmentation_strength",
+            "Pa_eff_mean",
+            "Pa_eff_max",
+            "failure_risk_weighted_mean",
+            "active_population_integral",
+        ]
+        data.iloc[indices][metadata_cols + observable_targets + state_order].to_csv(
+            outdir / f"{split_name}_metadata.csv",
+            index=False,
+        )
+        split_rows.append({"split": split_name, "rows": int(len(indices))})
+
+    transforms = {
+        "input_features": input_features,
+        "observable_targets": observable_targets,
+        "state_targets": state_order,
+        "radius_state_targets": radius_target_names,
+        "radius_bins": radius_bins,
+        "input_mean": x_mean.tolist(),
+        "input_std": x_std.tolist(),
+        "observable_log10_mean": y_mean.tolist(),
+        "observable_log10_std": y_std.tolist(),
+        "observable_log10_floor": floors.tolist(),
+        "observable_log_floor_mode": cfg["data"].get("log_floor_mode", "epsilon"),
+        "positive_floor_fraction": float(cfg["data"].get("positive_floor_fraction", 0.0)),
+        "log_epsilon": eps,
+        "source_macro_csv": cfg["inputs"]["macro_csv"],
+        "source_state_csv": cfg["inputs"]["state_csv"],
+    }
+    (outdir / "transforms.json").write_text(json.dumps(transforms, indent=2), encoding="utf-8")
+
+    summary = pd.DataFrame(split_rows)
+    summary["total_worlds"] = len(data)
+    summary.to_csv(outdir / "summary.csv", index=False)
+    feature_frame.to_csv(outdir / "feature_matrix_unstandardized.csv", index=False)
+    data[["world_id", "condition_id", "reactor_type", "frequency_Hz", "pressure_Pa", "nuclei_mode"]].to_csv(
+        outdir / "world_index.csv",
+        index=False,
+    )
+
+    print(f"Wrote {outdir}")
+    print(summary.to_string(index=False))
+    print(
+        f"features={len(input_features)} observables={len(observable_targets)} "
+        f"states={len(state_order)} radius_state_targets={len(radius_target_names)}"
+    )
+
+
+def _merge_state_targets(macro: pd.DataFrame, states: pd.DataFrame, state_order: list[str]) -> pd.DataFrame:
+    pop = states.pivot_table(
+        index="world_id",
+        columns="state",
+        values="population_contribution",
+        aggfunc="sum",
+        fill_value=0.0,
+    )
+    for state in state_order:
+        if state not in pop.columns:
+            pop[state] = 0.0
+    pop = pop[state_order]
+    fractions = pop.div(pop.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0)
+    fractions.columns = state_order
+    merged = macro.merge(fractions, left_on="world_id", right_index=True, how="inner")
+    if len(merged) != len(macro):
+        raise RuntimeError(f"State merge dropped rows: macro={len(macro)} merged={len(merged)}")
+    return merged.sort_values("world_id").reset_index(drop=True)
+
+
+def _radius_state_targets(
+    data: pd.DataFrame,
+    radius_states: pd.DataFrame | None,
+    state_order: list[str],
+) -> tuple[pd.DataFrame | None, list[str], list[dict]]:
+    if radius_states is None:
+        return None, [], []
+    bins = (
+        radius_states[["radius_bin", "radius_min_m", "radius_max_m", "radius_center_m"]]
+        .drop_duplicates()
+        .sort_values("radius_bin")
+    )
+    target_names = []
+    pieces = []
+    for _, bin_row in bins.iterrows():
+        bin_id = int(bin_row["radius_bin"])
+        for state in state_order:
+            name = f"bin{bin_id:02d}_{state}"
+            target_names.append(name)
+            subset = radius_states[
+                (radius_states["radius_bin"].astype(int) == bin_id)
+                & (radius_states["state"].astype(str) == state)
+            ][["world_id", "population_fraction"]].rename(columns={"population_fraction": name})
+            pieces.append(subset.set_index("world_id"))
+    target = pd.concat(pieces, axis=1).fillna(0.0)
+    target = data[["world_id"]].merge(target, left_on="world_id", right_index=True, how="left")[target_names]
+    target = target.fillna(0.0)
+    row_sum = target.sum(axis=1).replace(0.0, np.nan)
+    target = target.div(row_sum, axis=0).fillna(0.0)
+    bin_records = [
+        {
+            "radius_bin": int(row["radius_bin"]),
+            "radius_min_m": float(row["radius_min_m"]),
+            "radius_max_m": float(row["radius_max_m"]),
+            "radius_center_m": float(row["radius_center_m"]),
+        }
+        for _, row in bins.iterrows()
+    ]
+    return target, target_names, bin_records
+
+
+def _add_engineered_features(data: pd.DataFrame) -> pd.DataFrame:
+    data = data.copy()
+    data["log10_frequency_Hz"] = np.log10(data["frequency_Hz"].to_numpy(dtype=float))
+    data["pressure_MPa"] = data["pressure_Pa"].to_numpy(dtype=float) / 1.0e6
+    data["log10_number_density_m3"] = np.log10(data["number_density_m3"].to_numpy(dtype=float))
+    pressure = np.clip(data["pressure_Pa"].to_numpy(dtype=float), 1.0, None)
+    data["Pa_eff_mean_over_pressure"] = data["Pa_eff_mean"].to_numpy(dtype=float) / pressure
+    data["Pa_eff_max_over_pressure"] = data["Pa_eff_max"].to_numpy(dtype=float) / pressure
+    return data
+
+
+def _build_feature_frame(data: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, list[str]]:
+    numeric_features = list(cfg["data"]["numeric_features"])
+    categorical_cfg = dict(cfg["data"]["categorical_features"])
+    pieces = [data[numeric_features].astype(float).reset_index(drop=True)]
+    input_features = list(numeric_features)
+    for col, categories in categorical_cfg.items():
+        for category in categories:
+            feature_name = f"{col}={category}"
+            pieces.append((data[col].astype(str) == category).astype(float).rename(feature_name).reset_index(drop=True))
+            input_features.append(feature_name)
+    feature_frame = pd.concat(pieces, axis=1)
+    if not np.isfinite(feature_frame.to_numpy(dtype=float)).all():
+        raise RuntimeError("Non-finite values found in feature matrix")
+    return feature_frame, input_features
+
+
+def _observable_log_floors(
+    data: pd.DataFrame,
+    observable_targets: list[str],
+    cfg: dict,
+    eps: float,
+) -> np.ndarray:
+    mode = str(cfg["data"].get("log_floor_mode", "epsilon"))
+    if mode == "epsilon":
+        return np.full(len(observable_targets), eps, dtype=np.float64)
+    if mode != "positive_min_fraction":
+        raise ValueError(f"Unsupported log_floor_mode: {mode}")
+    fraction = float(cfg["data"].get("positive_floor_fraction", 0.1))
+    floors = []
+    for target in observable_targets:
+        values = data[target].to_numpy(dtype=np.float64)
+        positive = values[values > 0.0]
+        if len(positive) == 0:
+            floors.append(eps)
+        else:
+            floors.append(max(float(positive.min()) * fraction, eps))
+    return np.asarray(floors, dtype=np.float64)
+
+
+def _split_worlds(data: pd.DataFrame, cfg: dict, rng: np.random.Generator) -> dict[str, np.ndarray]:
+    rows = np.arange(len(data), dtype=int)
+    rng.shuffle(rows)
+    n = len(rows)
+    n_train = int(round(n * float(cfg["data"]["train_fraction"])))
+    n_val = int(round(n * float(cfg["data"]["val_fraction"])))
+    n_train = min(max(n_train, 1), n - 2)
+    n_val = min(max(n_val, 1), n - n_train - 1)
+    splits = {
+        "train": np.sort(rows[:n_train]),
+        "val": np.sort(rows[n_train : n_train + n_val]),
+        "test": np.sort(rows[n_train + n_val :]),
+    }
+    return splits
+
+
+def _load_yaml(path: Path) -> dict:
+    with path.open("r", encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+if __name__ == "__main__":
+    main()

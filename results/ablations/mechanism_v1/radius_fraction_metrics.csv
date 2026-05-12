@@ -1,0 +1,3 @@
+ablation,paired_cells,radius_state_fraction_mae,radius_state_fraction_rmse
+no_shielding,129600,0.002393549422776215,0.010346185916941928
+fixed_distribution,129600,0.017671282618845346,0.044936132764178995

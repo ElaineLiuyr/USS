@@ -1,0 +1,68 @@
+run:
+  name: labp_closure_v1_single_scalar
+  seed: 20260623
+
+inputs:
+  macro_csv: data/virtual_worlds/population_prior_v1_2k/macro_observables.csv
+  state_csv: data/virtual_worlds/population_prior_v1_2k/latent_state_decomposition.csv
+
+outputs:
+  dataset_dir: data/virtual_worlds/labp_closure_v1
+  results_dir: results/ablations/single_scalar_activity/labp_closure_v1
+  model_dir: models/labp_closure
+  figure: figures/draft/labp_closure_v1_single_scalar_predictions.png
+
+data:
+  log_epsilon: 1.0e-80
+  log_floor_mode: positive_min_fraction
+  positive_floor_fraction: 0.1
+  train_fraction: 0.70
+  val_fraction: 0.15
+  test_fraction: 0.15
+  state_order:
+    - s0_low_activity
+    - s1_interfacial_ros
+    - s2_radical_producing
+    - s3_sl_active
+    - s4_over_hot_consuming
+  observable_targets:
+    - Y_SL
+    - Y_OH
+    - Y_H2O2
+    - Y_KI
+  categorical_features:
+    reactor_type:
+      - uniform
+      - standing_wave
+      - horn_near_field
+    nuclei_mode:
+      - small_nuclei
+      - resonant
+      - broad_tail
+  numeric_features:
+    - log10_frequency_Hz
+    - pressure_MPa
+    - log10_number_density_m3
+    - eta_ac
+    - attenuation_strength
+    - spatial_focus
+    - fragmentation_strength
+    - Pa_eff_mean_over_pressure
+    - Pa_eff_max_over_pressure
+    - failure_risk_weighted_mean
+
+model:
+  mode: single_scalar_activity
+  hidden_dims: [192, 192, 96]
+  dropout: 0.05
+
+training:
+  device: auto
+  epochs: 800
+  batch_size: 128
+  learning_rate: 8.0e-4
+  weight_decay: 1.0e-4
+  patience: 120
+  state_loss_weight: 0.0
+  state_reverse_kl_weight: 0.0
+  num_workers: 0

@@ -1,0 +1,10 @@
+stratum,pi_phys_dominant_state,count,stratum_total,fraction_within_stratum
+overhot_focused_lhs,s0_low_activity,1259,2492,0.5052166934189406
+overhot_focused_lhs,s2_radical_producing,19,2492,0.007624398073836276
+overhot_focused_lhs,s3_sl_active,1214,2492,0.4871589085072231
+overhot_focused_resonance,s0_low_activity,711,1488,0.4778225806451613
+overhot_focused_resonance,s2_radical_producing,16,1488,0.010752688172043012
+overhot_focused_resonance,s3_sl_active,761,1488,0.5114247311827957
+overhot_hotspot_refine,s0_low_activity,503,995,0.5055276381909548
+overhot_hotspot_refine,s2_radical_producing,6,995,0.006030150753768844
+overhot_hotspot_refine,s3_sl_active,486,995,0.4884422110552764

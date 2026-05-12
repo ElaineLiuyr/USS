@@ -1,0 +1,8 @@
+{
+  "run_name": "surrogate_v1_mlp_baseline",
+  "model_type": "mlp",
+  "device": "cuda",
+  "best_epoch": 29,
+  "best_val_mse": 0.08448910755035136,
+  "checkpoint": "models/single_bubble_surrogate/surrogate_v1_mlp_baseline.pt"
+}

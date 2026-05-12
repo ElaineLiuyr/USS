@@ -1,0 +1,317 @@
+# LABP v2.0 ToDoList
+
+项目目标：完成一个面向 Ultrasonics Sonochemistry 的 physics-constrained, state-resolved latent active bubble population closure 研究方案，证明多种声化学 dosimetry 指标不是同一个“声化学活性标量”的不同读数，而是不同潜在气泡子群的积分响应。
+
+进度标记：
+
+* `[ ]` 未开始
+* `[~]` 进行中
+* `[x]` 已完成
+* `P0` 必须完成，决定论文主线
+* `P1` 重要，支撑投稿质量
+* `P2` 可选增强或补充材料
+
+完成标准：每个任务只有在“交付物”和“验收标准”都满足后才能勾选为 `[x]`。
+
+⸻
+
+## 0. 项目初始化与复现框架
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 建立项目目录结构 | `src/`, `configs/`, `data/`, `scripts/`, `notebooks/`, `results/`, `figures/`, `docs/` | 所有后续代码、数据、图表有固定位置 |
+| [x] | P0 | 固定 Python/Julia/MATLAB 环境 | `environment.yml` 或 `requirements.txt` | 新环境可一键安装主要依赖 |
+| [x] | P0 | 建立实验配置系统 | `configs/*.yaml` | 频率、声压、气泡半径、反应器参数不硬编码 |
+| [x] | P0 | 建立随机种子和运行日志规范 | `runs/` 或 `results/run_registry.csv` | 每次训练和仿真可追溯配置、时间、版本 |
+| [x] | P1 | 建立文献和引用库 | `docs/references/references.bib` 和 `docs/references/literature_manifest.csv` | Kanthale、RSC 2025、Juretic、Zhu 2025、Yasui、Kalmár 等核心文献已记录 |
+
+⸻
+
+## 1. 文献数据与验证协议锁定
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 锁定三组外部验证集 | `docs/literature_validation_protocol.md` | 明确 Kanthale、RSC 2025、Juretic 各自验证什么 |
+| [x] | P0 | 制定文献数据不参与训练规则 | 协议文档中的 “No literature fitting” 小节 | 明确 one-point calibration、normalized trend、correlation matrix 规则 |
+| [x] | P0 | 提取 Kanthale 2008 数据 | `data/literature/kanthale_2008.csv` | 包含频率、功率、SL、H₂O₂、单位和数据来源 |
+| [~] | P0 | 提取 RSC 2025 多指标数据 | `data/literature/rsc_2025.csv` | 包含 SL、SCL、KI/I₃⁻、ROS、H₂O₂、频率、功率、体积 |
+| [x] | P0 | 提取 Juretic 2015 OH/TA 数据 | `data/literature/juretic_2015.csv` | Fig. 9 batch/flow energy-density 与 Fig. 6 flow-rate vs 2-HTA 已近似数字化；exact RTD 未报道 |
+| [x] | P1 | 记录每个文献数据的不确定性 | `docs/literature_uncertainty.md` | 明确缺失声压、nuclei distribution、标定方式等限制 |
+| [x] | P1 | 建立 Zhu 2025 baseline 信息 | `docs/baseline_zhu_2025.md` | 明确 CatBoost/Π-groups baseline 的输入、输出和对照方式 |
+
+⸻
+
+## 2. 单泡 Keller-Miksis 仿真
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 实现 Keller-Miksis ODE | `src/single_bubble/km_solver.*` | 可输入 `R0, Pa, f, fluid, gas` 并输出 `R(t), Rdot(t)` |
+| [x] | P0 | 实现基础热力学和气体状态模块 | `src/single_bubble/thermo.*` | 可计算 `T_g(t)`, `p_B(t)`, `E_abs` 等特征 |
+| [x] | P0 | 实现 solver failure 标记 | 输出字段 `failure_flag`, `failure_reason` | 极端塌陷、数值发散、非物理解被明确记录 |
+| [x] | P0 | 建立单泡参数采样器 | `scripts/generate_single_bubble_grid.*` | 覆盖 20 kHz-2 MHz、0.05-0.8 MPa、0.1-30 μm |
+| [x] | P0 | 完成小规模 sanity check | `results/single_bubble/sanity_check.*` | 典型参数下 R(t)、Tmax、Rmax/R0 曲线物理合理 |
+| [x] | P1 | 增加阈值区加密采样 | `configs/single_bubble_dataset_v1.yaml` | `threshold_boundary` stratum 已纳入 5k preview 和 dataset_v1 配置 |
+| [x] | P1 | 增加 OOD 测试划分 | `data/single_bubble/dataset_v1_sampling_preview_5k.csv` | 已包含 train/val/test 以及 `ood_frequency`, `ood_radius` 划分 |
+
+⸻
+
+## 3. Low-Fidelity 声化学代理
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 实现 OH thermal/Arrhenius proxy | `src/chemistry/low_fidelity.*` | 输出 `Phi_OH_low` |
+| [x] | P0 | 实现 H₂O₂ proxy | `src/chemistry/low_fidelity.*` | 输出 `Phi_H2O2_low` 或由 OH escape 组合得到 |
+| [x] | P0 | 实现 SL proxy | `src/chemistry/low_fidelity.*` | 输出 `Phi_SL_low` |
+| [x] | P0 | 实现 interfacial ROS proxy | `src/chemistry/low_fidelity.*` | 输出 `Phi_interface` |
+| [x] | P0 | 实现 reducing / consumption proxy | `src/chemistry/low_fidelity.*` | 输出 `Phi_red` 或 `Phi_consume` |
+| [x] | P0 | 生成 10^5 级 low-fidelity 单泡数据 | `data/single_bubble/dataset_v1_100k_low_fidelity.csv`；`results/single_bubble/dataset_v1_100k_coverage/`；`results/single_bubble/dataset_v1_100k_quality_summary.csv` | 100000 行已生成；failure fraction 0.17%；`s0-s4` 均有覆盖，`s4` 无低温误判 |
+| [x] | P1 | 绘制初版单泡相图 | `figures/draft/Fig2_phase_maps.*` | 显示 `Tmax`, `OH`, `H2O2`, `SL` 的 R0-Pa 分布 |
+
+⸻
+
+## 4. High-Fidelity 化学校正
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [ ] | P0 | 确定 high-fidelity air chemistry 反应网络 | `docs/high_fidelity_chemistry.md` | 至少覆盖 H₂O/O₂/N₂/OH/H/O/HO₂/H₂O₂/NOx |
+| [ ] | P0 | 设计 10^3-10^4 代表点采样 | `configs/high_fidelity_points.yaml` | 覆盖 radical-producing、SL-active、over-hot、threshold 区 |
+| [ ] | P0 | 实现或接入高保真化学求解器 | `src/chemistry/high_fidelity.*` | 可对代表点输出 high-fidelity `q_high` |
+| [ ] | P0 | 记录 solver failure 和 stiff regimes | `data/single_bubble/high_fidelity_failures.csv` | 不静默删除失败样本 |
+| [ ] | P1 | 训练 residual correction 模型 | `src/models/residual_correction.*` | 学习 `q_high = q_low + Delta` |
+| [ ] | P1 | 评估化学机制敏感性 | `results/high_fidelity/mechanism_sensitivity.md` | 说明哪些结论对高保真校正敏感 |
+| [ ] | P1 | 更新单泡相图为校正版 | `figures/draft/Fig2_phase_maps_corrected.*` | 能显示 low vs corrected 的主要差异 |
+
+⸻
+
+## 5. 单泡 Surrogate `S_phi`
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 定义 surrogate 输入输出 | `docs/surrogate_spec.md`；`configs/single_bubble_surrogate_v1.yaml` | 已定义 10 个输入特征、15 个 `q_phi` 输出、log-transform 和 failure handling |
+| [x] | P0 | 实现 MLP/Fourier-feature MLP baseline | `src/models/single_bubble_surrogate.py`；`scripts/train_single_bubble_surrogate.py` | 两个 baseline 均可训练、保存和评估 |
+| [x] | P0 | 使用 log-space loss 训练 surrogate | `results/surrogate/surrogate_v1_mlp_baseline/`；`results/surrogate/surrogate_v1_fourier_mlp_baseline/` | 已输出 log-MAE、log-RMSE、R²；MLP test mean `R2_log10=0.916` |
+| [x] | P0 | 测试阈值区和 OOD 性能 | `results/surrogate/ood_eval.md`；`results/surrogate/failure_classifier_eval.md` | OOD 误差已报告；failure-risk classifier 已训练，作为软风险排序而非硬 gate |
+| [x] | P1 | 尝试 mixture-of-experts surrogate | `src/models/single_bubble_surrogate.py`；`models/single_bubble_surrogate/surrogate_v1_moe_mlp_baseline.pt`；`results/surrogate/surrogate_v1_moe_comparison.csv` | MoE 已训练并优于 MLP balanced baseline；gate 未塌缩 |
+| [~] | P1 | 冻结可复现实验版本 | `models/single_bubble_surrogate/surrogate_v1_moe_mlp_baseline.pt`；chemical/light sensitivity: `models/single_bubble_surrogate/surrogate_v1_moe_mlp_target_weighted.pt`；risk model: `models/single_bubble_surrogate/surrogate_v1_failure_risk_hgb.joblib` | MoE 与 failure-risk model 已具备；冻结前建议做 LABP 接入 smoke test |
+
+⸻
+
+## 6. 物理定义气泡状态 `s0-s4`
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 定义 `s0` low-activity / stable 判据 | `docs/state_definitions.md` | 基于低 `Rmax/R0`, `Tmax`, `E_abs` |
+| [x] | P0 | 定义 `s1` interfacial ROS 判据 | `docs/state_definitions.md` | 基于 `Phi_interface` 高、bulk escape 中等 |
+| [x] | P0 | 定义 `s2` radical-producing 判据 | `docs/state_definitions.md` | 基于 OH/H₂O₂ 高产窗口 |
+| [x] | P0 | 定义 `s3` SL-active 判据 | `docs/state_definitions.md` | 基于 `Phi_SL` 和强塌陷特征 |
+| [x] | P0 | 定义 `s4` over-hot consuming 判据 | `docs/state_definitions.md` | 基于高 `Tmax`、`Phi_red` 或 consumption proxy |
+| [x] | P0 | 实现 `pi_phys(s | q_phi)` | `src/models/state_prior.*` | 输出 5 个状态的 soft probability |
+| [x] | P0 | 绘制 physics-defined state partition | `figures/draft/Fig3_state_partition.*` | 展示状态来自单泡相图而非任意聚类 |
+| [~] | P1 | 做状态阈值敏感性分析 | `results/states/state_sensitivity_overhot_focused/` | 已完成 `s4` over-hot gate 初版敏感性；仍需扩展到完整状态阈值组合 |
+
+⸻
+
+## 7. 理想声场与 Shielding
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 实现 uniform pressure reactor | `src/acoustics/fields.py` | smoke test 中已输出空间点上的 `Pa0(x)` |
+| [x] | P0 | 实现 standing-wave reactor | `src/acoustics/fields.py` | smoke test 中已输出 idealized standing-wave `Pa0(x)` |
+| [x] | P0 | 实现 horn near-field reactor | `src/acoustics/fields.py` | 已实现 idealized near-field representation，不是校准 horn 仿真 |
+| [~] | P0 | 实现 mean-field attenuation | `src/acoustics/fields.py` | v0 path-integrated attenuation 已用于 smoke test；仍需物理参数校准 |
+| [ ] | P0 | 实现 energy budget constraint | `src/constraints/energy.*` | 气泡吸收能量不超过 `eta P_ac` |
+| [ ] | P0 | 实现 cavitation threshold constraint | `src/constraints/threshold.*` | 低于 `P_th(R0,f)` 时 s2-s4 概率被惩罚 |
+| [ ] | P1 | 实现空间平滑约束 | `src/constraints/smoothness.*` | standing-wave 与 horn 可设置不同权重 |
+| [ ] | P1 | 检查 shielding 对高功率 plateau 的影响 | `results/acoustics/shielding_sanity.md` | 有无 shielding 的趋势差异清楚 |
+
+⸻
+
+## 8. Population-Prior Worlds
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 定义 nuisance variable `u` | `docs/population_priors.md` | 已包含 nuclei、`eta_ac`、attenuation、spatial focus、fragmentation 等 |
+| [x] | P0 | 实现 nuclei distribution priors | `src/population/priors.py` | 已支持三类 mixture-lognormal nuclei modes |
+| [x] | P0 | 实现 acoustic coupling priors | `src/population/priors.py` | `eta_ac` 可采样并进入 virtual-world uncertainty |
+| [x] | P0 | 实现 spatial kernel priors | `src/population/priors.py` | 已支持 pressure-weighted spatial preference，适配三类声场 |
+| [x] | P0 | 实现 survival / fragmentation priors | `src/population/priors.py` | 已实现压力激活和大半径高压 fragmentation penalty |
+| [x] | P0 | 生成 virtual prior-world 数据 | `data/virtual_worlds/population_prior_v1_2k/` | v1 已生成 2160 个 worlds；覆盖 3 类反应器、8 个频率、6 个声压和 nuisance priors |
+| [x] | P1 | 验证 prior worlds 多样性 | `results/virtual_worlds/population_prior_v1_2k/summary.csv` | v1 已显示三类反应器下 observables、failure risk 和 `Pa_eff` 的动态范围 |
+
+⸻
+
+## 9. LABP 闭合模型
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [ ] | P0 | 实现 mixture-lognormal `n_theta(x,R0|xi,u)` | `src/models/labp_population.*` | K=3 或 4，可输出非负密度 |
+| [ ] | P0 | 实现状态修正 `pi_theta ∝ pi_phys exp(r_theta)` | `src/models/labp_states.*` | 状态概率受物理先验约束 |
+| [~] | P0 | 实现 KL state-prior loss | `src/losses/labp_smoke_loss.py` | smoke test 已实现 state-fraction KL + reverse-KL；正式 `pi_theta || pi_phys` KL 待接入 |
+| [~] | P0 | 实现 LABP 主损失 | `src/losses/labp_smoke_loss.py` | smoke test 已包含 observable MSE + state loss；energy/threshold/attenuation/smoothness 正式项待接入 |
+| [ ] | P0 | 实现 nuisance marginalization | `src/inference/marginalize_u.*` | 输出 mean prediction 和 uncertainty band |
+| [x] | P0 | 训练 LABP closure smoke test | `data/virtual_worlds/labp_closure_smoke_v0/`；`models/labp_closure/labp_closure_smoke_v0.pt`；`results/labp/labp_closure_smoke_v0/` | 108-world 双头 MLP 已训练；test state-fraction MAE mean 0.046，observable log10 MAE mean 2.277 |
+| [x] | P0 | 训练 LABP v1 | `results/labp/labp_closure_v1/` | test observable log10 MAE mean 0.634；state-fraction MAE mean 0.0107；correlation distance 0.0938 |
+| [x] | P0 | 训练 radius-binned LABP closure | `results/labp/labp_closure_v1_radius/`；`models/labp_closure/labp_closure_v1_radius.pt` | 预测 12-bin × 5-state `n(R0,s)` 离散分布；test radius-state MAE mean 0.00149 |
+| [x] | P1 | 绘制 latent population predictions | `figures/draft/Fig4_radius_binned_latent_population_v1.png` | 已展示 held-out worlds 下 true vs predicted radius-binned `n(R0,s)`；空间分辨 `n(x,R0,s)` 仍待后续扩展 |
+
+⸻
+
+## 10. Observable Heads
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [~] | P0 | 实现 SL head | `src/observables/heads.py` | smoke v0 已实现由 s3/s4 与 `Phi_SL` 贡献的 proxy；正式 head 待细化 |
+| [~] | P0 | 实现 OH/TA batch head | `src/observables/heads.py` | smoke v0 已输出 OH proxy；TA calibration 待细化 |
+| [~] | P0 | 实现 OH/TA flow RTD head | `src/observables/oh_flow_head.*` | Fig. 6 flow-rate/residence proxy 检查已完成；正式 RTD head 待实现 |
+| [~] | P0 | 实现 H₂O₂ head | `src/observables/heads.py` | smoke v0 已包含生成、recombination、consume 项；权重待敏感性分析 |
+| [~] | P0 | 实现 KI/I₃⁻ net oxidation head | `src/observables/heads.py` | smoke v0 已实现 net oxidation proxy；正式非负权重和敏感性待补 |
+| [x] | P1 | 实现 SCL correlation proxy | `src/observables/scl_check.py` | 已实现多种 correlation-only proxy；当前默认展示 `population_fraction_v2`，`flux_v1` 保留为过强相关对照，不进入主训练目标 |
+| [x] | P1 | 绘制 observable decomposition | `figures/draft/Fig5_observable_decomposition_v1.*` | 已按 observable head 组件展示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
+| [ ] | P1 | 做 head 权重敏感性分析 | `results/observables/head_sensitivity.md` | 证明结论不依赖任意权重拟合 |
+
+⸻
+
+## 11. 内部验证与消融
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [~] | P0 | 训练 direct MLP baseline | `results/baselines/direct_mlp/` | no-states direct MLP 已完成但仍在 ablation 目录；下一步需要整理/重训为正式 baseline |
+| [ ] | P0 | 训练 CatBoost / Π-groups baseline | `results/baselines/catboost_pi/` | 对照 Zhu 2025 路线 |
+| [x] | P0 | 实现 fixed bubble distribution baseline | `data/virtual_worlds/population_prior_v1_fixed_distribution/`；`results/ablations/mechanism_v1/` | 固定分布使半径-频率响应斜率从 full 的 -0.519 变为 0.010，radius-state MAE 0.0177 |
+| [ ] | P0 | 实现 single-bubble representative baseline | `results/baselines/single_bubble/` | 使用代表性 `R0*` |
+| [x] | P0 | 做 no latent states 消融 | `results/ablations/no_states/labp_closure_v1/` | direct MLP test observable log10 MAE mean 0.648；无 latent decomposition 输出 |
+| [x] | P0 | 做 single scalar activity 消融 | `results/ablations/single_scalar_activity/labp_closure_v1/` | single-scalar test observable log10 MAE mean 1.381，correlation distance 0.938，明显弱于 LABP v1 |
+| [x] | P0 | 做 no shielding 消融 | `data/virtual_worlds/population_prior_v1_no_shielding/`；`results/ablations/mechanism_v1/` | 高 attenuation/high pressure 子集关闭 shielding 后 OH/H2O2/KI median log10 shift 约 0.24-0.31，SL shift 约 0.30-0.36 |
+| [ ] | P0 | 做 no energy constraint 消融 | `results/ablations/no_energy/` | 检查高功率无物理增长 |
+| [ ] | P1 | 做 freely learned states 消融 | `results/ablations/free_states/` | 对比 physics-defined states 的泛化和可解释性 |
+| [ ] | P1 | 做 no high-fidelity correction 消融 | `results/ablations/no_hf_correction/` | 检查 OH/H₂O₂ optimum 是否偏移 |
+| [ ] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | 检查 Juretic flow 趋势是否变差 |
+| [~] | P0 | 汇总内部验证图 | `results/ablations/labp_closure_v1_summary/summary.md`；`figures/draft/labp_closure_v1_*.png` | v1 对比表和预测图已生成；正式 Fig6 版式待整理 |
+
+当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。结论是：LABP v1、radius-binned closure、no-states、single-scalar、no-shielding 和 fixed-distribution 已经支撑 Figure 6 v1；投稿前还需要优先补齐 direct baseline packaging、single-bubble representative baseline、CatBoost/tree baseline、head sensitivity 和 energy-budget/no-energy 约束链条。
+
+⸻
+
+## 12. 外部文献 Model Checking
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 实现 one-point calibration 工具 | `src/validation/literature_metrics.py` | 已实现 one-point scale，并输出到 Kanthale point-level 检查表 |
+| [x] | P0 | 实现 normalized trend 指标 | `src/validation/literature_metrics.py` | 已输出 Spearman、trend sign、normalized RMSE |
+| [x] | P0 | 实现 correlation matrix distance | `src/validation/literature_metrics.py` | 已输出 `D_corr` 和 pairwise errors |
+| [x] | P0 | Kanthale SL/H₂O₂ 外部检查 | `results/literature/kanthale/` | 已输出 normalized trends、peak power 和 metric 表；SL Spearman 0.963，H₂O₂ Spearman 0.898 |
+| [x] | P0 | RSC 2025 多指标相关性检查 | `results/literature/rsc_2025/` | 已输出 reported vs model correlation matrix 和 SCL proxy sensitivity；selected `population_fraction_v2` 的 Spearman distance 为 0.962 |
+| [x] | P0 | Juretic batch/flow OH 检查 | `results/literature/juretic/` | Fig. 9 ordering/trend check 已完成；Fig. 6 residence proxy vs OH Spearman = 0.916；低流量高 OH 配对 24/24 |
+| [ ] | P1 | 汇总 uncertainty coverage | `results/literature/uncertainty_coverage.md` | 文献点落入 uncertainty band 的比例有报告 |
+| [x] | P0 | 绘制外部验证图 | `figures/draft/Fig7_external_literature_checks_v1.*` | 已包含 Kanthale、Juretic 与 RSC 2025；另生成 Juretic Fig. 6 flow-rate/residence proxy 图 |
+
+⸻
+
+## 13. 主文图表
+
+| 状态 | 优先级 | 图 | 内容 | 完成标准 |
+|---|---|---|---|---|
+| [x] | P0 | Figure 1 | Framework | 已生成 `figures/draft/Fig1_framework_v1.png` 和 PDF，显示声场、单泡、物理状态、LABP、observable heads、文献只验证 |
+| [x] | P0 | Figure 2 | Single-bubble phase maps | 已生成 `figures/draft/Fig2_phase_maps_multifrequency_features.png`，显示多频 `Tmax`, OH, H₂O₂, SL |
+| [x] | P0 | Figure 3 | Physics-defined state partition | 已生成 `figures/draft/Fig3_state_partition_multifrequency.png`，显示 s0-s4 来自单泡物理相图 |
+| [~] | P0 | Figure 4 | Latent population predictions | 草图已生成 `figures/draft/Fig4_radius_binned_latent_population_v1.png`；主文版式待精修 |
+| [x] | P0 | Figure 5 | Observable decomposition | 已生成 `figures/draft/Fig5_observable_decomposition_v1.png` 和 PDF，显示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
+| [x] | P0 | Figure 6 | Internal validation + ablation | 已生成 `figures/draft/Fig6_internal_validation_ablation_v1.png` 和 PDF；panel 数据已导出 |
+| [x] | P0 | Figure 7 | External literature checks | 已生成 Kanthale + Juretic + RSC 2025 草图 |
+| [~] | P1 | Supplementary figures | 参数敏感性、solver failure、uncertainty | 已加入 Juretic Fig. 6 residence-proxy 补图 caption；参数敏感性和 solver failure 补图待整理 |
+
+⸻
+
+## 14. 论文写作
+
+| 状态 | 优先级 | 章节 | 任务 | 完成标准 |
+|---|---|---|---|---|
+| [~] | P0 | Abstract | 写清 LABP 不是 direct ML | `manuscript/labp_manuscript_draft_v0.md` 已有 abstract v0；待压缩成投稿版 |
+| [~] | P0 | Introduction | 写多指标不等价和文献动机 | 初稿已区分 RSC 2025、Kanthale、Zhu 2025 边界；待扩写和补引用 |
+| [~] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 主文 Methods 已重写为投稿式结构；high-fidelity chemistry 标为 pending |
+| [~] | P0 | Section 3 | 写 physics-defined latent states | 主文保留 `pi_phys` 关键公式；state-score 细节已移入 `manuscript/supplementary_information_draft_v0.md` |
+| [~] | P0 | Section 4 | 写 LABP closure | 主文已保留 `n_theta/pi_theta/loss` 关键公式；实现细节已移入补充材料草稿 |
+| [~] | P0 | Section 5 | 写 observable heads | 主文保留通用 head 和 SL/OH 示例；H₂O₂/KI 细节已移入补充材料草稿 |
+| [~] | P0 | Section 6 | 写 training on prior worlds | 初稿已明确 reduced-order closure，不是真实反演；待补训练细节 |
+| [~] | P0 | Section 7 | 写 internal validation and ablation | 初稿已挂接 LABP/no-states/single-scalar/shielding/fixed-distribution 结果；待写成完整结果段 |
+| [~] | P0 | Section 8 | 写 external model checking | 初稿已挂接 Kanthale/RSC/Juretic 指标；待补最终表述 |
+| [~] | P0 | Section 9 | 写 mechanistic interpretation | 初稿已写 SL/H₂O₂/SCL/LABP interpretation；待扩写 |
+| [~] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 初稿已列出限制；待精炼为投稿版 |
+| [~] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已建立 `manuscript/figure_captions_v0.md` 和 `manuscript/supplementary_information_draft_v0.md`；敏感性/补表待继续整理 |
+
+⸻
+
+## 15. 投稿前质量检查
+
+| 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|
+| [x] | P0 | 检查是否有 direct ML 式过度表述 | `docs/claim_checklist.md` | 已建立 claim checklist，列出禁用措辞和推荐表述 |
+| [ ] | P0 | 检查文献是否未进入训练 | 训练脚本和数据说明 | 文献数据只在 validation pipeline 调用 |
+| [ ] | P0 | 检查 SCL 是否只作为 correlation check | 文稿和代码 | SCL 不作为主训练 target |
+| [ ] | P0 | 检查 uncertainty band 来源 | 方法和结果 | 明确来自 nuisance-variable marginalization |
+| [ ] | P0 | 检查所有消融是否支撑主张 | `results/ablations/summary.md` | no-states / single scalar activity 明显弱于 LABP |
+| [ ] | P0 | 复现实验全流程 | `scripts/reproduce_all.*` | 可从配置生成主要结果和图 |
+| [ ] | P1 | 开源代码和数据准备 | GitHub/Zenodo 草稿 | 包含 license、README、数据说明 |
+| [ ] | P1 | Ultrasonics Sonochemistry 投稿格式检查 | submission checklist | 图表、摘要、亮点、声明、参考文献格式符合要求 |
+
+⸻
+
+## 16. 当前最优执行顺序
+
+1. `[~]` 锁定文献验证协议和三个数据表。
+2. `[x]` 实现 Keller-Miksis 单泡 solver。
+3. `[x]` 实现 low-fidelity OH/H₂O₂/SL/interface/reducing proxies。
+4. `[x]` 生成 10^5 级 low-fidelity 单泡数据。
+5. `[x]` 用相图定义 s0-s4 和 `pi_phys`。
+6. `[~]` 训练 single-bubble surrogate。
+7. `[x]` 构造 population-prior worlds smoke test。
+8. `[x]` 实现 LABP closure smoke test。
+9. `[x]` 扩展 virtual worlds 后训练 LABP reduced-order closure v1。
+10. `[x]` 先做 no-states 和 single scalar activity 两个关键消融。
+11. `[x]` 加入 radius-binned `n(R0,s)` closure 并生成 Fig4 草图。
+12. `[x]` 做 no-shielding / fixed-distribution 消融。
+13. `[x]` 整理 Figure 6 内部验证与消融总图。
+14. `[x]` 做 Kanthale、RSC 2025、Juretic 外部 model checking；三者已有 v1，Juretic Fig. 6 flow-rate/residence proxy 已补。
+15. `[x]` 生成 Figure 5 observable decomposition。
+16. `[x]` 补齐 Juretic batch/flow OH 数据并更新 Figure 7；Fig. 9 与 Fig. 6 flow-rate proxy 已完成，exact RTD 仍属后续模型增强。
+17. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步进入论文初稿和补充图/敏感性整理。
+
+⸻
+
+## 17. 每周进度记录模板
+
+### Week 1
+
+本周目标：
+
+* [ ] 
+
+已完成：
+
+* [ ] 
+
+阻塞问题：
+
+* 
+
+下周计划：
+
+* [ ] 
+
+### Week 2
+
+本周目标：
+
+* [ ] 
+
+已完成：
+
+* [ ] 
+
+阻塞问题：
+
+* 
+
+下周计划：
+
+* [ ] 

@@ -1,0 +1,8 @@
+{
+  "run_name": "surrogate_v1_fourier_mlp_baseline",
+  "model_type": "fourier_mlp",
+  "device": "cuda",
+  "best_epoch": 28,
+  "best_val_mse": 0.11362691952835856,
+  "checkpoint": "models/single_bubble_surrogate/surrogate_v1_fourier_mlp_baseline.pt"
+}

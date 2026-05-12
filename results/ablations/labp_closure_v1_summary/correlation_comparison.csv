@@ -1,0 +1,4 @@
+model,corr_frobenius_distance,corr_mean_abs_error
+state_resolved_labp_v1,0.09378225210140832,0.01697892751779681
+no_states_direct_mlp,0.10108024808381949,0.01845942851366946
+single_scalar_activity,0.9381542260031724,0.1658931967654884

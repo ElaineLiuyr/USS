@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated raw datasets and train/test arrays.
+/data/single_bubble/
+/data/virtual_worlds/
+
+# Keep small, manually curated literature tables under version control.
+!data/literature/
+!data/literature/**/*.csv
+!data/literature/**/*.md
+
+# Do not version downloaded copyrighted PDFs.
+/docs/references/pdfs/
+/docs/references/figures/
+/docs/references/text/
+/data/literature/digitization_crops/
+
+data/single_bubble/*.h5
+data/single_bubble/*.parquet
+data/virtual_worlds/*.h5
+data/virtual_worlds/*.parquet
+/models/
+*.pt
+*.pth
+*.pkl
+*.joblib
+/runs/

@@ -1,0 +1,6 @@
+state,state_label,population_fraction,population_contribution
+s0_low_activity,s0 low,0.615839092315079,780896784521.6909
+s1_interfacial_ros,s1 interface,0.1421762246260698,180282411479.53683
+s2_radical_producing,s2 radical,0.1305729937385906,165569273253.71686
+s3_sl_active,s3 SL,0.1102402685322184,139786954572.82394
+s4_over_hot_consuming,s4 over-hot,0.0011714207880420405,1485385936.2274466

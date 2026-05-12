@@ -1,0 +1,9 @@
+{
+  "run_name": "labp_closure_v1_single_scalar",
+  "model_mode": "single_scalar_activity",
+  "device": "cuda",
+  "best_epoch": 275,
+  "best_val_loss": 0.18371642546521294,
+  "checkpoint": "models/labp_closure/labp_closure_v1_single_scalar.pt",
+  "figure": "figures/draft/labp_closure_v1_single_scalar_predictions.png"
+}

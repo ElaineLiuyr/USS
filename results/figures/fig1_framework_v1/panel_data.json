@@ -1,0 +1,30 @@
+{
+  "title": "LABP framework",
+  "training_rule": "literature data are not used for fitting",
+  "observables": [
+    "SL",
+    "OH/TA",
+    "H2O2",
+    "KI/I3-",
+    "SCL correlation check"
+  ],
+  "latent_states": [
+    "s0_low_activity",
+    "s1_interfacial_ros",
+    "s2_radical_producing",
+    "s3_sl_active",
+    "s4_over_hot_consuming"
+  ],
+  "constraints": [
+    "energy_budget",
+    "cavitation_threshold",
+    "shielding_attenuation",
+    "state_prior_KL",
+    "spatial_smoothness"
+  ],
+  "external_checks": [
+    "Kanthale_2008",
+    "RSC_2025",
+    "Juretic_2015"
+  ]
+}

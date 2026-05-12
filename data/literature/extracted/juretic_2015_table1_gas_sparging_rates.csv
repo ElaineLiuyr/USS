@@ -1,0 +1,7 @@
+source_id,doi,table,amplitude_um,reaction_rate_no_sparging_nM_min,reaction_rate_air_1_L_min_nM_min,reaction_rate_He_1_L_min_nM_min,notes
+juretic_2015_batch_flow,10.1016/j.ultsonch.2014.07.003,Table 1,9.6,91.4,62.6,23.1,2-HTA formation rates under gas sparging routines
+juretic_2015_batch_flow,10.1016/j.ultsonch.2014.07.003,Table 1,19.2,118.0,86.1,26.1,2-HTA formation rates under gas sparging routines
+juretic_2015_batch_flow,10.1016/j.ultsonch.2014.07.003,Table 1,28.8,155.7,113.3,31.9,2-HTA formation rates under gas sparging routines
+juretic_2015_batch_flow,10.1016/j.ultsonch.2014.07.003,Table 1,38.4,151.7,124.1,42.9,2-HTA formation rates under gas sparging routines
+juretic_2015_batch_flow,10.1016/j.ultsonch.2014.07.003,Table 1,48.0,168.4,133.8,52.5,2-HTA formation rates under gas sparging routines
+

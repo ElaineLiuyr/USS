@@ -1,0 +1,49 @@
+run:
+  name: population_prior_smoke_v0
+  seed: 20260620
+
+surrogate:
+  balanced_checkpoint: models/single_bubble_surrogate/surrogate_v1_moe_mlp_baseline.pt
+  chemical_checkpoint: models/single_bubble_surrogate/surrogate_v1_moe_mlp_target_weighted.pt
+  failure_risk_checkpoint: models/single_bubble_surrogate/surrogate_v1_failure_risk_hgb.joblib
+  use_checkpoint: balanced
+
+conditions:
+  reactor_types: [uniform, standing_wave, horn_near_field]
+  frequencies_Hz: [20000.0, 100000.0, 500000.0, 1000000.0]
+  pressures_Pa: [200000.0, 500000.0, 800000.0]
+  temperature_K: 298.15
+  viscosity_Pa_s: 0.001
+  surface_tension_N_m: 0.072
+  gas_saturation: 0.8
+
+space:
+  points_per_reactor: 32
+  height_m: 0.06
+  radius_m: 0.025
+  horn_lz_m: 0.018
+  horn_lr_m: 0.010
+
+radius_grid:
+  count: 64
+  min_m: 1.0e-7
+  max_m: 3.0e-5
+
+radius_state_bins:
+  count: 12
+  min_m: 1.0e-7
+  max_m: 3.0e-5
+
+worlds:
+  count_per_condition: 3
+  nuclei_modes: [small_nuclei, resonant, broad_tail]
+  number_density_range_m3: [1.0e7, 5.0e9]
+  eta_ac_range: [0.25, 0.85]
+  attenuation_strength_range: [0.0, 1.2]
+  spatial_focus_range: [0.0, 2.0]
+  fragmentation_strength_range: [0.0, 0.55]
+
+outputs:
+  outdir: data/virtual_worlds/population_prior_smoke_v0
+  results_dir: results/virtual_worlds/population_prior_smoke_v0
+  figure: figures/draft/population_prior_smoke_v0.png

@@ -1,0 +1,5 @@
+energy_bin,batch_median_OH_TA,flow_median_OH_TA,batch_to_flow_ratio,batch_gt_flow
+0-50,265.0,70.0,3.7857142857142856,True
+50-100,835.0,237.5,3.5157894736842104,True
+100-150,1010.0,232.5,4.344086021505376,True
+150-250,1405.0,325.0,4.323076923076923,True

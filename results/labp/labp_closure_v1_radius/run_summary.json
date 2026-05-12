@@ -1,0 +1,9 @@
+{
+  "run_name": "labp_closure_v1_radius",
+  "model_mode": "state_resolved_radius",
+  "device": "cuda",
+  "best_epoch": 669,
+  "best_val_loss": 0.12065184035878858,
+  "checkpoint": "models/labp_closure/labp_closure_v1_radius.pt",
+  "figure": "figures/draft/labp_closure_v1_radius_predictions.png"
+}

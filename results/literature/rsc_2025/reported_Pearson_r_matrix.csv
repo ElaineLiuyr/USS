@@ -1,0 +1,6 @@
+,SL_intensity,SCL_intensity,I3_yield,H2O2_yield,total_ROS_yield
+SL_intensity,1.0,0.71,0.82,0.56,0.78
+SCL_intensity,0.71,1.0,0.75,0.51,0.72
+I3_yield,0.82,0.75,1.0,0.65,0.98
+H2O2_yield,0.56,0.51,0.65,1.0,0.76
+total_ROS_yield,0.78,0.72,0.98,0.76,1.0

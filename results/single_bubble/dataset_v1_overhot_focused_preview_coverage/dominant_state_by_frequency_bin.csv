@@ -1,0 +1,16 @@
+frequency_bin,pi_phys_dominant_state,count,bin_total,fraction_within_bin
+<=50k,s0_low_activity,0,0,
+<=50k,s2_radical_producing,0,0,
+<=50k,s3_sl_active,0,0,
+50k-200k,s0_low_activity,2473,4975,0.4970854271356784
+50k-200k,s2_radical_producing,41,4975,0.008241206030150754
+50k-200k,s3_sl_active,2461,4975,0.49467336683417085
+200k-750k,s0_low_activity,0,0,
+200k-750k,s2_radical_producing,0,0,
+200k-750k,s3_sl_active,0,0,
+750k-1.5M,s0_low_activity,0,0,
+750k-1.5M,s2_radical_producing,0,0,
+750k-1.5M,s3_sl_active,0,0,
+>1.5M,s0_low_activity,0,0,
+>1.5M,s2_radical_producing,0,0,
+>1.5M,s3_sl_active,0,0,

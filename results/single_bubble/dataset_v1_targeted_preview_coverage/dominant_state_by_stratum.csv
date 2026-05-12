@@ -1,0 +1,12 @@
+stratum,pi_phys_dominant_state,count,stratum_total,fraction_within_stratum
+overhot_edge_targeted,s0_low_activity,1308,2996,0.43658210947930576
+overhot_edge_targeted,s1_interfacial_ros,577,2996,0.19259012016021362
+overhot_edge_targeted,s2_radical_producing,31,2996,0.01034712950600801
+overhot_edge_targeted,s3_sl_active,1080,2996,0.3604806408544726
+overhot_resonance_targeted,s0_low_activity,874,1992,0.4387550200803213
+overhot_resonance_targeted,s1_interfacial_ros,260,1992,0.13052208835341367
+overhot_resonance_targeted,s2_radical_producing,8,1992,0.004016064257028112
+overhot_resonance_targeted,s3_sl_active,850,1992,0.4267068273092369
+radical_window_targeted,s0_low_activity,4333,4994,0.867641169403284
+radical_window_targeted,s2_radical_producing,245,4994,0.04905887064477373
+radical_window_targeted,s3_sl_active,416,4994,0.08329995995194234

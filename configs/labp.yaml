@@ -1,0 +1,51 @@
+inherits: configs/base.yaml
+
+run:
+  name: labp_v1
+  seed: 20260511
+
+population:
+  mixture_components: 3
+  density_parameterization: softplus
+  radius_distribution: mixture_lognormal
+
+states:
+  names:
+    - s0_low_activity_stable
+    - s1_interfacial_ros
+    - s2_radical_producing
+    - s3_sl_active
+    - s4_over_hot_consuming
+  use_physics_prior: true
+  state_prior_loss: kl_pi_theta_to_pi_phys
+
+constraints:
+  energy_budget: true
+  cavitation_threshold: true
+  shielding_attenuation: true
+  spatial_smoothness: true
+
+nuisance_variables:
+  - nuclei_distribution
+  - acoustic_coupling_efficiency
+  - attenuation_law
+  - spatial_kernel
+  - fragmentation_survival_rule
+  - gas_saturation
+  - threshold_perturbation
+
+observables:
+  train_targets:
+    - SL
+    - OH_TA
+    - H2O2
+    - KI_I3
+  correlation_checks:
+    - SCL
+
+external_validation:
+  literature_datasets:
+    - kanthale_2008
+    - rsc_2025
+    - juretic_2015
+

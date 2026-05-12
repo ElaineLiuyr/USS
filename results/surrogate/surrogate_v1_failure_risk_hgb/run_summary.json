@@ -1,0 +1,8 @@
+{
+  "run_name": "surrogate_v1_failure_risk_hgb",
+  "model": "HistGradientBoostingClassifier",
+  "checkpoint": "models/single_bubble_surrogate/surrogate_v1_failure_risk_hgb.joblib",
+  "threshold": 0.6252216816622284,
+  "max_iter": 300,
+  "note": "Use as failure-risk ranking signal; hard threshold is unstable because failures are very rare."
+}

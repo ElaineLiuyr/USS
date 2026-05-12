@@ -1,0 +1,35 @@
+project:
+  name: labp_uss
+  timezone: Asia/Shanghai
+  default_seed: 20260511
+
+paths:
+  data: data
+  results: results
+  figures: figures
+  runs: runs
+  models: models
+
+fluid:
+  liquid: water
+  gas: air
+  temperature_K_range: [293.0, 313.0]
+  viscosity_Pa_s_nominal: 0.001
+  surface_tension_N_m_nominal: 0.072
+
+ultrasound:
+  frequency_Hz_range: [20000.0, 2000000.0]
+  pressure_Pa_range: [50000.0, 800000.0]
+  waveform: single_frequency_sinusoidal
+
+bubble:
+  R0_m_range: [1.0e-7, 3.0e-5]
+
+validation_policy:
+  literature_used_for_training: false
+  external_validation_modes:
+    - one_point_calibration
+    - normalized_trend
+    - correlation_matrix
+    - uncertainty_coverage
+

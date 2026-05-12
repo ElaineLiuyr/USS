@@ -1,0 +1,10 @@
+{
+  "run_name": "surrogate_v1_mlp_target_weighted",
+  "model_type": "mlp",
+  "loss": "weighted_mse",
+  "ignore_sample_weights": true,
+  "device": "cuda",
+  "best_epoch": 30,
+  "best_val_mse": 0.09858653769302118,
+  "checkpoint": "models/single_bubble_surrogate/surrogate_v1_mlp_target_weighted.pt"
+}

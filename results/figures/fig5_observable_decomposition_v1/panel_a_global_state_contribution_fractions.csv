@@ -1,0 +1,26 @@
+observable,observable_label,state,state_label,global_fraction,global_contribution,source
+SL,SL,s0_low_activity,s0 low,0.0,0.0,observable_head_proxy
+SL,SL,s1_interfacial_ros,s1 interface,0.0,0.0,observable_head_proxy
+SL,SL,s2_radical_producing,s2 radical,0.0,0.0,observable_head_proxy
+SL,SL,s3_sl_active,s3 SL,0.998397466715064,4.638729440748798e-19,observable_head_proxy
+SL,SL,s4_over_hot_consuming,s4 over-hot,0.0016025332849359788,7.445650230935472e-22,observable_head_proxy
+OH,OH,s0_low_activity,s0 low,0.0,0.0,observable_head_proxy
+OH,OH,s1_interfacial_ros,s1 interface,0.19993205031969252,7.1410016771195685e-12,observable_head_proxy
+OH,OH,s2_radical_producing,s2 radical,0.6136029111331546,2.1916143062009714e-11,observable_head_proxy
+OH,OH,s3_sl_active,s3 SL,0.18646503854715302,6.65999848878773e-12,observable_head_proxy
+OH,OH,s4_over_hot_consuming,s4 over-hot,0.0,0.0,observable_head_proxy
+H2O2,H2O2,s0_low_activity,s0 low,0.0,0.0,observable_head_proxy
+H2O2,H2O2,s1_interfacial_ros,s1 interface,0.2782302047605342,1.5916616901629487e-10,observable_head_proxy
+H2O2,H2O2,s2_radical_producing,s2 radical,0.5542565168098297,3.17071564925397e-10,observable_head_proxy
+H2O2,H2O2,s3_sl_active,s3 SL,0.16751327842963615,9.582872862402854e-11,observable_head_proxy
+H2O2,H2O2,s4_over_hot_consuming,s4 over-hot,0.0,0.0,observable_head_proxy
+KI,KI,s0_low_activity,s0 low,0.0,0.0,observable_head_proxy
+KI,KI,s1_interfacial_ros,s1 interface,0.2786598159376426,8.471650238926417e-11,observable_head_proxy
+KI,KI,s2_radical_producing,s2 radical,0.5796427688139743,1.7621955230221402e-10,observable_head_proxy
+KI,KI,s3_sl_active,s3 SL,0.14169741524838306,4.307800669806095e-11,observable_head_proxy
+KI,KI,s4_over_hot_consuming,s4 over-hot,0.0,0.0,observable_head_proxy
+SCL,SCL*,s0_low_activity,s0 low,0.0,0.0,correlation_only_interface_contrast_v2
+SCL,SCL*,s1_interfacial_ros,s1 interface,1.0,1.0,correlation_only_interface_contrast_v2
+SCL,SCL*,s2_radical_producing,s2 radical,0.0,0.0,correlation_only_interface_contrast_v2
+SCL,SCL*,s3_sl_active,s3 SL,0.0,0.0,correlation_only_interface_contrast_v2
+SCL,SCL*,s4_over_hot_consuming,s4 over-hot,0.0,0.0,correlation_only_interface_contrast_v2

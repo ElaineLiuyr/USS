@@ -1,0 +1,37 @@
+inherits: configs/base.yaml
+
+run:
+  name: single_bubble_low_fidelity_v1
+  seed: 20260511
+  target_sample_count: 100000
+
+sampling:
+  method: sobol_or_latin_hypercube
+  densify_regions:
+    - cavitation_threshold
+    - radical_producing
+    - sl_active
+    - over_hot_consuming
+
+solver:
+  equation: Keller-Miksis
+  cycles_to_simulate: 20
+  cycles_to_analyze: 5
+  failure_flags:
+    - integration_failure
+    - nonphysical_radius
+    - excessive_wall_velocity
+    - excessive_temperature
+
+outputs:
+  - Rmax_over_R0
+  - Tmax
+  - E_abs
+  - Phi_OH
+  - Phi_H2O2
+  - Phi_SL
+  - Phi_interface
+  - Phi_red
+  - failure_flag
+  - failure_reason
+

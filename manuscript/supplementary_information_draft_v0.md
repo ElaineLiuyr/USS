@@ -1,0 +1,315 @@
+# Supplementary Information Draft v0
+
+Working title: Supplementary Information for "A physics-constrained latent active bubble population model for multi-observable sonochemical activity"
+
+This draft collects implementation-level equations, parameter choices and reproducibility notes that are too detailed for the main Methods section.
+
+## S1. Reproducibility Map
+
+| Component | Config / script | Main outputs |
+|---|---|---|
+| single-bubble 100k dataset | `configs/single_bubble_dataset_v1_100k.yaml`, `scripts/run_dataset_v1_cpu_parallel.py` | `data/single_bubble/dataset_v1_100k_low_fidelity.csv` |
+| surrogate training | `configs/single_bubble_surrogate_v1.yaml`, `scripts/train_single_bubble_surrogate.py` | `models/single_bubble_surrogate/`, `results/surrogate/` |
+| population-prior worlds | `configs/population_prior_v1_2k.yaml`, `scripts/run_population_prior_smoke.py` | `data/virtual_worlds/population_prior_v1_2k/` |
+| LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml` | `results/labp/labp_closure_v1*/` |
+| mechanism ablations | `configs/population_prior_v1_no_shielding.yaml`, `configs/population_prior_v1_fixed_distribution.yaml` | `results/ablations/mechanism_v1/` |
+| literature checks | `scripts/run_literature_model_checks.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_v1.png` |
+
+## S2. Acoustic Fields and Shielding
+
+The unattenuated field is
+
+```math
+P_a^0(x;\xi)=P_\mathrm{drive}h_r(x),
+```
+
+where `h_r(x)` is normalized to a maximum of one. The three field shapes are:
+
+- uniform: `h_r(x)=1`;
+- standing wave: `h_r(x)=0.15+0.85|\sin(\pi x)|`, normalized by its maximum;
+- horn near-field:
+
+```math
+h_r(r,z)=
+\exp(-z/l_z)\exp[-r^2/(2l_r^2)].
+```
+
+Mean-field shielding is
+
+```math
+P_a^\mathrm{eff}(x_i)=P_a^0(x_i)\exp[-\lambda_uC_u(x_i)],
+```
+
+with
+
+```math
+C_u(x_i)=
+\frac{\sum_{j:\ell_j\le \ell_i}\rho_u^\mathrm{proxy}(x_j)w_j}
+{\max_i\sum_{j:\ell_j\le \ell_i}\rho_u^\mathrm{proxy}(x_j)w_j}.
+```
+
+The no-shielding ablation sets `lambda_u=0`.
+
+## S3. Population-Prior Worlds
+
+The Minnaert radius proxy is
+
+```math
+R_\mathrm{res}(f)=
+\frac{1}{2\pi f}
+\left(\frac{3\gamma P_0}{\rho}\right)^{1/2}.
+```
+
+The radius prior is a mixture of lognormal components:
+
+```math
+p_R(R_0|f,u)=
+\sum_{k=1}^{K_u}
+a_{k,u}
+\operatorname{LogNormal}
+\left(R_0;\log(b_{k,u}R_\mathrm{res}),\sigma_{k,u}\right).
+```
+
+The current nuclei modes are `small_nuclei`, `resonant` and `broad_tail`; each uses three mixture components centered at different multiples of `R_res`.
+
+Spatial preference is
+
+```math
+\omega_x(x_i|u)=
+\frac{0.2+h_r(x_i)^{\kappa_u}}
+{\sum_j[0.2+h_r(x_j)^{\kappa_u}]w_j}.
+```
+
+The survival/fragmentation factor is
+
+```math
+S(R_0,P_a^\mathrm{eff},f,u)
+=
+\operatorname{clip}\{(0.15+0.85A)(1-\chi_uHL),0.03,1\},
+```
+
+where
+
+```math
+A=\sigma[(P_a^\mathrm{eff}-120000)/80000],
+```
+
+```math
+H=\sigma[(P_a^\mathrm{eff}-650000)/120000],
+```
+
+```math
+L=\sigma[(R_0/R_\mathrm{res}-1.8)/0.4].
+```
+
+The simulated prior density is
+
+```math
+n_u(x_i,R_j|\xi,u)=
+N_u\omega_x(x_i|u)p_R(R_j|f,u)
+S(R_j,P_a^\mathrm{eff}(x_i),f,u).
+```
+
+## S4. Physics-Defined Activity States
+
+States are defined as:
+
+| State | Label | Intended physical region |
+|---|---|---|
+| `s0` | low activity / stable | low expansion, low temperature, weak chemistry |
+| `s1` | interfacial ROS | high interface flux and moderate collapse |
+| `s2` | radical-producing | OH/H2O2 production window |
+| `s3` | SL-active | high SL proxy and strong collapse |
+| `s4` | over-hot consuming | high temperature and reducing/consumption channels |
+
+The prior probability is
+
+```math
+\pi_s^\mathrm{phys}(q_\phi)=
+\frac{\exp[z_s(q_\phi)/\tau_s]}
+{\sum_{s'}\exp[z_{s'}(q_\phi)/\tau_s]},
+\quad \tau_s=0.75.
+```
+
+Bounded features are
+
+```math
+A_T=\operatorname{clip}(T_\mathrm{max}/5000,0,1),
+```
+
+```math
+A_R=\operatorname{clip}
+\left[
+\frac{\log(1+\max(R_\mathrm{max}/R_0-1,0))}
+{\log(1+8)},0,1
+\right],
+```
+
+```math
+A_E=\operatorname{clip}[\log(1+E_\mathrm{abs}/10^{-8}),0,1],
+\quad
+A_C=\operatorname{clip}[\log(1+\Phi_\mathrm{collapse}/10^{-5}),0,1],
+```
+
+and
+
+```math
+G_H=\sigma[(T_\mathrm{max}-5000)/500].
+```
+
+Let `L_rad`, `L_int`, `L_SL` and `L_red` be percentile-scaled ranks of radical, interface, SL and reducing/consuming log proxy strengths. The v2 state-score forms are:
+
+```math
+z_0 =
+2.0(1-A_R)+1.4(1-A_T)+1.0(1-A_E)+1.0(1-A_\mathrm{chem})-2.0F,
+```
+
+```math
+z_1 =
+1.8L_\mathrm{int}+0.8A_R+0.4(1-L_\mathrm{SL})+0.3(1-G_H)-1.5F,
+```
+
+```math
+z_2 =
+2.0L_\mathrm{rad}+0.6A_T+0.4A_C+0.5(1-L_\mathrm{red})+0.5(1-G_H)-1.5F,
+```
+
+```math
+z_3 =
+2.2L_\mathrm{SL}+0.9A_T+0.7A_C+0.2A_R-1.2F,
+```
+
+```math
+z_4 =
+2.2G_H+1.8L_\mathrm{red}G_H+0.8A_TG_H+0.4A_CG_H+2.0G_H-1.3(1-G_H)-1.2F.
+```
+
+`F` is the solver-failure flag or risk signal.
+
+## S5. LABP Closure Loss
+
+The manuscript-level closure is
+
+```math
+n_\theta(x,R_0,s|\xi,u)=
+n_\theta(x,R_0|\xi,u)\pi_\theta(s|x,R_0,\xi,u),
+```
+
+with
+
+```math
+\pi_\theta(s|\cdot)\propto
+\pi_s^\mathrm{phys}(q_\phi)\exp[r_{\theta,s}(\cdot)].
+```
+
+The current v1 implementation predicts
+
+```math
+\hat{\tilde{\mathbf y}}=f_\theta(\xi,u),
+\quad
+\hat{\mathbf f}=\operatorname{softmax}(\ell_{\theta,s}),
+\quad
+\hat{\mathbf g}_{b,s}=\operatorname{softmax}(\ell_{\theta,b,s}).
+```
+
+The training loss is
+
+```math
+\mathcal L =
+\operatorname{MSE}(\hat{\tilde{\mathbf y}},\tilde{\mathbf y})
++\lambda_sD_\mathrm{KL}(\mathbf f\|\hat{\mathbf f})
++\lambda_{sr}D_\mathrm{KL}(\hat{\mathbf f}\|\mathbf f)
++\lambda_rD_\mathrm{KL}(\mathbf g\|\hat{\mathbf g})
++\lambda_{rr}D_\mathrm{KL}(\hat{\mathbf g}\|\mathbf g).
+```
+
+For `labp_closure_v1_radius`, the current weights are `lambda_s=0.4`, `lambda_sr=0.2`, `lambda_r=0.6` and `lambda_rr=0.1`.
+
+## S6. Observable Heads
+
+For quadrature cell `i`, the damped population weight is
+
+```math
+W_i=n_i\Delta R_iw_i(1-0.5r_i),
+```
+
+where `r_i` is failure risk clipped to `[0,1]`.
+
+The implemented SL head is
+
+```math
+Y_\mathrm{SL}=
+\sum_iW_i[p_{i,3}\Phi_{\mathrm{SL},i}+0.65p_{i,4}\Phi_{\mathrm{SL},i}].
+```
+
+The OH/TA head is
+
+```math
+Y_\mathrm{OH}=
+\sum_iW_i[0.65p_{i,1}+p_{i,2}+0.25p_{i,3}]
+\Phi_{\mathrm{OH},i}.
+```
+
+The H2O2 head defines
+
+```math
+H_i=\Phi_{\mathrm{H2O2},i}+0.15\Phi_{\mathrm{H2O2,recomb},i},
+```
+
+and
+
+```math
+Y_\mathrm{H2O2}=
+\sum_i
+\max\{W_i(p_{i,1}+p_{i,2}+0.25p_{i,3})H_i
+-0.25W_ip_{i,4}\Phi_{\mathrm{consume},i},0\}.
+```
+
+The KI/I3- net-oxidation proxy is
+
+```math
+\Phi_{\mathrm{KI},i}=
+\max[\Phi_{\mathrm{OH},i}+\Phi_{\mathrm{H2O2},i}-0.35\Phi_{\mathrm{red},i},0],
+```
+
+```math
+Y_\mathrm{KI}=
+\sum_iW_i(p_{i,1}+p_{i,2}+0.20p_{i,3})\Phi_{\mathrm{KI},i}.
+```
+
+SCL is represented only through pre-specified external correlation proxies. The default display proxy in Figure 7 is `population_fraction_v2`.
+
+## S7. External Literature Checks
+
+Literature data are not used for training. The external checks are:
+
+- Kanthale 2008: normalized SL and H2O2 trend checks.
+- RSC 2025: reported vs model-derived correlation matrix.
+- Juretic 2015: batch-flow OH/TA ordering and flow-rate/residence proxy ordering.
+
+The one-point scale diagnostic is
+
+```math
+a_m =
+\frac{Y^\mathrm{exp}_{m,1}}
+{\hat Y^\mathrm{model}_{m,1}},
+\quad
+\hat Y^\mathrm{cal}_{m,j}=a_m\hat Y^\mathrm{model}_{m,j}.
+```
+
+Correlation-matrix distance is
+
+```math
+D_\mathrm{corr}=
+\|\operatorname{Corr}(\hat{\mathbf Y})-
+\operatorname{Corr}(\mathbf Y)\|_F.
+```
+
+Digitized literature values are approximate and used for trend, correlation and ordering checks, not absolute calibration.
+
+## S8. Supplementary Figure Captions
+
+**Figure S1. Juretic 2015 flow-rate and residence-proxy check.**
+Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with residence time than with energy density alone. The residence proxy, defined as inverse flow rate, shows a positive monotonic relation with 2-HTA formation, and lower-flow conditions exceed higher-flow conditions in all same-amplitude pairings in the digitized set. This supplementary check is an ordering diagnostic for the flow head, not a calibrated residence-time-distribution model.
+
+File: `figures/draft/juretic_fig6_flow_rate_rtd_proxy_v1.png`

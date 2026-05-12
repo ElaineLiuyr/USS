@@ -1,0 +1,70 @@
+inherits: configs/base.yaml
+
+run:
+  name: single_bubble_dataset_v1
+  seed: 20260511
+  preview_sample_count: 5000
+  final_sample_count: 100000
+
+dataset:
+  output_sampling_preview: data/single_bubble/dataset_v1_sampling_preview_5k.csv
+  output_low_fidelity_preview: data/single_bubble/dataset_v1_low_fidelity_preview_5k.csv
+  output_summary_preview: results/single_bubble/dataset_v1_preview_summary.csv
+
+sampling:
+  strata:
+    normal_lhs:
+      count: 2500
+      frequency_Hz_range: [20000.0, 2000000.0]
+      pressure_Pa_range: [50000.0, 800000.0]
+      R0_m_range: [1.0e-7, 3.0e-5]
+    phase_map_dense:
+      count: 800
+      frequencies_Hz: [20000.0, 100000.0, 500000.0, 1000000.0, 2000000.0]
+      pressure_Pa_range: [50000.0, 800000.0]
+      R0_m_range: [2.0e-7, 3.0e-5]
+    threshold_boundary:
+      count: 800
+      frequency_Hz_range: [20000.0, 2000000.0]
+      pressure_Pa_range: [80000.0, 500000.0]
+      radius_factor_range_around_minnaert: [0.35, 2.5]
+    stress_high_pressure:
+      count: 500
+      frequency_Hz_range: [20000.0, 2000000.0]
+      pressure_Pa_range: [650000.0, 900000.0]
+      R0_m_range: [1.0e-7, 3.0e-5]
+    ood_frequency:
+      count: 200
+      frequency_Hz_ranges:
+        - [15000.0, 20000.0]
+        - [2000000.0, 2500000.0]
+      pressure_Pa_range: [50000.0, 800000.0]
+      R0_m_range: [1.0e-7, 3.0e-5]
+    ood_radius:
+      count: 200
+      frequency_Hz_range: [20000.0, 2000000.0]
+      pressure_Pa_range: [50000.0, 800000.0]
+      R0_m_ranges:
+        - [5.0e-8, 1.0e-7]
+        - [3.0e-5, 5.0e-5]
+  split_fractions:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+solver:
+  backend: cpu_scipy_parallel
+  workers: 12
+  cycles: 4
+  points_per_cycle: 60
+  cycles_to_analyze: 3
+  chunk_size: 6
+  mp_start_method: fork
+  method: DOP853
+  rtol: 1.0e-6
+  atol: 1.0e-9
+  max_step_period_fraction: 0.0333333333
+
+outputs:
+  append_state_priors: true
+  solver_backend_label: scipy_cpu

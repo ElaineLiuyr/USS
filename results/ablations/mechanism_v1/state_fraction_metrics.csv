@@ -1,0 +1,3 @@
+ablation,paired_worlds,state_fraction_mae,state_fraction_rmse
+no_shielding,2160,0.024877769809054377,0.05413628507308764
+fixed_distribution,2160,0.07014647056485553,0.11745583528337153

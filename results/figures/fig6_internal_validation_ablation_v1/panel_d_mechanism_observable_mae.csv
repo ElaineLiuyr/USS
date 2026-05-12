@@ -1,0 +1,9 @@
+ablation,observable,paired_log10_mae
+no_shielding,SL,2.074847555542406
+no_shielding,OH,0.8634683402531725
+no_shielding,H2O2,0.978335821626562
+no_shielding,KI,0.796654750096123
+fixed_distribution,SL,0.9394171278781064
+fixed_distribution,OH,0.7958505649642471
+fixed_distribution,H2O2,0.6975224937938118
+fixed_distribution,KI,0.4122129159945394

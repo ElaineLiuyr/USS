@@ -1,0 +1,9 @@
+{
+  "run_name": "surrogate_v1_failure_classifier",
+  "checkpoint": "models/single_bubble_surrogate/surrogate_v1_failure_classifier.pt",
+  "device": "cuda",
+  "pos_weight": 560.1570434570312,
+  "best_epoch": 14,
+  "best_val_average_precision": 0.0607292344844807,
+  "threshold": 0.9241251349449158
+}

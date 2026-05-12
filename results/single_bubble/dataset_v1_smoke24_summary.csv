@@ -1,0 +1,8 @@
+summary_type,stratum,split,state,count,failures,failure_fraction,elapsed_s,rows_per_s,workers,chunk_size
+overall,all,all,all,24,0,0.0,3.9983509397134185,6.002474610625399,4,6
+stratum_split,normal_lhs,test,all,7,0,0.0,3.9983509397134185,6.002474610625399,4,6
+stratum_split,normal_lhs,train,all,10,0,0.0,3.9983509397134185,6.002474610625399,4,6
+stratum_split,normal_lhs,val,all,7,0,0.0,3.9983509397134185,6.002474610625399,4,6
+stratum_state,normal_lhs,all,s0_low_activity,17,0,0.0,3.9983509397134185,6.002474610625399,4,6
+stratum_state,normal_lhs,all,s1_interfacial_ros,4,0,0.0,3.9983509397134185,6.002474610625399,4,6
+stratum_state,normal_lhs,all,s3_sl_active,3,0,0.0,3.9983509397134185,6.002474610625399,4,6

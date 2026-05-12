@@ -1,0 +1,5 @@
+backend,rows,elapsed_s,rows_per_s,failures,workers,gpu_failed_rows,cpu_fallback_rows,cycles,points_per_cycle,cycles_to_analyze
+cpu_scipy_sequential,32,6.499608913902193,4.92337314812193,0,1,0,0,8,120,4
+cpu_scipy_parallel_12w,32,3.5498915053904057,9.01436000266739,0,12,0,0,8,120,4
+gpu_torch_fixed_rk4,32,2.0943691530264914,15.279063843046984,0,0,0,0,8,120,4
+gpu_fixed_plus_cpu_fallback_12w,32,1.8203522861003876,17.57901492163989,0,12,0,0,8,120,4

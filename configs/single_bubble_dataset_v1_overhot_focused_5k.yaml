@@ -1,0 +1,54 @@
+inherits: configs/base.yaml
+
+run:
+  name: single_bubble_dataset_v1_overhot_focused_5k
+  seed: 20260531
+  preview_sample_count: 5000
+
+dataset:
+  output_sampling_preview: data/single_bubble/dataset_v1_overhot_focused_sampling_preview_5k.csv
+  output_low_fidelity_preview: data/single_bubble/dataset_v1_overhot_focused_low_fidelity_preview_5k.csv
+  output_summary_preview: results/single_bubble/dataset_v1_overhot_focused_preview_summary.csv
+
+sampling:
+  strata:
+    overhot_focused_lhs:
+      sampling_type: lhs
+      count: 2500
+      frequency_Hz_range: [80000.0, 140000.0]
+      pressure_Pa_range: [400000.0, 950000.0]
+      R0_m_range: [1.4e-5, 2.6e-5]
+    overhot_focused_resonance:
+      sampling_type: threshold_boundary
+      count: 1500
+      frequency_Hz_range: [80000.0, 140000.0]
+      pressure_Pa_range: [350000.0, 950000.0]
+      radius_factor_range_around_minnaert: [0.45, 0.85]
+      R0_clip_range: [1.4e-5, 3.0e-5]
+    overhot_hotspot_refine:
+      sampling_type: lhs
+      count: 1000
+      frequency_Hz_range: [95000.0, 125000.0]
+      pressure_Pa_range: [420000.0, 850000.0]
+      R0_m_range: [1.55e-5, 2.35e-5]
+  split_fractions:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+solver:
+  backend: cpu_scipy_parallel
+  workers: 12
+  cycles: 4
+  points_per_cycle: 60
+  cycles_to_analyze: 3
+  chunk_size: 6
+  mp_start_method: fork
+  method: DOP853
+  rtol: 1.0e-6
+  atol: 1.0e-9
+  max_step_period_fraction: 0.0333333333
+
+outputs:
+  append_state_priors: true
+  solver_backend_label: scipy_cpu_overhot_focused

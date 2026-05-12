@@ -1,0 +1,13 @@
+pressure_bin,pi_phys_dominant_state,count,bin_total,fraction_within_bin
+<=0.15MPa,s0_low_activity,0,0,
+<=0.15MPa,s2_radical_producing,0,0,
+<=0.15MPa,s3_sl_active,0,0,
+0.15-0.35MPa,s0_low_activity,0,0,
+0.15-0.35MPa,s2_radical_producing,0,0,
+0.15-0.35MPa,s3_sl_active,0,0,
+0.35-0.65MPa,s0_low_activity,1052,2406,0.4372402327514547
+0.35-0.65MPa,s2_radical_producing,35,2406,0.014546965918536992
+0.35-0.65MPa,s3_sl_active,1319,2406,0.5482128013300083
+>0.65MPa,s0_low_activity,1421,2569,0.553133514986376
+>0.65MPa,s2_radical_producing,6,2569,0.0023355391202802647
+>0.65MPa,s3_sl_active,1142,2569,0.4445309458933437

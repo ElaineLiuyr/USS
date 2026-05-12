@@ -1,0 +1,15 @@
+metric,value
+rows,10000.0
+valid_rows,9982.0
+failure_rows,18.0
+failure_fraction,0.0018
+Tmax_K_max,5367.70283540125
+Tmax_K_p99,3166.9000119175344
+Rmax_over_R0_max,39.26801044331136
+s4_probability_max,0.0275472437505797
+s2_probability_max,0.4132238009867758
+s0_low_activity_probability_mean,0.5158260605091448
+s1_interfacial_ros_probability_mean,0.14647963331767241
+s2_radical_producing_probability_mean,0.15467601885280446
+s3_sl_active_probability_mean,0.1809060955338552
+s4_over_hot_consuming_probability_mean,0.0021121917865228558

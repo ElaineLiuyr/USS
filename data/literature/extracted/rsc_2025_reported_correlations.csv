@@ -1,0 +1,21 @@
+source_id,doi,figure_or_text,variable_x,variable_y,correlation_type,value,notes
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,SCL_intensity,Pearson_r,0.71,Lower triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,SCL_intensity,Spearman_rho,0.77,Upper triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,I3_yield,Pearson_r,0.82,Lower triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,I3_yield,Spearman_rho,0.68,Upper triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,H2O2_yield,Pearson_r,0.56,Lower triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,H2O2_yield,Spearman_rho,0.61,Upper triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,total_ROS_yield,Pearson_r,0.78,Lower triangle in Fig. 15; also reported in text
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SL_intensity,total_ROS_yield,Spearman_rho,0.70,Upper triangle in Fig. 15; also reported in text
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SCL_intensity,I3_yield,Pearson_r,0.75,Lower triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SCL_intensity,I3_yield,Spearman_rho,0.46,Upper triangle in Fig. 15; correlation is weaker than SL/I3
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SCL_intensity,H2O2_yield,Pearson_r,0.51,Lower triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SCL_intensity,H2O2_yield,Spearman_rho,0.41,Upper triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SCL_intensity,total_ROS_yield,Pearson_r,0.72,Lower triangle in Fig. 15; also reported in text
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,SCL_intensity,total_ROS_yield,Spearman_rho,0.48,Upper triangle in Fig. 15; also reported in text
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,I3_yield,H2O2_yield,Pearson_r,0.65,Lower triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,I3_yield,H2O2_yield,Spearman_rho,0.68,Upper triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,I3_yield,total_ROS_yield,Pearson_r,0.98,Lower triangle in Fig. 15; also reported in text
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,I3_yield,total_ROS_yield,Spearman_rho,0.99,Upper triangle in Fig. 15; also reported in text
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,H2O2_yield,total_ROS_yield,Pearson_r,0.76,Lower triangle in Fig. 15
+zhu_2025_rsc_correlation,10.1039/D5MR00006H,Fig. 15,H2O2_yield,total_ROS_yield,Spearman_rho,0.77,Upper triangle in Fig. 15

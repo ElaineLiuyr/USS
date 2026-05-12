@@ -1,0 +1,55 @@
+run:
+  name: population_prior_v1_fixed_distribution
+  seed: 20260622
+
+surrogate:
+  balanced_checkpoint: models/single_bubble_surrogate/surrogate_v1_moe_mlp_baseline.pt
+  chemical_checkpoint: models/single_bubble_surrogate/surrogate_v1_moe_mlp_target_weighted.pt
+  failure_risk_checkpoint: models/single_bubble_surrogate/surrogate_v1_failure_risk_hgb.joblib
+  use_checkpoint: balanced
+
+conditions:
+  reactor_types: [uniform, standing_wave, horn_near_field]
+  frequencies_Hz: [20000.0, 40000.0, 80000.0, 150000.0, 300000.0, 500000.0, 1000000.0, 2000000.0]
+  pressures_Pa: [120000.0, 200000.0, 350000.0, 500000.0, 650000.0, 800000.0]
+  temperature_K: 298.15
+  viscosity_Pa_s: 0.001
+  surface_tension_N_m: 0.072
+  gas_saturation: 0.8
+
+space:
+  points_per_reactor: 24
+  height_m: 0.06
+  radius_m: 0.025
+  horn_lz_m: 0.018
+  horn_lr_m: 0.010
+
+radius_grid:
+  count: 48
+  min_m: 1.0e-7
+  max_m: 3.0e-5
+
+radius_state_bins:
+  count: 12
+  min_m: 1.0e-7
+  max_m: 3.0e-5
+
+worlds:
+  count_per_condition: 15
+  nuclei_modes: [small_nuclei, resonant, broad_tail]
+  number_density_range_m3: [5.0e6, 1.0e10]
+  eta_ac_range: [0.20, 0.90]
+  attenuation_strength_range: [0.0, 1.5]
+  spatial_focus_range: [0.0, 2.5]
+  fragmentation_strength_range: [0.0, 0.65]
+
+ablation:
+  disable_shielding: false
+  fixed_distribution: true
+  fixed_radius_median_m: 2.5e-6
+  fixed_radius_sigma: 1.0
+
+outputs:
+  outdir: data/virtual_worlds/population_prior_v1_fixed_distribution
+  results_dir: results/virtual_worlds/population_prior_v1_fixed_distribution
+  figure: figures/draft/population_prior_v1_fixed_distribution.png
