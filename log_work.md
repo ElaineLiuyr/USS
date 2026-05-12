@@ -65,3 +65,4 @@
 | 2026-05-12 | 完成 mean-field attenuation sensitivity 收口 | attenuation strength 已定位为 bounded nuisance/sensitivity proxy；最强 attenuation bin 中 no-shielding 对 SL/OH/H₂O₂/KI median log10 shift 为 0.365/0.306/0.284/0.277 | [attenuation_sensitivity](docs/work/2026-05-12_attenuation_sensitivity.md) |
 | 2026-05-12 | 实现空间平滑约束 | 已实现 `N_theta(x)` log-density graph smoothness penalty；standing-wave 与 horn 使用不同权重，constant-field sanity penalty 为 0 | [spatial_smoothness_constraint](docs/work/2026-05-12_spatial_smoothness_constraint.md) |
 | 2026-05-12 | 建立 reproduce_all artifact 复现入口 | 已新增 `configs/reproduce_all.yaml` 和 `scripts/reproduce_all.py`；默认复现主图/诊断/汇总表，12 个快速步骤全部通过 | [reproduce_all](docs/work/2026-05-12_reproduce_all.md) |
+| 2026-05-12 | 生成中文阶段性结果讨论文档 | 已将当前实验链条、关键数值、消融、外部文献检查、限制和专家讨论问题整理到 `result.md` | [result](result.md) |
