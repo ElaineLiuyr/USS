@@ -56,3 +56,4 @@
 | 2026-05-12 | 补齐内部验证与消融剩余 P1 项 | 已完成 freely learned states 诊断、no-RTD flow OH 消融和 no-HF correction 适用性审计，并纳入总证据表 | [internal_validation_p1_completion](docs/work/2026-05-12_internal_validation_p1_completion.md) |
 | 2026-05-12 | 启动 high-fidelity chemistry v0 | 已建立 reduced air chemistry 网络、1084 个代表点、高保真运行脚本、failure 记录和 high-vs-low 机制敏感性分析 | [high_fidelity_chemistry_v0](docs/work/2026-05-12_high_fidelity_chemistry_v0.md) |
 | 2026-05-12 | 训练 residual correction 并生成 corrected phase maps | 已训练 clipped log-space residual model，生成 corrected OH/H₂O₂ phase maps，并完成 no-HF correction peak-shift 检查 | [residual_correction_and_corrected_phase_maps](docs/work/2026-05-12_residual_correction_and_corrected_phase_maps.md) |
+| 2026-05-12 | 补齐 LABP closure formal modules | 已实现 mixture-lognormal `n_theta`、physics-prior state correction、正式 state-prior KL/main loss 和 nuisance marginalization smoke test | [labp_formal_closure_modules](docs/work/2026-05-12_labp_formal_closure_modules.md) |

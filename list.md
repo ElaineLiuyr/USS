@@ -144,11 +144,11 @@
 
 | 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
 |---|---|---|---|---|
-| [ ] | P0 | 实现 mixture-lognormal `n_theta(x,R0|xi,u)` | `src/models/labp_population.*` | K=3 或 4，可输出非负密度 |
-| [ ] | P0 | 实现状态修正 `pi_theta ∝ pi_phys exp(r_theta)` | `src/models/labp_states.*` | 状态概率受物理先验约束 |
-| [~] | P0 | 实现 KL state-prior loss | `src/losses/labp_smoke_loss.py` | smoke test 已实现 state-fraction KL + reverse-KL；正式 `pi_theta || pi_phys` KL 待接入 |
-| [~] | P0 | 实现 LABP 主损失 | `src/losses/labp_smoke_loss.py` | smoke test 已包含 observable MSE + state loss；energy/threshold 已在 virtual-world constraints/diagnostics 中接入，attenuation/smoothness 正式损失仍待接入 |
-| [ ] | P0 | 实现 nuisance marginalization | `src/inference/marginalize_u.*` | 输出 mean prediction 和 uncertainty band |
+| [x] | P0 | 实现 mixture-lognormal `n_theta(x,R0|xi,u)` | `src/models/labp_population.py` | K=3 默认 head 已实现；softplus 非负密度、softmax mixture weights、lognormal radius density 和可选空间权重 smoke test 通过 |
+| [x] | P0 | 实现状态修正 `pi_theta ∝ pi_phys exp(r_theta)` | `src/models/labp_states.py` | 已实现 physics-prior correction、概率归一化、state-fraction 积分和 KL 正则接口 |
+| [x] | P0 | 实现 KL state-prior loss | `src/losses/labp_smoke_loss.py` | 已接入正式 `KL(pi_theta || pi_phys)` 概率/ logits 两种接口，并保留 smoke loss |
+| [x] | P0 | 实现 LABP 主损失 | `src/losses/labp_smoke_loss.py` | `labp_formal_loss` 已包含 observable MSE、state supervision、state-prior KL，并支持 energy/threshold/smoothness penalty 接入 |
+| [x] | P0 | 实现 nuisance marginalization | `src/inference/marginalize_u.py`；`results/inference/nuisance_marginalization_smoke/` | 2160 个 virtual worlds 已按 144 个 condition 边缘化；输出 mean/std/q10/q50/q90 uncertainty band |
 | [x] | P0 | 训练 LABP closure smoke test | `data/virtual_worlds/labp_closure_smoke_v0/`；`models/labp_closure/labp_closure_smoke_v0.pt`；`results/labp/labp_closure_smoke_v0/` | 108-world 双头 MLP 已训练；test state-fraction MAE mean 0.046，observable log10 MAE mean 2.277 |
 | [x] | P0 | 训练 LABP v1 | `results/labp/labp_closure_v1/` | test observable log10 MAE mean 0.634；state-fraction MAE mean 0.0107；correlation distance 0.0938 |
 | [x] | P0 | 训练 radius-binned LABP closure | `results/labp/labp_closure_v1_radius/`；`models/labp_closure/labp_closure_v1_radius.pt` | 预测 12-bin × 5-state `n(R0,s)` 离散分布；test radius-state MAE mean 0.00149 |
