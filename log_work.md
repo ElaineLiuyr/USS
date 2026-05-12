@@ -45,3 +45,4 @@
 | 2026-05-12 | 编写主图和补充图 captions v0 | 已为 Figure 1-7 和 Juretic Fig. 6 补图写入投稿式 caption；SI 增加 S8 补图 caption | [figure_captions_v0](docs/work/2026-05-12_figure_captions_v0.md) |
 | 2026-05-12 | 梳理内部验证与消融状态并初始化 git 管理 | 已明确当前结果符合 v1 预期但 baseline/energy/head sensitivity 仍未完成；项目已初始化 git，生成忽略规则避免追踪大数据、模型权重和 PDF | [internal_validation_status](docs/work/2026-05-12_internal_validation_status.md) |
 | 2026-05-12 | 补齐 direct MLP 和 representative single-bubble baseline | direct MLP 已整理为正式 baseline；single-bubble representative test log10 MAE mean 3.660，明显弱于 LABP | [direct_mlp_and_single_bubble_baselines](docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md) |
+| 2026-05-12 | 完成 CatBoost/tree baseline 和 head weight sensitivity | 最佳 direct tree baseline 为 `hgb_pi_like`，test log10 MAE mean 0.707；512 组 head 权重扰动下 SL/OH 主导状态完全稳定，median corr distance 0.018 | [catboost_tree_and_head_sensitivity](docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md) |

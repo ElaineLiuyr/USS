@@ -1,0 +1,4 @@
+model,model_family,feature_set,split,rows,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean
+hgb_raw,hist_gradient_boosting,raw,train,1512,0.5237798412819695,1.1724672113967713,0.9448206065923846
+hgb_raw,hist_gradient_boosting,raw,val,324,0.8698708726778648,1.6589090999903793,0.8699373427112502
+hgb_raw,hist_gradient_boosting,raw,test,324,0.9367699846903447,2.0171300683900304,0.8183818633385125

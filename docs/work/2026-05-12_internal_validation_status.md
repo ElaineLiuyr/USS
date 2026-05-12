@@ -35,24 +35,24 @@
 
 ## 还未达标的内部验证缺口
 
-1. Direct MLP baseline 需要单独整理。
-   - 已有 no-states direct MLP ablation，但还没有按 baseline 目录和论文表格形式整理成 `results/baselines/direct_mlp/`。
-   - 需要明确它和 LABP 的区别：direct MLP 可以预测 `Y_m`，但不能输出物理状态分解。
+1. Direct MLP baseline 已完成。
+   - 已按 baseline 目录和论文表格形式整理成 `results/baselines/direct_mlp/`。
+   - 结论是 direct MLP 可以预测 `Y_m`，但不能输出物理状态分解。
 
-2. CatBoost / Pi-groups baseline 未完成。
-   - 这是对 Zhu 2025 路线的关键对照。
-   - 若时间紧，可以先做 CatBoost-like tree baseline with raw operating descriptors；Pi-groups 可作为后续增强。
+2. CatBoost / tree baseline 已完成。
+   - 已输出 `results/baselines/catboost_pi/`。
+   - 当前 `pi_like` descriptors 是 dimensionless-inspired internal descriptors，不是完整复现 Zhu 2025 Pi-groups。
 
-3. Single-bubble representative baseline 未完成。
+3. Single-bubble representative baseline 已完成。
    - 这是对“只用一个代表气泡半径解释宏观响应”的必要对照。
-   - 它通常会弱，有助于证明 population integral 必要。
+   - 它明显弱，有助于证明 population integral 必要。
 
 4. Energy budget constraint 和 no-energy ablation 未完成。
    - 当前 model 有 shielding/attenuation 机制结果，但正式 energy constraint 还没有接入。
    - 所以 no-energy ablation 目前不能直接做，应该先实现 energy budget diagnostic 或 penalty。
 
-5. Head weight sensitivity 未完成。
-   - H2O2 和 KI head 有固定权重，需要敏感性分析证明结论不依赖单一权重选择。
+5. Head weight sensitivity 已完成。
+   - H2O2 和 KI head 的 dominant state 在部分扰动场景中会在 `s1` 和 `s2` 间切换，但仍保持在预期的 interfacial / radical-producing oxidant states 内。
 
 6. Freely learned states / no RTD / no high-fidelity correction 仍是 P1 或受阻任务。
    - high-fidelity correction 未实现，所以 `no_hf_correction` 当前只能作为未来工作或设计项。
@@ -79,18 +79,15 @@
 
 推荐顺序：
 
-1. 建立 `results/baselines/direct_mlp/`，把 no-states direct MLP 结果整理成正式 direct baseline，必要时用相同 split 重训一个 clean direct MLP。
-2. 实现 single-bubble representative baseline，生成 `results/baselines/single_bubble/`。
-3. 实现 CatBoost / tree baseline；如果 CatBoost 安装麻烦，先用 scikit-learn HistGradientBoosting 或 RandomForest 作为 tree baseline，再在文稿中说明 CatBoost/Pi-groups 是 planned stronger baseline。
-4. 做 head weight sensitivity，因为它计算量小、对审稿质疑很有用。
-5. 再进入 energy budget diagnostic / no-energy ablation。
+1. 进入 energy budget diagnostic / no-energy ablation。
+2. 把 CatBoost/tree baseline 和 head sensitivity 整理进 Figure 6 或 supplementary table。
+3. 决定 freely learned states 是否作为 P1 消融继续做，还是放入 limitations / future work。
 
 最建议立即执行的任务：
 
-**direct MLP baseline packaging + single-bubble representative baseline。**
+**energy budget diagnostic + no-energy ablation。**
 
 原因：
-- 这两项都直接对应 `list.md` 中 P0 未完成项。
-- 不依赖 high-fidelity chemistry。
-- 计算量小。
-- 能让内部验证章节从“已有核心消融”推进到“baseline 体系基本完整”。
+- 这是 `list.md` 中剩余的 P0 内部验证缺口。
+- 它对应方案中的核心 physics constraint。
+- 完成后内部验证主链条会从 baseline 层推进到 constraint 层。

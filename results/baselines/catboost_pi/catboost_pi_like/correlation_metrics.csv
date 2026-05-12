@@ -1,0 +1,4 @@
+model,model_family,feature_set,split,corr_frobenius_distance,corr_mean_abs_error
+catboost_pi_like,catboost,pi_like,train,0.051316367521537266,0.008013474456055686
+catboost_pi_like,catboost,pi_like,val,0.13546373289486613,0.025113165435148965
+catboost_pi_like,catboost,pi_like,test,0.11081347692715263,0.018964570597903407

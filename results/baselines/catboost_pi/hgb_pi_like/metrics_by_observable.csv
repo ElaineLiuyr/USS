@@ -1,0 +1,13 @@
+model,model_family,feature_set,split,observable,log10_mae,log10_rmse,r2_log10
+hgb_pi_like,hist_gradient_boosting,pi_like,train,Y_SL,0.7206950438354616,2.2155139924993406,0.9102462373611693
+hgb_pi_like,hist_gradient_boosting,pi_like,train,Y_OH,0.14470345716854577,0.43660533174042926,0.9841206768464086
+hgb_pi_like,hist_gradient_boosting,pi_like,train,Y_H2O2,0.17904084208820187,0.5259124937168901,0.9819896628686734
+hgb_pi_like,hist_gradient_boosting,pi_like,train,Y_KI,0.2633974911880742,0.6443566420570025,0.9784935650238598
+hgb_pi_like,hist_gradient_boosting,pi_like,val,Y_SL,1.0808655687339144,2.4758117514887226,0.8594306021417337
+hgb_pi_like,hist_gradient_boosting,pi_like,val,Y_OH,0.38667603909336035,0.7191988548184857,0.953930484334087
+hgb_pi_like,hist_gradient_boosting,pi_like,val,Y_H2O2,0.5433174282002419,1.2158404157963258,0.9005256363553641
+hgb_pi_like,hist_gradient_boosting,pi_like,val,Y_KI,0.5634327293160751,1.214362872953251,0.9204618229325908
+hgb_pi_like,hist_gradient_boosting,pi_like,test,Y_SL,1.2926776791903507,3.5507566654498977,0.725689321654104
+hgb_pi_like,hist_gradient_boosting,pi_like,test,Y_OH,0.4365389059365929,1.0147269298404007,0.9105908381745345
+hgb_pi_like,hist_gradient_boosting,pi_like,test,Y_H2O2,0.5675688945086741,1.2475256422023973,0.8971314278947295
+hgb_pi_like,hist_gradient_boosting,pi_like,test,Y_KI,0.5326158247091977,1.3263052825462749,0.9061763771320452

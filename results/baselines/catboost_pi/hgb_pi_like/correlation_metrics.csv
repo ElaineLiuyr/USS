@@ -1,0 +1,4 @@
+model,model_family,feature_set,split,corr_frobenius_distance,corr_mean_abs_error
+hgb_pi_like,hist_gradient_boosting,pi_like,train,0.06043157449588934,0.010532021492886401
+hgb_pi_like,hist_gradient_boosting,pi_like,val,0.14081338429309245,0.025729302458040434
+hgb_pi_like,hist_gradient_boosting,pi_like,test,0.1300729752242022,0.02113038254710803

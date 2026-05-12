@@ -1,0 +1,19 @@
+{
+  "model": "hgb_raw",
+  "model_family": "hist_gradient_boosting",
+  "feature_set": "raw",
+  "feature_columns": [
+    "log10_frequency_Hz",
+    "pressure_MPa",
+    "log10_number_density_m3",
+    "eta_ac",
+    "attenuation_strength",
+    "spatial_focus",
+    "fragmentation_strength",
+    "Pa_eff_mean_over_pressure",
+    "Pa_eff_max_over_pressure",
+    "failure_risk_weighted_mean",
+    "reactor_type",
+    "nuclei_mode"
+  ]
+}

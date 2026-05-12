@@ -1,0 +1,4 @@
+model,model_family,feature_set,split,rows,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean
+catboost_pi_like,catboost,pi_like,train,1512,0.3673878044892286,0.649835503383888,0.9820665105272501
+catboost_pi_like,catboost,pi_like,val,324,0.6316668528773601,1.4849187745944183,0.8994847878050288
+catboost_pi_like,catboost,pi_like,test,324,0.7388417666158449,2.02490667477094,0.8163829885597352

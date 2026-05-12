@@ -1,0 +1,13 @@
+model,model_family,feature_set,split,corr_frobenius_distance,corr_mean_abs_error
+catboost_raw,catboost,raw,train,0.10000298365169485,0.016228152356752484
+catboost_raw,catboost,raw,val,0.16263673334592066,0.030357039298239144
+catboost_raw,catboost,raw,test,0.1569462269367661,0.026781316130621916
+catboost_pi_like,catboost,pi_like,train,0.051316367521537266,0.008013474456055686
+catboost_pi_like,catboost,pi_like,val,0.13546373289486613,0.025113165435148965
+catboost_pi_like,catboost,pi_like,test,0.11081347692715263,0.018964570597903407
+hgb_raw,hist_gradient_boosting,raw,train,0.11262250707406554,0.019503277895140322
+hgb_raw,hist_gradient_boosting,raw,val,0.149032341332406,0.0282679844334245
+hgb_raw,hist_gradient_boosting,raw,test,0.13252955490601492,0.02208303659341039
+hgb_pi_like,hist_gradient_boosting,pi_like,train,0.06043157449588934,0.010532021492886401
+hgb_pi_like,hist_gradient_boosting,pi_like,val,0.14081338429309245,0.025729302458040434
+hgb_pi_like,hist_gradient_boosting,pi_like,test,0.1300729752242022,0.02113038254710803

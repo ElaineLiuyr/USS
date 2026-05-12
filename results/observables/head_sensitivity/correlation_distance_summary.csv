@@ -1,0 +1,2 @@
+scenarios,median_corr_frobenius_distance,p90_corr_frobenius_distance,max_corr_frobenius_distance,median_corr_mean_abs_error,p90_corr_mean_abs_error
+512,0.018086110885159254,0.05010226560839337,0.07690080514955554,0.003062876783173886,0.007982370200611391

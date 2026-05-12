@@ -1,0 +1,5 @@
+model,rows,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean,corr_frobenius_distance,corr_mean_abs_error,has_latent_decomposition,notes,source
+catboost_raw,324,0.8462887922159258,2.141800059474282,0.7952217637846328,0.1569462269367661,0.026781316130621916,False,catboost direct observable baseline using raw descriptors.,results/baselines/catboost_pi/catboost_raw
+catboost_pi_like,324,0.7388417666158449,2.02490667477094,0.8163829885597352,0.11081347692715263,0.018964570597903407,False,catboost direct observable baseline using pi_like descriptors.,results/baselines/catboost_pi/catboost_pi_like
+hgb_raw,324,0.9367699846903447,2.0171300683900304,0.8183818633385125,0.13252955490601492,0.02208303659341039,False,hist_gradient_boosting direct observable baseline using raw descriptors.,results/baselines/catboost_pi/hgb_raw
+hgb_pi_like,324,0.7073503260862039,1.7848286300097427,0.8598969912138532,0.1300729752242022,0.02113038254710803,False,hist_gradient_boosting direct observable baseline using pi_like descriptors.,results/baselines/catboost_pi/hgb_pi_like

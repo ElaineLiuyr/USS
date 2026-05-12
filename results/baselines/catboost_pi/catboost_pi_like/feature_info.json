@@ -1,0 +1,23 @@
+{
+  "model": "catboost_pi_like",
+  "model_family": "catboost",
+  "feature_set": "pi_like",
+  "feature_columns": [
+    "pressure_ratio",
+    "coupled_pressure_ratio",
+    "pa_eff_mean_ratio",
+    "pa_eff_max_ratio",
+    "pa_eff_mean_over_drive",
+    "pa_eff_max_over_drive",
+    "log10_frequency_Hz",
+    "log10_minnaert_radius_m",
+    "log10_nRres3",
+    "attenuation_strength",
+    "shielding_number",
+    "fragmentation_pressure_number",
+    "focus_coupling_number",
+    "failure_risk_weighted_mean",
+    "reactor_type",
+    "nuclei_mode"
+  ]
+}

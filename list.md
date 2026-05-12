@@ -167,7 +167,7 @@
 | [~] | P0 | 实现 KI/I₃⁻ net oxidation head | `src/observables/heads.py` | smoke v0 已实现 net oxidation proxy；正式非负权重和敏感性待补 |
 | [x] | P1 | 实现 SCL correlation proxy | `src/observables/scl_check.py` | 已实现多种 correlation-only proxy；当前默认展示 `population_fraction_v2`，`flux_v1` 保留为过强相关对照，不进入主训练目标 |
 | [x] | P1 | 绘制 observable decomposition | `figures/draft/Fig5_observable_decomposition_v1.*` | 已按 observable head 组件展示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
-| [ ] | P1 | 做 head 权重敏感性分析 | `results/observables/head_sensitivity.md` | 证明结论不依赖任意权重拟合 |
+| [x] | P1 | 做 head 权重敏感性分析 | `results/observables/head_sensitivity/head_sensitivity.md` | 512 组权重扰动下 SL/OH dominant state 100% 稳定，H₂O₂ 94.1%、KI 95.3%；median corr distance 0.018 |
 
 ⸻
 
@@ -176,7 +176,7 @@
 | 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
 |---|---|---|---|---|
 | [x] | P0 | 训练 direct MLP baseline | `results/baselines/direct_mlp/` | 已将 no-states observable-only MLP 整理为正式 direct baseline；test log10 MAE mean 0.648，但无 latent decomposition |
-| [ ] | P0 | 训练 CatBoost / Π-groups baseline | `results/baselines/catboost_pi/` | 对照 Zhu 2025 路线 |
+| [x] | P0 | 训练 CatBoost / Π-groups baseline | `results/baselines/catboost_pi/` | 已完成 CatBoost/HGB raw 与 pi-like direct tree baseline；最佳 `hgb_pi_like` test log10 MAE mean 0.707，无 latent decomposition |
 | [x] | P0 | 实现 fixed bubble distribution baseline | `data/virtual_worlds/population_prior_v1_fixed_distribution/`；`results/ablations/mechanism_v1/` | 固定分布使半径-频率响应斜率从 full 的 -0.519 变为 0.010，radius-state MAE 0.0177 |
 | [x] | P0 | 实现 single-bubble representative baseline | `results/baselines/single_bubble/` | 使用 Minnaert `R0*` + `Pa_eff_max` 最近单泡响应；test log10 MAE mean 3.660，明显弱于 LABP |
 | [x] | P0 | 做 no latent states 消融 | `results/ablations/no_states/labp_closure_v1/` | direct MLP test observable log10 MAE mean 0.648；无 latent decomposition 输出 |
@@ -188,7 +188,7 @@
 | [ ] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | 检查 Juretic flow 趋势是否变差 |
 | [~] | P0 | 汇总内部验证图 | `results/ablations/labp_closure_v1_summary/summary.md`；`figures/draft/labp_closure_v1_*.png` | v1 对比表和预测图已生成；正式 Fig6 版式待整理 |
 
-当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。投稿前还需要优先补齐 CatBoost/tree baseline、head sensitivity 和 energy-budget/no-energy 约束链条。
+当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。CatBoost/tree baseline 与 head sensitivity 已完成，详见 `docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md`。投稿前内部验证剩余主缺口是 energy-budget/no-energy 约束链条，以及 P1 的 freely learned states / RTD / high-fidelity 相关消融。
 
 ⸻
 
@@ -275,7 +275,8 @@
 15. `[x]` 生成 Figure 5 observable decomposition。
 16. `[x]` 补齐 Juretic batch/flow OH 数据并更新 Figure 7；Fig. 9 与 Fig. 6 flow-rate proxy 已完成，exact RTD 仍属后续模型增强。
 17. `[x]` 补齐 direct MLP baseline packaging 和 single-bubble representative baseline。
-18. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步进入 CatBoost/tree baseline、head sensitivity 和补充图/敏感性整理。
+18. `[x]` 完成 CatBoost/tree baseline 和 head weight sensitivity。
+19. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步进入 energy budget diagnostic / no-energy ablation 和补充图整理。
 
 ⸻
 
