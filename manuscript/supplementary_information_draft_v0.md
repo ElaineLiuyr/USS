@@ -13,6 +13,7 @@ This draft collects implementation-level equations, parameter choices and reprod
 | population-prior worlds | `configs/population_prior_v1_2k.yaml`, `scripts/run_population_prior_smoke.py` | `data/virtual_worlds/population_prior_v1_2k/` |
 | LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml` | `results/labp/labp_closure_v1*/` |
 | mechanism ablations | `configs/population_prior_v1_no_shielding.yaml`, `configs/population_prior_v1_fixed_distribution.yaml` | `results/ablations/mechanism_v1/` |
+| energy-budget ablation | `configs/population_prior_v1_energy_budget.yaml`, `configs/population_prior_v1_no_energy.yaml`, `scripts/analyze_energy_budget_ablation.py` | `results/ablations/no_energy/` |
 | literature checks | `scripts/run_literature_model_checks.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_v1.png` |
 
 ## S2. Acoustic Fields and Shielding
@@ -109,6 +110,40 @@ n_u(x_i,R_j|\xi,u)=
 N_u\omega_x(x_i|u)p_R(R_j|f,u)
 S(R_j,P_a^\mathrm{eff}(x_i),f,u).
 ```
+
+### Energy-Budget Proxy
+
+For the v1 virtual-world diagnostic, the uncapped absorbed-energy proxy is computed from the same population weights used by the observable heads:
+
+```math
+E_{\mathrm{abs},u}^{\mathrm{uncapped}}
+=
+\sum_{i,j}
+n_u(x_i,R_j)\Delta R_j w_i
+\left(1-\frac{1}{2}r_{\mathrm{fail},ij}\right)
+E_{\mathrm{abs},ij}^{\mathrm{SB}} .
+```
+
+The available acoustic-energy proxy is
+
+```math
+E_{\mathrm{avail},u}
+=
+\alpha_E
+\frac{(\eta_u P_{\mathrm{drive}})^2}{2\rho c}
+A_t\tau ,
+```
+
+where `alpha_E=0.02` and `tau=1 s` in the v1 diagnostic configs. If the uncapped absorbed-energy proxy exceeds the available proxy, the whole population density is scaled by
+
+```math
+s_E=\min\left(1,\frac{E_{\mathrm{avail},u}}
+{E_{\mathrm{abs},u}^{\mathrm{uncapped}}}\right),
+\quad
+n_u \leftarrow s_E n_u .
+```
+
+The no-energy ablation sets `s_E=1` while keeping the same sampled worlds and acoustic fields. This constraint is used as an idealized virtual-world energy diagnostic, not as a calibrated acoustic power balance for a specific reactor.
 
 ## S4. Physics-Defined Activity States
 
@@ -313,3 +348,8 @@ Digitized literature values are approximate and used for trend, correlation and 
 Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with residence time than with energy density alone. The residence proxy, defined as inverse flow rate, shows a positive monotonic relation with 2-HTA formation, and lower-flow conditions exceed higher-flow conditions in all same-amplitude pairings in the digitized set. This supplementary check is an ordering diagnostic for the flow head, not a calibrated residence-time-distribution model.
 
 File: `figures/draft/juretic_fig6_flow_rate_rtd_proxy_v1.png`
+
+**Figure S2. Energy-budget diagnostic and no-energy ablation.**
+The energy-budget and no-energy virtual worlds use matched sampled worlds and acoustic fields. The diagnostic shows the uncapped absorbed-energy ratio, the pressure dependence of budget activation, and observable shifts when the energy cap is removed. Because the v1 cap scales the whole population uniformly, it constrains observable magnitudes but leaves state-fraction and radius-state-fraction decompositions essentially unchanged.
+
+File: `figures/draft/no_energy_budget_ablation_v1.png`

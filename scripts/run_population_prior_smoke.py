@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.acoustics.fields import apply_mean_field_attenuation, build_acoustic_points
+from src.constraints.energy import apply_energy_budget
 from src.inference.surrogate_predict import FailureRiskModel, SingleBubbleSurrogate
 from src.models.state_prior import append_state_priors
 from src.observables.heads import integrate_observables
@@ -64,6 +65,7 @@ def main() -> None:
     ablation_cfg = cfg.get("ablation", {})
     disable_shielding = bool(ablation_cfg.get("disable_shielding", False))
     fixed_distribution = bool(ablation_cfg.get("fixed_distribution", False))
+    disable_energy_budget = bool(ablation_cfg.get("disable_energy_budget", False))
     fixed_median_m = float(ablation_cfg.get("fixed_radius_median_m", 2.5e-6))
     fixed_sigma = float(ablation_cfg.get("fixed_radius_sigma", 1.0))
     expected_worlds = (
@@ -126,6 +128,24 @@ def main() -> None:
                     risk = risk_model.predict_probability(query)
                     combined = pd.concat([population.reset_index(drop=True), query.reset_index(drop=True), q_pred], axis=1)
                     combined["failure_risk"] = risk
+                    energy_cfg = cfg.get("energy_budget", {})
+                    energy_metrics = apply_energy_budget(
+                        combined,
+                        enabled=bool(energy_cfg.get("enabled", False)),
+                        drive_pressure_Pa=float(pressure_Pa),
+                        eta_ac=float(world.eta_ac),
+                        reactor_radius_m=float(cfg["space"].get("radius_m", 0.025)),
+                        available_fraction=float(energy_cfg.get("available_fraction", 0.02)),
+                        duration_s=float(energy_cfg.get("duration_s", 1.0)),
+                        rho_kg_m3=float(energy_cfg.get("rho_kg_m3", 997.0)),
+                        sound_speed_m_s=float(energy_cfg.get("sound_speed_m_s", 1480.0)),
+                        transducer_area_m2=(
+                            float(energy_cfg["transducer_area_m2"])
+                            if "transducer_area_m2" in energy_cfg
+                            else None
+                        ),
+                        disable_energy_budget=disable_energy_budget,
+                    )
                     combined = append_state_priors(combined)
                     observables, state_decomp = integrate_observables(combined)
                     radius_state_decomp = _radius_state_decomposition(combined, radius_state_edges)
@@ -147,6 +167,8 @@ def main() -> None:
                             "Pa_eff_max": float(pa_eff.max()),
                             "disable_shielding": disable_shielding,
                             "fixed_distribution": fixed_distribution,
+                            "disable_energy_budget": disable_energy_budget,
+                            **energy_metrics,
                             **observables,
                         }
                     )
@@ -213,7 +235,18 @@ def _summary(macro: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for reactor_type, group in macro.groupby("reactor_type"):
         row = {"reactor_type": reactor_type, "worlds": int(len(group))}
-        for col in ["Y_SL", "Y_OH", "Y_H2O2", "Y_KI", "failure_risk_weighted_mean", "Pa_eff_max"]:
+        for col in [
+            "Y_SL",
+            "Y_OH",
+            "Y_H2O2",
+            "Y_KI",
+            "failure_risk_weighted_mean",
+            "Pa_eff_max",
+            "energy_budget_ratio_uncapped",
+            "energy_budget_scale",
+        ]:
+            if col not in group:
+                continue
             row[f"{col}_min"] = float(group[col].min())
             row[f"{col}_median"] = float(group[col].median())
             row[f"{col}_max"] = float(group[col].max())
