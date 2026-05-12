@@ -162,11 +162,11 @@
 
 | 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
 |---|---|---|---|---|
-| [~] | P0 | 实现 SL head | `src/observables/heads.py` | smoke v0 已实现由 s3/s4 与 `Phi_SL` 贡献的 proxy；正式 head 待细化 |
-| [~] | P0 | 实现 OH/TA batch head | `src/observables/heads.py` | smoke v0 已输出 OH proxy；TA calibration 待细化 |
+| [x] | P0 | 实现 SL head | `src/observables/heads.py` | 已重构为 `sl_head` + `ObservableHeadConfig`，默认由 s3/s4 与 `Phi_SL` 贡献；与旧实现行为等价 |
+| [x] | P0 | 实现 OH/TA batch head | `src/observables/heads.py` | 已重构为 `oh_ta_batch_head`，默认由 s1/s2/s3 与 `Phi_OH` 贡献；TA absolute calibration 保留给文献 one-point scale |
 | [~] | P0 | 实现 OH/TA flow RTD head | `src/observables/oh_flow_head.*` | Fig. 6 flow-rate/residence proxy 检查已完成；正式 RTD head 待实现 |
-| [~] | P0 | 实现 H₂O₂ head | `src/observables/heads.py` | smoke v0 已包含生成、recombination、consume 项；权重待敏感性分析 |
-| [~] | P0 | 实现 KI/I₃⁻ net oxidation head | `src/observables/heads.py` | smoke v0 已实现 net oxidation proxy；正式非负权重和敏感性待补 |
+| [x] | P0 | 实现 H₂O₂ head | `src/observables/heads.py` | 已重构为 `h2o2_head`，生成、recombination、over-hot consume 项均可配置；head 权重敏感性已完成 |
+| [x] | P0 | 实现 KI/I₃⁻ net oxidation head | `src/observables/heads.py` | 已重构为 `ki_net_oxidation_head`，OH/H₂O₂/还原项非负权重集中配置；head 权重敏感性已完成 |
 | [x] | P1 | 实现 SCL correlation proxy | `src/observables/scl_check.py` | 已实现多种 correlation-only proxy；当前默认展示 `population_fraction_v2`，`flux_v1` 保留为过强相关对照，不进入主训练目标 |
 | [x] | P1 | 绘制 observable decomposition | `figures/draft/Fig5_observable_decomposition_v1.*` | 已按 observable head 组件展示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
 | [x] | P1 | 做 head 权重敏感性分析 | `results/observables/head_sensitivity/head_sensitivity.md` | 512 组权重扰动下 SL/OH dominant state 100% 稳定，H₂O₂ 94.1%、KI 95.3%；median corr distance 0.018 |
