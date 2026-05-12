@@ -1,0 +1,176 @@
+run:
+  name: reproduce_all_artifact_v1
+  mode: artifact
+  stop_on_error: true
+
+outputs:
+  outdir: results/reproduce_all
+  manifest_csv: results/reproduce_all/manifest.csv
+  summary_md: results/reproduce_all/summary.md
+
+prerequisites:
+  - id: single_bubble_dataset_v1_100k
+    path: data/single_bubble/dataset_v1_100k_low_fidelity.csv
+    description: Frozen 100k low-fidelity single-bubble dataset.
+    expensive_to_regenerate: true
+  - id: phase_maps_multifrequency
+    path: data/single_bubble/phase_maps_multifrequency.csv
+    description: Frozen multi-frequency low-fidelity phase-map grid.
+    expensive_to_regenerate: true
+  - id: high_fidelity_points_v0
+    path: data/single_bubble/high_fidelity_v0.csv
+    description: Reduced high-fidelity chemistry points for residual correction.
+    expensive_to_regenerate: true
+  - id: residual_correction_model
+    path: models/residual_correction/residual_correction_v0.joblib
+    description: Trained high-fidelity residual-correction model.
+    expensive_to_regenerate: false
+  - id: virtual_worlds_v1
+    path: data/virtual_worlds/population_prior_v1_2k/macro_observables.csv
+    description: Baseline population-prior virtual worlds.
+    expensive_to_regenerate: true
+  - id: virtual_worlds_v2_corrected
+    path: data/virtual_worlds/population_prior_v2_corrected/macro_observables.csv
+    description: Residual-corrected population-prior virtual worlds.
+    expensive_to_regenerate: true
+  - id: labp_v1_radius_model
+    path: models/labp_closure/labp_closure_v1_radius.pt
+    description: Trained radius-binned LABP v1 model.
+    expensive_to_regenerate: false
+  - id: labp_v2_formal_model
+    path: models/labp_closure/labp_closure_v2_formal.pt
+    description: Trained formal corrected LABP v2 model.
+    expensive_to_regenerate: false
+  - id: literature_kanthale
+    path: data/literature/kanthale_2008.csv
+    description: Extracted Kanthale 2008 model-checking data.
+    expensive_to_regenerate: false
+  - id: literature_rsc_correlations
+    path: data/literature/extracted/rsc_2025_reported_correlations.csv
+    description: Extracted RSC 2025 reported correlation data.
+    expensive_to_regenerate: false
+  - id: literature_juretic
+    path: data/literature/juretic_2015.csv
+    description: Extracted Juretic 2015 model-checking data.
+    expensive_to_regenerate: false
+
+steps:
+  - id: fig1_framework
+    description: Regenerate Figure 1 framework schematic.
+    script: scripts/plot_fig1_framework.py
+    outputs:
+      - figures/draft/Fig1_framework_v1.png
+      - figures/draft/Fig1_framework_v1.pdf
+      - results/figures/fig1_framework_v1/panel_data.json
+
+  - id: corrected_phase_maps
+    description: Apply residual-correction model and regenerate corrected phase maps.
+    script: scripts/apply_residual_correction_phase_maps.py
+    args:
+      - --config
+      - configs/residual_correction_v0.yaml
+    outputs:
+      - data/single_bubble/phase_maps_multifrequency_corrected.csv
+      - results/high_fidelity/corrected_phase_maps_summary.csv
+      - results/high_fidelity/corrected_phase_maps_summary.md
+      - figures/draft/Fig2_phase_maps_corrected.png
+      - figures/draft/Fig2_phase_maps_corrected.pdf
+
+  - id: fig4_latent_population
+    description: Regenerate radius-binned latent population prediction figure.
+    script: scripts/plot_labp_radius_state_predictions.py
+    outputs:
+      - figures/draft/Fig4_radius_binned_latent_population_v1.png
+      - results/labp/labp_closure_v1_radius/radius_state_condition_summary.csv
+
+  - id: fig5_observable_decomposition
+    description: Regenerate observable-head decomposition figure.
+    script: scripts/plot_observable_decomposition.py
+    outputs:
+      - figures/draft/Fig5_observable_decomposition_v1.png
+      - figures/draft/Fig5_observable_decomposition_v1.pdf
+      - results/figures/fig5_observable_decomposition_v1/panel_a_global_state_contribution_fractions.csv
+      - results/figures/fig5_observable_decomposition_v1/panel_b_contribution_matrix.csv
+
+  - id: fig6_internal_validation
+    description: Regenerate internal validation and ablation figure/table.
+    script: scripts/plot_fig6_internal_validation.py
+    outputs:
+      - figures/draft/Fig6_internal_validation_ablation_v3.png
+      - figures/draft/Fig6_internal_validation_ablation_v3.pdf
+      - results/figures/fig6_internal_validation_ablation_v3/internal_validation_summary_table.csv
+      - results/figures/fig6_internal_validation_ablation_v3/internal_validation_summary_table.md
+
+  - id: fig7_literature_checks
+    description: Regenerate external literature model-checking outputs.
+    script: scripts/run_literature_model_checks.py
+    outputs:
+      - figures/draft/Fig7_external_literature_checks_v1.png
+      - figures/draft/Fig7_external_literature_checks_v1.pdf
+      - results/literature/summary.md
+      - results/literature/kanthale/kanthale_model_check_metrics.csv
+      - results/literature/rsc_2025/correlation_metrics.csv
+      - results/literature/juretic/juretic_model_check_metrics.csv
+
+  - id: ablation_summary_tables
+    description: Regenerate claim-evidence and SI ablation summary tables.
+    script: scripts/build_ablation_summary.py
+    outputs:
+      - results/ablations/summary.csv
+      - results/ablations/summary.md
+      - manuscript/supplementary_tables/internal_validation_sensitivity_v1.md
+
+  - id: labp_v1_v2_comparison
+    description: Regenerate v1-v2 LABP diagnostic comparison.
+    script: scripts/compare_labp_v1_v2.py
+    outputs:
+      - results/labp/v1_v2_comparison/summary.md
+      - figures/draft/labp_v1_v2_comparison.png
+      - figures/draft/labp_v1_v2_comparison.pdf
+
+  - id: oh_flow_rtd_head_check
+    description: Regenerate OH/TA flow RTD head check.
+    script: scripts/run_oh_flow_rtd_head_check.py
+    outputs:
+      - results/observables/oh_flow_rtd_head/summary.md
+      - results/observables/oh_flow_rtd_head/oh_flow_rtd_metrics.csv
+      - figures/draft/oh_flow_rtd_head_juretic_v1.png
+      - figures/draft/oh_flow_rtd_head_juretic_v1.pdf
+
+  - id: shielding_sanity
+    description: Regenerate shielding sanity diagnostic.
+    script: scripts/analyze_shielding_sanity.py
+    outputs:
+      - results/acoustics/shielding_sanity.md
+      - results/acoustics/shielding_sanity_metrics.csv
+      - figures/draft/shielding_sanity_v1.png
+      - figures/draft/shielding_sanity_v1.pdf
+
+  - id: attenuation_sensitivity
+    description: Regenerate mean-field attenuation sensitivity diagnostic.
+    script: scripts/analyze_attenuation_sensitivity.py
+    outputs:
+      - results/acoustics/attenuation_sensitivity.md
+      - results/acoustics/attenuation_sensitivity_metrics.csv
+      - figures/draft/attenuation_sensitivity_v1.png
+      - figures/draft/attenuation_sensitivity_v1.pdf
+
+  - id: spatial_smoothness
+    description: Regenerate spatial smoothness constraint diagnostic.
+    script: scripts/analyze_spatial_smoothness_constraint.py
+    outputs:
+      - results/acoustics/spatial_smoothness.md
+      - results/acoustics/spatial_smoothness_summary.csv
+      - figures/draft/spatial_smoothness_v1.png
+      - figures/draft/spatial_smoothness_v1.pdf
+
+expected_artifacts:
+  - figures/draft/Fig2_phase_maps_multifrequency_features.png
+  - figures/draft/Fig3_state_partition_multifrequency.png
+  - figures/draft/Fig4_radius_binned_latent_population_v1.png
+  - figures/draft/Fig6_internal_validation_ablation_v3.png
+  - figures/draft/Fig7_external_literature_checks_v1.png
+  - results/ablations/summary.md
+  - results/literature/summary.md
+  - manuscript/labp_manuscript_draft_v0.md
+  - manuscript/supplementary_information_draft_v0.md

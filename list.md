@@ -253,7 +253,7 @@
 | [x] | P0 | 检查 SCL 是否只作为 correlation check | `docs/submission_claim_audit.md` | 已确认 LABP 训练 target 只有 SL/OH/H₂O₂/KI；SCL 只在 `correlation_checks` 和外部 proxy 中出现 |
 | [x] | P0 | 检查 uncertainty band 来源 | `docs/submission_claim_audit.md` | 已确认当前只能写 virtual-world/nuisance-prior spread；不能声称 calibrated uncertainty coverage |
 | [x] | P0 | 检查所有消融是否支撑主张 | `results/ablations/summary.md` | 已生成 claim-evidence 总表；覆盖 direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold/head sensitivity |
-| [ ] | P0 | 复现实验全流程 | `scripts/reproduce_all.*` | 可从配置生成主要结果和图 |
+| [x] | P0 | 复现实验全流程 | `configs/reproduce_all.yaml`；`scripts/reproduce_all.py`；`results/reproduce_all/` | artifact-mode 复现入口已通过；12 个快速复现步骤全部 ok，冻结重计算输入作为 prerequisites 检查 |
 | [ ] | P1 | 开源代码和数据准备 | GitHub/Zenodo 草稿 | 包含 license、README、数据说明 |
 | [ ] | P1 | Ultrasonics Sonochemistry 投稿格式检查 | submission checklist | 图表、摘要、亮点、声明、参考文献格式符合要求 |
 
