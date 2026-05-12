@@ -1,2 +1,2 @@
 status,high_fidelity_artifact_count,can_measure_oh_h2o2_optimum_shift,conclusion
-not_applicable_in_v1,0,False,"No high-fidelity correction model exists in v1. The current dataset, surrogate and LABP closure are low-fidelity/proxy based, so a no-HF correction ablation is the default baseline rather than a paired diagnostic."
+not_applicable_in_v1,0,False,"No trained high-fidelity residual-correction model exists in v1. High-fidelity target data may exist, but a no-HF correction ablation requires a paired corrected surrogate/phase map."

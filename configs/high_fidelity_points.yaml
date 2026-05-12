@@ -1,0 +1,71 @@
+run:
+  name: high_fidelity_points_v0
+  seed: 20260512
+
+inputs:
+  low_fidelity_dataset: data/single_bubble/dataset_v1_100k_low_fidelity.csv
+
+outputs:
+  representative_points: data/single_bubble/high_fidelity_points_v0.csv
+  representative_summary: results/high_fidelity/high_fidelity_points_v0_summary.csv
+  high_fidelity_smoke: data/single_bubble/high_fidelity_v0_smoke.csv
+  high_fidelity_failures: data/single_bubble/high_fidelity_failures.csv
+  high_fidelity_summary: results/high_fidelity/high_fidelity_v0_smoke_summary.csv
+
+sampling:
+  total_target_count: 1084
+  unique_sample_ids: true
+  exclude_low_fidelity_failures: true
+  strata:
+    over_hot_dominant_all:
+      count: 14
+      selector: dominant_state
+      state: s4_over_hot_consuming
+    high_temperature_tail:
+      count: 180
+      selector: top_numeric
+      column: Tmax_K
+    radical_producing_dominant:
+      count: 220
+      selector: dominant_state
+      state: s2_radical_producing
+    sl_active_dominant:
+      count: 220
+      selector: dominant_state
+      state: s3_sl_active
+    threshold_mixed_strong_states:
+      count: 220
+      selector: strong_state_probability_band
+      min_probability: 0.20
+      max_probability: 0.55
+    high_pressure_tail:
+      count: 100
+      selector: top_numeric
+      column: pressure_amplitude_Pa
+    low_activity_control:
+      count: 80
+      selector: dominant_state
+      state: s0_low_activity
+    interfacial_ros_control:
+      count: 50
+      selector: dominant_state
+      state: s1_interfacial_ros
+
+solver:
+  cycles: 6
+  points_per_cycle: 120
+  cycles_to_analyze: 4
+  method: DOP853
+  rtol: 1.0e-7
+  atol: 1.0e-10
+  max_step_period_fraction: 0.02
+  workers: 4
+  chunk_size: 4
+  mp_start_method: fork
+
+chemistry:
+  active_temperature_K: 900.0
+  max_active_points: 900
+  rtol: 1.0e-6
+  atol: 1.0e-12
+  max_step_fraction: 0.02

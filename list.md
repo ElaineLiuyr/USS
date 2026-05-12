@@ -73,12 +73,12 @@
 
 | 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
 |---|---|---|---|---|
-| [ ] | P0 | 确定 high-fidelity air chemistry 反应网络 | `docs/high_fidelity_chemistry.md` | 至少覆盖 H₂O/O₂/N₂/OH/H/O/HO₂/H₂O₂/NOx |
-| [ ] | P0 | 设计 10^3-10^4 代表点采样 | `configs/high_fidelity_points.yaml` | 覆盖 radical-producing、SL-active、over-hot、threshold 区 |
-| [ ] | P0 | 实现或接入高保真化学求解器 | `src/chemistry/high_fidelity.*` | 可对代表点输出 high-fidelity `q_high` |
-| [ ] | P0 | 记录 solver failure 和 stiff regimes | `data/single_bubble/high_fidelity_failures.csv` | 不静默删除失败样本 |
+| [x] | P0 | 确定 high-fidelity air chemistry 反应网络 | `docs/high_fidelity_chemistry.md` | v0 reduced network 已覆盖 H₂O/O₂/N₂/H/O/OH/HO₂/H₂O₂/N/NO/NO₂；明确为 correction target，不作为绝对产率模型 |
+| [x] | P0 | 设计 10^3-10^4 代表点采样 | `configs/high_fidelity_points.yaml`；`data/single_bubble/high_fidelity_points_v0.csv` | 已选 1084 个代表点，覆盖 s4 dominant、高温尾部、radical-producing、SL-active、threshold、高压和 controls |
+| [x] | P0 | 实现或接入高保真化学求解器 | `src/chemistry/high_fidelity.py`；`scripts/run_high_fidelity_points.py` | 已对 1084 点输出 reduced high-fidelity `q_high`；总体 32.8 rows/s，failure fraction 0.18% |
+| [x] | P0 | 记录 solver failure 和 stiff regimes | `data/single_bubble/high_fidelity_failures.csv` | 已记录 2 个 KM re-integration overflow failure；inactive chemistry-window fraction 24.35%，未静默删除 |
 | [ ] | P1 | 训练 residual correction 模型 | `src/models/residual_correction.*` | 学习 `q_high = q_low + Delta` |
-| [ ] | P1 | 评估化学机制敏感性 | `results/high_fidelity/mechanism_sensitivity.md` | 说明哪些结论对高保真校正敏感 |
+| [x] | P1 | 评估化学机制敏感性 | `results/high_fidelity/mechanism_sensitivity.md`；`figures/draft/high_fidelity_v0_sensitivity.*` | 已量化 high-vs-low OH/H₂O₂ residual；overall median Δlog10 OH=-21.86、H₂O₂=-42.32，说明必须做 residual correction 而非直接替换 |
 | [ ] | P1 | 更新单泡相图为校正版 | `figures/draft/Fig2_phase_maps_corrected.*` | 能显示 low vs corrected 的主要差异 |
 
 ⸻

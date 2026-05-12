@@ -23,9 +23,9 @@ def main() -> None:
     has_hf_correction = bool(artifacts)
     status = "ready_for_paired_ablation" if has_hf_correction else "not_applicable_in_v1"
     conclusion = (
-        "High-fidelity correction artifacts were found; a paired low-vs-corrected optimum-shift ablation should be run."
+        "Residual-correction artifacts were found; a paired low-vs-corrected optimum-shift ablation should be run."
         if has_hf_correction
-        else "No high-fidelity correction model exists in v1. The current dataset, surrogate and LABP closure are low-fidelity/proxy based, so a no-HF correction ablation is the default baseline rather than a paired diagnostic."
+        else "No trained high-fidelity residual-correction model exists in v1. High-fidelity target data may exist, but a no-HF correction ablation requires a paired corrected surrogate/phase map."
     )
     rows = [
         {
@@ -44,14 +44,15 @@ def main() -> None:
 
 def find_hf_artifacts() -> list[str]:
     patterns = [
-        "data/**/*high*fidelity*",
         "data/**/*hf*correction*",
-        "results/**/*high*fidelity*",
+        "data/**/*residual*correction*",
         "results/**/*hf*correction*",
-        "models/**/*high*fidelity*",
+        "results/**/*residual*correction*",
         "models/**/*hf*correction*",
-        "configs/**/*high*fidelity*",
+        "models/**/*residual*correction*",
         "configs/**/*hf*correction*",
+        "configs/**/*residual*correction*",
+        "src/models/*residual_correction*",
     ]
     artifacts: set[str] = set()
     for pattern in patterns:
@@ -79,7 +80,7 @@ def write_summary(path: Path, row: pd.Series, artifacts: list[str]) -> None:
         "## Interpretation",
         "",
         "- The current v1 internal validation chain is based on the low-fidelity Keller-Miksis/thermal-proxy dataset and the trained surrogate.",
-        "- Because no high-fidelity chemistry residual correction has been implemented yet, OH/H2O2 optimum shift from removing that correction cannot be measured as a paired ablation.",
+        "- Because no trained high-fidelity chemistry residual correction has been implemented yet, OH/H2O2 optimum shift from removing that correction cannot be measured as a paired ablation.",
         "- This item should be reported as a v1 limitation or moved to the high-fidelity chemistry work package before manuscript claims are made about high-fidelity correction effects.",
         "",
     ]
