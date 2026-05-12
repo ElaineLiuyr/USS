@@ -15,6 +15,7 @@ This draft collects implementation-level equations, parameter choices and reprod
 | mechanism ablations | `configs/population_prior_v1_no_shielding.yaml`, `configs/population_prior_v1_fixed_distribution.yaml` | `results/ablations/mechanism_v1/` |
 | energy-budget ablation | `configs/population_prior_v1_energy_budget.yaml`, `configs/population_prior_v1_no_energy.yaml`, `scripts/analyze_energy_budget_ablation.py` | `results/ablations/no_energy/` |
 | threshold constraint diagnostic | `configs/population_prior_v1_threshold.yaml`, `scripts/analyze_threshold_constraint.py` | `results/ablations/threshold_constraint/` |
+| internal validation evidence summary | `scripts/build_ablation_summary.py` | `results/ablations/summary.md`, `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` |
 | literature checks | `scripts/run_literature_model_checks.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_v1.png` |
 
 ## S2. Acoustic Fields and Shielding
@@ -392,7 +393,18 @@ D_\mathrm{corr}=
 
 Digitized literature values are approximate and used for trend, correlation and ordering checks, not absolute calibration.
 
-## S8. Supplementary Figure Captions
+## S8. Internal Validation and Sensitivity Tables
+
+The internal validation evidence package is provided in `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`.
+It contains:
+
+- Table S1: claim-evidence summary for LABP, direct baselines, single-scalar, single-bubble, shielding, radius-distribution, energy-budget and threshold-gate checks.
+- Table S2: Figure 6 v3 internal validation summary.
+- Table S3-S5: observable-head dominant-state stability, correlation sensitivity and magnitude sensitivity under 512 head-weight perturbations.
+
+The corresponding machine-readable tables are stored in `manuscript/supplementary_tables/*.csv`.
+
+## S9. Supplementary Figure Captions
 
 **Figure S1. Juretic 2015 flow-rate and residence-proxy check.**
 Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with residence time than with energy density alone. The residence proxy, defined as inverse flow rate, shows a positive monotonic relation with 2-HTA formation, and lower-flow conditions exceed higher-flow conditions in all same-amplitude pairings in the digitized set. This supplementary check is an ordering diagnostic for the flow head, not a calibrated residence-time-distribution model.

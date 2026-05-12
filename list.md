@@ -238,7 +238,7 @@
 | [~] | P0 | Section 8 | 写 external model checking | 初稿已挂接 Kanthale/RSC/Juretic 指标；待补最终表述 |
 | [~] | P0 | Section 9 | 写 mechanistic interpretation | 初稿已写 SL/H₂O₂/SCL/LABP interpretation；待扩写 |
 | [~] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 初稿已列出限制；待精炼为投稿版 |
-| [~] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已建立 `manuscript/figure_captions_v0.md` 和 `manuscript/supplementary_information_draft_v0.md`；敏感性/补表待继续整理 |
+| [~] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已建立 `manuscript/figure_captions_v0.md` 和 `manuscript/supplementary_information_draft_v0.md`；internal validation/sensitivity tables 已整理到 `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` |
 
 ⸻
 
@@ -250,7 +250,7 @@
 | [ ] | P0 | 检查文献是否未进入训练 | 训练脚本和数据说明 | 文献数据只在 validation pipeline 调用 |
 | [ ] | P0 | 检查 SCL 是否只作为 correlation check | 文稿和代码 | SCL 不作为主训练 target |
 | [ ] | P0 | 检查 uncertainty band 来源 | 方法和结果 | 明确来自 nuisance-variable marginalization |
-| [ ] | P0 | 检查所有消融是否支撑主张 | `results/ablations/summary.md` | no-states / single scalar activity 明显弱于 LABP |
+| [x] | P0 | 检查所有消融是否支撑主张 | `results/ablations/summary.md` | 已生成 claim-evidence 总表；覆盖 direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold/head sensitivity |
 | [ ] | P0 | 复现实验全流程 | `scripts/reproduce_all.*` | 可从配置生成主要结果和图 |
 | [ ] | P1 | 开源代码和数据准备 | GitHub/Zenodo 草稿 | 包含 license、README、数据说明 |
 | [ ] | P1 | Ultrasonics Sonochemistry 投稿格式检查 | submission checklist | 图表、摘要、亮点、声明、参考文献格式符合要求 |
@@ -280,7 +280,8 @@
 19. `[x]` 完成 energy budget diagnostic / no-energy ablation。
 20. `[x]` 完成 formal threshold constraint 与 paired diagnostic。
 21. `[x]` 把 threshold diagnostic 汇入内部验证总表和 Figure 6 v3。
-22. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步建议整理 Supplementary sensitivity tables 或开始全文投稿版压缩。
+22. `[x]` 整理 internal validation / ablation / sensitivity 总证据表。
+23. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步建议做投稿前 claim audit 或开始全文投稿版压缩。
 
 ⸻
 

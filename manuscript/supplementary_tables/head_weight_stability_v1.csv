@@ -1,0 +1,5 @@
+observable,scenarios,dominant_match_fraction,dominant_states_seen
+SL,512,1.0,s3_sl_active
+OH,512,1.0,s2_radical_producing
+H2O2,512,0.94140625,s1_interfacial_ros;s2_radical_producing
+KI,512,0.953125,s1_interfacial_ros;s2_radical_producing
