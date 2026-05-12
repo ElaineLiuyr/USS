@@ -63,5 +63,5 @@ Latent fraction 变化近似为 0：
 
 ## 下一步
 
-- 把 no-energy ablation 加入 Figure 6 内部验证总图。
-- 在正文和 SI 中明确：该 energy budget 是 virtual prior-world diagnostic，不是特定反应器的校准声功率闭合。
+- no-energy ablation 已加入 Figure 6 内部验证总图和总表。
+- 正文和 SI 中继续保持限制说明：该 energy budget 是 virtual prior-world diagnostic，不是特定反应器的校准声功率闭合。

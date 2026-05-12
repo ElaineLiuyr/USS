@@ -1,0 +1,7 @@
+ablation,metric,value
+no_shielding,state fraction MAE,0.0248777698090543
+fixed_distribution,state fraction MAE,0.0701464705648555
+no_shielding,radius-state fraction MAE,0.0023935494227762
+fixed_distribution,radius-state fraction MAE,0.0176712826188453
+no_energy,state fraction MAE,4.9366084056881074e-18
+no_energy,radius-state fraction MAE,4.2333596806686057e-19

@@ -2,9 +2,9 @@
 
 ## 当前判断
 
-当前结果符合实验方案的 v1 预期，但还没有达到投稿前最终版的内部验证要求。
+当前结果符合实验方案的 v1 预期，并且 P0 内部验证主链条已经基本闭合。
 
-更具体地说：目前已经证明 LABP closure 可以在 simulated prior worlds 上给出合理的 observable prediction 和 latent decomposition；也已经有 no-states、single-scalar、no-shielding、fixed-distribution 四类关键对照支撑主线。但是 `list.md` 中仍有 baseline 和约束类任务未完成，所以不能把内部验证章节标成全部完成。
+更具体地说：目前已经证明 LABP closure 可以在 simulated prior worlds 上给出合理的 observable prediction 和 latent decomposition；也已经有 no-states、single-scalar、direct/tree/single-bubble baselines、no-shielding、fixed-distribution 和 no-energy ablation 支撑主线。剩余工作主要是 P1 消融和 formal threshold constraint，而不是 Figure 6 主链条。
 
 ## 已经达标的核心证据
 
@@ -47,9 +47,10 @@
    - 这是对“只用一个代表气泡半径解释宏观响应”的必要对照。
    - 它明显弱，有助于证明 population integral 必要。
 
-4. Energy budget constraint 和 no-energy ablation 未完成。
-   - 当前 model 有 shielding/attenuation 机制结果，但正式 energy constraint 还没有接入。
-   - 所以 no-energy ablation 目前不能直接做，应该先实现 energy budget diagnostic 或 penalty。
+4. Energy budget constraint 和 no-energy ablation 已完成。
+   - energy cap 在 19.17% paired worlds 中触发。
+   - no-energy 在 budget-active worlds 中使 SL/OH/H2O2 median log10 shift 分别为 0.623/0.623/0.549。
+   - state fractions 基本不变，说明 v1 energy budget 是 magnitude constraint。
 
 5. Head weight sensitivity 已完成。
    - H2O2 和 KI head 的 dominant state 在部分扰动场景中会在 `s1` 和 `s2` 间切换，但仍保持在预期的 interfacial / radical-producing oxidant states 内。
@@ -65,29 +66,28 @@
 符合的部分：
 - 不是 direct ML 主线，而是 state-resolved LABP closure。
 - 单泡相图、物理状态先验、virtual prior worlds、LABP v1、radius-state decomposition、核心消融和外部 model checking 都已经形成闭环。
-- 当前结果足以支撑 manuscript v0 和 Figure 6 v1。
+- 当前结果足以支撑 manuscript v0 和更新后的 Figure 6 v1。
 
 还不符合的部分：
-- 还不能宣称完成“强消融体系”。
+- P0 强消融主链条已基本完成，但 P1 消融仍未完成。
 - 还不能宣称所有 physics constraints 都已进入训练损失。
 - 还不能宣称优于 CatBoost / Pi-groups baseline。
-- 还不能宣称能量预算约束已经被 ablation 证明必要。
+- 能量预算约束已通过 no-energy diagnostic 证明其 magnitude-control 作用，但还不能宣称这是特定反应器的校准声功率闭合。
 
 ## 下一步最应该做什么
 
-下一步优先级应是：补齐内部验证中最容易影响审稿判断的 baseline，而不是继续扩写正文。
+下一步优先级应是：把已闭合的内部验证结果写入正文，并决定是否继续做 P1 消融。
 
 推荐顺序：
 
-1. 进入 energy budget diagnostic / no-energy ablation。
-2. 把 CatBoost/tree baseline 和 head sensitivity 整理进 Figure 6 或 supplementary table。
-3. 决定 freely learned states 是否作为 P1 消融继续做，还是放入 limitations / future work。
+1. 将 Figure 6 总图和 `internal_validation_summary_table.md` 写入 Section 7。
+2. 做 formal threshold constraint，或将其明确放入下一版模型。
+3. 决定 freely learned states / RTD / high-fidelity correction 是否作为 P1 消融继续做，还是放入 limitations / future work。
 
 最建议立即执行的任务：
 
-**energy budget diagnostic + no-energy ablation。**
+**写 Section 7 internal validation and ablation。**
 
 原因：
-- 这是 `list.md` 中剩余的 P0 内部验证缺口。
-- 它对应方案中的核心 physics constraint。
-- 完成后内部验证主链条会从 baseline 层推进到 constraint 层。
+- Figure 6 总图已经包含 baseline、latent reconstruction、shielding、fixed distribution 和 no-energy。
+- 现在需要把结果写成论文判断，而不是继续堆新图。

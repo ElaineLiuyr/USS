@@ -32,7 +32,7 @@ Observable-head contributions are decomposed by latent activity state. SL is dom
 File: `figures/draft/Fig5_observable_decomposition_v1.png`
 
 **Figure 6. Internal validation and mechanism ablations.**
-The full LABP closure is compared with reduced baselines and mechanism ablations on simulated prior worlds. The state-resolved model preserves observable prediction accuracy while also recovering the latent decomposition, whereas a single-scalar activity model loses much of the multi-observable structure. Removing shielding changes the high-attenuation, high-pressure response, and fixing the radius distribution suppresses the radius-frequency response, showing that attenuation and dynamic population redistribution are mechanism-bearing components rather than decorative complexity.
+The full LABP closure is compared with direct MLP, tree/Pi, single-scalar and representative single-bubble baselines, followed by mechanism ablations on simulated prior worlds. The state-resolved model preserves observable prediction accuracy while also recovering the latent decomposition, whereas the single-scalar and representative single-bubble baselines lose important multi-observable structure. Removing shielding changes the high-attenuation, high-pressure response; fixing the radius distribution suppresses the radius-frequency response; and removing the energy-budget cap inflates budget-active SL, OH and H2O2 magnitudes while leaving state fractions nearly unchanged. Together, these checks show that latent states, dynamic radius redistribution, shielding and energy-budget magnitude control play distinct roles in the closure.
 
 File: `figures/draft/Fig6_internal_validation_ablation_v1.png`
 

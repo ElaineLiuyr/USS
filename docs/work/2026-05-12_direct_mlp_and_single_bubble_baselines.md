@@ -38,6 +38,5 @@ Test split 核心指标：
 
 ## 下一步
 
-- 补 CatBoost/tree baseline。
-- 做 head weight sensitivity。
-- 再处理 energy budget diagnostic / no-energy ablation。
+- CatBoost/tree baseline、head weight sensitivity 和 energy budget diagnostic 已完成。
+- 当前这些结果已经汇入 Figure 6 总图和内部验证总表。

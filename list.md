@@ -186,9 +186,9 @@
 | [ ] | P1 | 做 freely learned states 消融 | `results/ablations/free_states/` | 对比 physics-defined states 的泛化和可解释性 |
 | [ ] | P1 | 做 no high-fidelity correction 消融 | `results/ablations/no_hf_correction/` | 检查 OH/H₂O₂ optimum 是否偏移 |
 | [ ] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | 检查 Juretic flow 趋势是否变差 |
-| [~] | P0 | 汇总内部验证图 | `results/ablations/labp_closure_v1_summary/summary.md`；`figures/draft/labp_closure_v1_*.png` | v1 对比表和预测图已生成；正式 Fig6 版式待整理 |
+| [x] | P0 | 汇总内部验证图 | `figures/draft/Fig6_internal_validation_ablation_v1.*`；`results/figures/fig6_internal_validation_ablation_v1/internal_validation_summary_table.*` | 已把 direct/tree/single-bubble baselines、no-shielding、fixed-distribution 和 no-energy ablation 汇入 Figure 6 与内部验证总表 |
 
-当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。CatBoost/tree baseline 与 head sensitivity 已完成，详见 `docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md`。energy budget diagnostic / no-energy ablation 已完成，详见 `docs/work/2026-05-12_energy_budget_no_energy_ablation.md`。投稿前内部验证剩余主缺口是 formal threshold constraint、Fig6 总图更新，以及 P1 的 freely learned states / RTD / high-fidelity 相关消融。
+当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。CatBoost/tree baseline 与 head sensitivity 已完成，详见 `docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md`。energy budget diagnostic / no-energy ablation 已完成，详见 `docs/work/2026-05-12_energy_budget_no_energy_ablation.md`。Figure 6 内部验证总图与总表已闭合，详见 `docs/work/2026-05-12_fig6_internal_validation.md`。投稿前内部验证剩余主缺口是 formal threshold constraint，以及 P1 的 freely learned states / RTD / high-fidelity 相关消融。
 
 ⸻
 
@@ -216,7 +216,7 @@
 | [x] | P0 | Figure 3 | Physics-defined state partition | 已生成 `figures/draft/Fig3_state_partition_multifrequency.png`，显示 s0-s4 来自单泡物理相图 |
 | [~] | P0 | Figure 4 | Latent population predictions | 草图已生成 `figures/draft/Fig4_radius_binned_latent_population_v1.png`；主文版式待精修 |
 | [x] | P0 | Figure 5 | Observable decomposition | 已生成 `figures/draft/Fig5_observable_decomposition_v1.png` 和 PDF，显示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
-| [x] | P0 | Figure 6 | Internal validation + ablation | 已生成 `figures/draft/Fig6_internal_validation_ablation_v1.png` 和 PDF；panel 数据已导出 |
+| [x] | P0 | Figure 6 | Internal validation + ablation | 已更新 `figures/draft/Fig6_internal_validation_ablation_v1.png` 和 PDF；no-energy ablation 与内部验证总表已加入 |
 | [x] | P0 | Figure 7 | External literature checks | 已生成 Kanthale + Juretic + RSC 2025 草图 |
 | [~] | P1 | Supplementary figures | 参数敏感性、solver failure、uncertainty | 已加入 Juretic Fig. 6 residence-proxy 补图 caption；参数敏感性和 solver failure 补图待整理 |
 
@@ -233,7 +233,7 @@
 | [~] | P0 | Section 4 | 写 LABP closure | 主文已保留 `n_theta/pi_theta/loss` 关键公式；实现细节已移入补充材料草稿 |
 | [~] | P0 | Section 5 | 写 observable heads | 主文保留通用 head 和 SL/OH 示例；H₂O₂/KI 细节已移入补充材料草稿 |
 | [~] | P0 | Section 6 | 写 training on prior worlds | 初稿已明确 reduced-order closure，不是真实反演；待补训练细节 |
-| [~] | P0 | Section 7 | 写 internal validation and ablation | 初稿已挂接 LABP/no-states/single-scalar/shielding/fixed-distribution 结果；待写成完整结果段 |
+| [~] | P0 | Section 7 | 写 internal validation and ablation | 初稿已挂接 LABP/no-states/single-scalar/shielding/fixed-distribution/no-energy 结果；待写成完整结果段 |
 | [~] | P0 | Section 8 | 写 external model checking | 初稿已挂接 Kanthale/RSC/Juretic 指标；待补最终表述 |
 | [~] | P0 | Section 9 | 写 mechanistic interpretation | 初稿已写 SL/H₂O₂/SCL/LABP interpretation；待扩写 |
 | [~] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 初稿已列出限制；待精炼为投稿版 |
@@ -277,7 +277,7 @@
 17. `[x]` 补齐 direct MLP baseline packaging 和 single-bubble representative baseline。
 18. `[x]` 完成 CatBoost/tree baseline 和 head weight sensitivity。
 19. `[x]` 完成 energy budget diagnostic / no-energy ablation。
-20. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步更新 Fig6 内部验证总图并整理补充材料表格。
+20. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步进入 formal threshold constraint 或补充材料敏感性表整理。
 
 ⸻
 
