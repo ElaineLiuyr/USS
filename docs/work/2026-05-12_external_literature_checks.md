@@ -61,14 +61,14 @@ Juretic 2015:
 - Fig. 6 flow rate vs 2-HTA Spearman = -0.916。
 - Fig. 6 residence proxy `1 / flow_rate` vs 2-HTA Spearman = 0.916。
 - 同一 amplitude 下 lower-flow/higher-residence 点高于 higher-flow 点的比例 = 24/24。
-- Residence-time-resolved RTD head 仍需要 chamber-volume/RTD 细节；当前是 flow-rate proxy 检查。
+- 后续已实现 reduced-order OH/TA flow RTD head；Juretic Fig. 6 仍只能作为 mean-residence proxy 检查，因为文献没有给出逐点 RTD。
 
 ## 结论
 
 - Kanthale 趋势检查可以作为当前模型外部支持，但声功率到声压的映射仍是理想化近似。
 - RSC 相关矩阵检查支持对 SCL 采用独立的 interfacial-state proxy，而不是简单使用 s1 的 OH/H2O2 绝对通量。
 - 该 SCL proxy 仍只用于外部相关性检查，不作为主训练目标或绝对强度预测。
-- Juretic Fig. 9 已支持 batch > flow 的外部趋势检查；Fig. 6 已支持 flow-rate/residence proxy 检查。严格 RTD flow-head 验证仍需补充 residence-time distribution 数据。
+- Juretic Fig. 9 已支持 batch > flow 的外部趋势检查；Fig. 6 已支持 flow-rate/residence proxy 检查。当前 formal flow head 是 reduced-order/proxy head，严格校准验证仍需补充 residence-time distribution 数据。
 
 ## 复现命令
 

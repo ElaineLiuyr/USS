@@ -28,4 +28,4 @@
 ## 当前边界
 
 - 本次只完成 SL、OH/TA batch、H2O2、KI/I3 observable heads 的代码重构和配置化。
-- `OH/TA flow RTD head` 仍未正式实现，下一步应新增 `src/observables/oh_flow_head.py` 并接入 Juretic residence-time 检查。
+- `OH/TA flow RTD head` 已在后续步骤中实现，见 `docs/work/2026-05-12_oh_flow_rtd_head.md`。

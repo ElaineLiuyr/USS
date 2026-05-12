@@ -406,10 +406,10 @@ The corresponding machine-readable tables are stored in `manuscript/supplementar
 
 ## S9. Supplementary Figure Captions
 
-**Figure S1. Juretic 2015 flow-rate and residence-proxy check.**
-Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with residence time than with energy density alone. The residence proxy, defined as inverse flow rate, shows a positive monotonic relation with 2-HTA formation, and lower-flow conditions exceed higher-flow conditions in all same-amplitude pairings in the digitized set. This supplementary check is an ordering diagnostic for the flow head, not a calibrated residence-time-distribution model.
+**Figure S1. Juretic 2015 flow-rate and OH/TA RTD-head check.**
+Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with a residence-time-distribution head than with an amplitude-only no-RTD head. The reduced-order head uses a mean residence proxy derived from inverse flow rate and integrates the cumulative unit-rate OH/TA response over a normalized RTD. It gives a monotonic ordering consistent with all same-amplitude flow-rate pairings in the digitized set. This is a proxy validation of the flow head, not a calibrated RTD reconstruction of the Juretic reactor.
 
-File: `figures/draft/juretic_fig6_flow_rate_rtd_proxy_v1.png`
+File: `figures/draft/oh_flow_rtd_head_juretic_v1.png`
 
 **Figure S2. Energy-budget diagnostic and no-energy ablation.**
 The energy-budget and no-energy virtual worlds use matched sampled worlds and acoustic fields. The diagnostic shows the uncapped absorbed-energy ratio, the pressure dependence of budget activation, and observable shifts when the energy cap is removed. Because the v1 cap scales the whole population uniformly, it constrains observable magnitudes but leaves state-fraction and radius-state-fraction decompositions essentially unchanged.

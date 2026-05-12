@@ -164,7 +164,7 @@
 |---|---|---|---|---|
 | [x] | P0 | 实现 SL head | `src/observables/heads.py` | 已重构为 `sl_head` + `ObservableHeadConfig`，默认由 s3/s4 与 `Phi_SL` 贡献；与旧实现行为等价 |
 | [x] | P0 | 实现 OH/TA batch head | `src/observables/heads.py` | 已重构为 `oh_ta_batch_head`，默认由 s1/s2/s3 与 `Phi_OH` 贡献；TA absolute calibration 保留给文献 one-point scale |
-| [~] | P0 | 实现 OH/TA flow RTD head | `src/observables/oh_flow_head.*` | Fig. 6 flow-rate/residence proxy 检查已完成；正式 RTD head 待实现 |
+| [x] | P0 | 实现 OH/TA flow RTD head | `src/observables/oh_flow_head.py` | 已实现 RTD 积分形式 `Y_OH,flow = source_rate * int A(t)E(t)dt`；Juretic Fig. 6 检查 Spearman(RTD head, OH)=0.960，same-amplitude strict accuracy=1.000 |
 | [x] | P0 | 实现 H₂O₂ head | `src/observables/heads.py` | 已重构为 `h2o2_head`，生成、recombination、over-hot consume 项均可配置；head 权重敏感性已完成 |
 | [x] | P0 | 实现 KI/I₃⁻ net oxidation head | `src/observables/heads.py` | 已重构为 `ki_net_oxidation_head`，OH/H₂O₂/还原项非负权重集中配置；head 权重敏感性已完成 |
 | [x] | P1 | 实现 SCL correlation proxy | `src/observables/scl_check.py` | 已实现多种 correlation-only proxy；当前默认展示 `population_fraction_v2`，`flux_v1` 保留为过强相关对照，不进入主训练目标 |
@@ -276,7 +276,7 @@
 13. `[x]` 整理 Figure 6 内部验证与消融总图。
 14. `[x]` 做 Kanthale、RSC 2025、Juretic 外部 model checking；三者已有 v1，Juretic Fig. 6 flow-rate/residence proxy 已补。
 15. `[x]` 生成 Figure 5 observable decomposition。
-16. `[x]` 补齐 Juretic batch/flow OH 数据并更新 Figure 7；Fig. 9 与 Fig. 6 flow-rate proxy 已完成，exact RTD 仍属后续模型增强。
+16. `[x]` 补齐 Juretic batch/flow OH 数据并更新 Figure 7；Fig. 9 与 Fig. 6 flow-rate proxy 已完成；OH/TA flow RTD head 已作为 mean-residence proxy 实现，exact calibrated RTD 仍需新实验或原始 RTD 数据。
 17. `[x]` 补齐 direct MLP baseline packaging 和 single-bubble representative baseline。
 18. `[x]` 完成 CatBoost/tree baseline 和 head weight sensitivity。
 19. `[x]` 完成 energy budget diagnostic / no-energy ablation。

@@ -1,0 +1,10 @@
+metric,value
+rows,16.0
+spearman_rtd_head_vs_OH,0.9595293252595741
+spearman_no_rtd_head_vs_OH,0.2184427412902197
+spearman_residence_proxy_vs_OH,0.9162459426339772
+same_amplitude_pair_count,24.0
+observed_low_flow_higher_fraction,1.0
+rtd_same_amplitude_strict_accuracy,1.0
+no_rtd_same_amplitude_strict_accuracy,0.0
+no_rtd_same_amplitude_tie_aware_score,0.5

@@ -263,7 +263,7 @@ Kanthale 2008: normalized trend checks give global Spearman correlations of 0.96
 
 RSC 2025: the reported multi-observable correlation matrix is compared with model-derived proxies. The selected `population_fraction_v2` SCL proxy gives Spearman pair MAE 0.183 and matrix Frobenius distance 0.962. The old flux-like SCL proxy over-couples SCL to bulk oxidant observables, which supports treating SCL as a separate interfacial/correlation diagnostic.
 
-Juretic 2015: Fig. 9 digitization shows batch 2-HTA/OH exceeds continuous flow in 4/4 comparable energy-density bins. Fig. 6 digitization gives flow rate vs OH Spearman -0.916 and residence proxy `1 / flow_rate` vs OH Spearman 0.916; lower-flow/higher-residence points exceed higher-flow points in 24/24 same-amplitude comparisons.
+Juretic 2015: Fig. 9 digitization shows batch 2-HTA/OH exceeds continuous flow in 4/4 comparable energy-density bins. Fig. 6 digitization gives flow rate vs OH Spearman -0.916, residence proxy `1 / flow_rate` vs OH Spearman 0.916, and formal reduced-order RTD-head score vs OH Spearman 0.960; lower-flow/higher-residence points exceed higher-flow points in 24/24 same-amplitude comparisons.
 
 Figure callout: Fig. 7 and supplementary Juretic flow-rate proxy figure.
 

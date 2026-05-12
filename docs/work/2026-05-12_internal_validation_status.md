@@ -55,9 +55,9 @@
 5. Head weight sensitivity 已完成。
    - H2O2 和 KI head 的 dominant state 在部分扰动场景中会在 `s1` 和 `s2` 间切换，但仍保持在预期的 interfacial / radical-producing oxidant states 内。
 
-6. Freely learned states / no RTD / no high-fidelity correction 仍是 P1 或受阻任务。
-   - high-fidelity correction 未实现，所以 `no_hf_correction` 当前只能作为未来工作或设计项。
-   - RTD head 未正式实现，所以 `no_rtd` 还不能作为严格消融。
+6. Freely learned states / no RTD / no high-fidelity correction 最初属于 P1 或受阻任务；后续已补齐。
+   - high-fidelity correction 后续已实现 residual correction，并进入 LABP v2 stress-test 配置。
+   - OH/TA flow RTD head 后续已作为 reduced-order mean-residence proxy 实现；校准 RTD 仍需要原始 RTD 或自有实验。
 
 ## 是否符合原实验方案预期
 
