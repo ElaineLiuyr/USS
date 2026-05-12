@@ -61,3 +61,4 @@
 | 2026-05-12 | 生成 LABP v1 vs v2 对比表和诊断图 | 已比较 observable error、latent MAE、OH/KI 动态范围和 residual correction shift；结论为 v2 更适合作为 high-fidelity sensitivity/stress test | [labp_v1_v2_comparison](docs/work/2026-05-12_labp_v1_v2_comparison.md) |
 | 2026-05-12 | 重构 observable heads | 已将 SL、OH/TA batch、H₂O₂ 和 KI/I₃⁻ heads 拆成可配置函数；默认输出与旧实现行为等价 | [observable_heads_refactor](docs/work/2026-05-12_observable_heads_refactor.md) |
 | 2026-05-12 | 实现 OH/TA flow RTD head | 已新增 reduced-order RTD 积分 head；Juretic Fig. 6 检查 Spearman(RTD head, OH)=0.960，same-amplitude strict accuracy=1.000 | [oh_flow_rtd_head](docs/work/2026-05-12_oh_flow_rtd_head.md) |
+| 2026-05-12 | 完成 shielding sanity 检查 | full/no-shielding paired worlds 显示高 attenuation/high pressure 下 no-shielding 系统性抬高 SL/OH/H₂O₂/KI，支持 shielding limiting effect | [shielding_sanity](docs/work/2026-05-12_shielding_sanity.md) |
