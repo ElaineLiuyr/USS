@@ -1,0 +1,4 @@
+model,metric,value
+state_resolved_labp_v1,integrated state MAE,0.0106657860501995
+radius_binned_labp_v1,integrated state MAE,0.0074452639189042
+radius_binned_labp_v1,radius-state MAE,0.0014924119608049

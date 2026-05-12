@@ -1,0 +1,7 @@
+model,rows,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean,corr_frobenius_distance,corr_mean_abs_error,has_latent_decomposition,notes,source
+state_resolved_labp_v1,324,0.6344926335388291,1.32544303599179,0.9131697843826956,0.0937822521014083,0.0169789275177967,True,Reference LABP model for baseline comparison.,results/labp/labp_closure_v1
+radius_binned_labp_v1,324,0.5332488112340901,1.1634143401519088,0.9319401179191747,0.1485099920479691,0.027617623885528,True,Reference LABP model for baseline comparison.,results/labp/labp_closure_v1_radius
+direct_mlp,324,0.6480254415214358,1.1952943933351403,0.9273734492772356,0.1010802480838194,0.0184594285136694,False,Packaged from no-states direct MLP ablation; predicts observables only.,results/ablations/no_states/labp_closure_v1
+hgb_pi_like,324,0.7073503260862039,1.784828630009743,0.8598969912138532,0.1300729752242022,0.021130382547108,False,hist_gradient_boosting direct observable baseline using pi_like descriptors.,results/baselines/catboost_pi/hgb_pi_like
+single_scalar_activity,324,1.380814508294387,1.969589426877468,0.7966656811729769,0.9381542260031724,0.1658931967654884,False,One-dimensional activity bottleneck ablation.,results/ablations/single_scalar_activity/labp_closure_v1
+single_bubble_representative,324,3.660014766327326,5.292723599182981,-0.3267467356071944,0.0965501264115099,0.0159613113541563,False,Minnaert-radius representative bubble at Pa_eff_max; one train-split log-scale intercept per observable.,data/single_bubble/dataset_v1_100k_low_fidelity.csv

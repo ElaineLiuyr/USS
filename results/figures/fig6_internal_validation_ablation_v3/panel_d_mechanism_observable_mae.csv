@@ -1,0 +1,17 @@
+ablation,observable,paired_log10_mae
+no_shielding,SL,2.074847555542406
+no_shielding,OH,0.8634683402531725
+no_shielding,H2O2,0.978335821626562
+no_shielding,KI,0.796654750096123
+fixed_distribution,SL,0.9394171278781064
+fixed_distribution,OH,0.7958505649642471
+fixed_distribution,H2O2,0.6975224937938118
+fixed_distribution,KI,0.4122129159945394
+no_energy,SL,0.1361653683644985
+no_energy,OH,0.1361653683644985
+no_energy,H2O2,0.1221456950732179
+no_energy,KI,0.0694472866627438
+threshold_constraint,SL,0.4749400283616132
+threshold_constraint,OH,0.1588674941012647
+threshold_constraint,H2O2,0.2853755094104618
+threshold_constraint,KI,0.0272551520728037

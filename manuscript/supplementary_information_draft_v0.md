@@ -403,3 +403,8 @@ File: `figures/draft/juretic_fig6_flow_rate_rtd_proxy_v1.png`
 The energy-budget and no-energy virtual worlds use matched sampled worlds and acoustic fields. The diagnostic shows the uncapped absorbed-energy ratio, the pressure dependence of budget activation, and observable shifts when the energy cap is removed. Because the v1 cap scales the whole population uniformly, it constrains observable magnitudes but leaves state-fraction and radius-state-fraction decompositions essentially unchanged.
 
 File: `figures/draft/no_energy_budget_ablation_v1.png`
+
+**Figure S3. Cavitation-threshold constraint diagnostic.**
+The threshold and no-threshold virtual worlds use matched sampled worlds, acoustic fields and nuclei priors. The diagnostic shows the weighted `P_a^\mathrm{eff}/P_\mathrm{th}` distribution, pressure dependence of strong-state suppression, threshold-active observable shifts, and global state-composition changes. Unlike the v1 energy budget, the threshold gate selectively suppresses `s2/s3/s4` and changes latent composition.
+
+File: `figures/draft/threshold_constraint_diagnostic_v1.png`

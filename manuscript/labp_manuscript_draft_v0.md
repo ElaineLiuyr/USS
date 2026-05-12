@@ -28,10 +28,10 @@ Acoustic cavitation; sonochemistry; latent bubble population; Keller-Miksis; son
 |---|---|---|---|
 | Single-bubble physics defines activity regimes | 100k low-fidelity dataset; multi-frequency phase maps; s0-s4 prior | `figures/draft/Fig2_phase_maps_multifrequency_features.png`, `figures/draft/Fig3_state_partition_multifrequency.png` | draft-ready |
 | LABP predicts latent state and observable response in simulated prior worlds | 2160 virtual worlds; LABP v1 test observable log10 MAE 0.634; state-fraction MAE 0.0107 | `results/ablations/labp_closure_v1_summary/summary.md`, `figures/draft/Fig4_radius_binned_latent_population_v1.png` | draft-ready |
-| A single scalar activity is insufficient | single-scalar ablation mean log10 MAE 1.381 and correlation distance 0.938 | `figures/draft/Fig6_internal_validation_ablation_v1.png` | draft-ready |
+| A single scalar activity is insufficient | single-scalar ablation mean log10 MAE 1.381 and correlation distance 0.938 | `figures/draft/Fig6_internal_validation_ablation_v3.png` | draft-ready |
 | Dynamic radius distribution matters | fixed distribution changes radius-frequency slope from -0.519 to 0.010 | `results/ablations/mechanism_v1/summary.md` | draft-ready |
 | Shielding is mechanistically active | no-shielding shifts high attenuation/high pressure observables upward | `results/ablations/mechanism_v1/summary.md` | draft-ready |
-| Energy budget constrains magnitude | no-energy cap active in 19.17% of virtual worlds; budget-active SL/OH/H2O2 median log10 shifts 0.623/0.623/0.549 | `results/ablations/no_energy/summary.md`, `figures/draft/Fig6_internal_validation_ablation_v1.png` | draft-ready |
+| Energy and threshold constraints affect different model aspects | no-energy cap active in 19.17% of virtual worlds; budget-active SL/OH/H2O2 median log10 shifts 0.623/0.623/0.549; threshold gate state-fraction MAE 0.049 | `results/ablations/no_energy/summary.md`, `results/ablations/threshold_constraint/summary.md`, `figures/draft/Fig6_internal_validation_ablation_v3.png` | draft-ready |
 | Literature checks support trend and correlation plausibility | Kanthale, RSC 2025 and Juretic checks without fitting | `figures/draft/Fig7_external_literature_checks_v1.png`, `results/literature/summary.md` | draft-ready with caveats |
 | High-fidelity chemistry improves chemical realism | not yet implemented | planned `docs/high_fidelity_chemistry.md` | pending |
 
@@ -64,7 +64,7 @@ The contributions are:
 1. A multiscale simulation workflow coupling idealized acoustic fields, Keller-Miksis single-bubble simulations and population-prior virtual reactors.
 2. A physics-defined state prior over five bubble activity classes, avoiding arbitrary latent labels.
 3. A state-resolved LABP closure that predicts both macroscopic observables and latent state/radius decomposition.
-4. Ablations showing that a single activity scalar, fixed bubble distribution, no-shielding and no-energy variants lose distinct parts of the modeled structure.
+4. Ablations showing that a single activity scalar, fixed bubble distribution, no-shielding, no-energy and threshold-gated variants affect distinct parts of the modeled structure.
 5. External model checking against Kanthale 2008, RSC 2025 and Juretic 2015 without fitting literature data.
 
 ## 2. Methods

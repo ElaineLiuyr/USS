@@ -15,10 +15,10 @@ OBS_LABELS = ["SL", "OH", "H2O2", "KI"]
 
 
 def main() -> None:
-    outdir = ROOT / "results/figures/fig6_internal_validation_ablation_v1"
+    outdir = ROOT / "results/figures/fig6_internal_validation_ablation_v3"
     outdir.mkdir(parents=True, exist_ok=True)
-    figure_png = ROOT / "figures/draft/Fig6_internal_validation_ablation_v1.png"
-    figure_pdf = ROOT / "figures/draft/Fig6_internal_validation_ablation_v1.pdf"
+    figure_png = ROOT / "figures/draft/Fig6_internal_validation_ablation_v3.png"
+    figure_pdf = ROOT / "figures/draft/Fig6_internal_validation_ablation_v3.pdf"
     figure_png.parent.mkdir(parents=True, exist_ok=True)
 
     baseline = _baseline_summary()
@@ -38,9 +38,24 @@ def main() -> None:
     no_energy_radius = pd.read_csv(ROOT / "results/ablations/no_energy/radius_fraction_metrics.csv")
     no_energy_corr = pd.read_csv(ROOT / "results/ablations/no_energy/correlation_metrics.csv")
 
-    mechanism_impact = _mechanism_observable_mae(mechanism_macro, no_energy_macro)
+    threshold_macro = pd.read_csv(ROOT / "results/ablations/threshold_constraint/paired_macro_metrics.csv")
+    threshold_shift = pd.read_csv(ROOT / "results/ablations/threshold_constraint/observable_shift_by_subset.csv")
+    threshold_state = pd.read_csv(ROOT / "results/ablations/threshold_constraint/state_fraction_metrics.csv")
+    threshold_radius = pd.read_csv(ROOT / "results/ablations/threshold_constraint/radius_fraction_metrics.csv")
+    threshold_corr = pd.read_csv(ROOT / "results/ablations/threshold_constraint/correlation_metrics.csv")
+
+    mechanism_impact = _mechanism_observable_mae(mechanism_macro, no_energy_macro, threshold_macro)
     energy_shift = _energy_active_shift(no_energy_shift)
-    fraction_impact = _mechanism_fraction_impact(state_fraction, radius_fraction, no_energy_state, no_energy_radius)
+    threshold_active_shift = _threshold_active_shift(threshold_shift)
+    constraint_shift = _constraint_active_shift(energy_shift, threshold_active_shift)
+    fraction_impact = _mechanism_fraction_impact(
+        state_fraction,
+        radius_fraction,
+        no_energy_state,
+        no_energy_radius,
+        threshold_state,
+        threshold_radius,
+    )
     summary_table = _internal_validation_summary_table(
         baseline=baseline,
         mechanism_macro=mechanism_macro,
@@ -53,6 +68,11 @@ def main() -> None:
         no_energy_state=no_energy_state,
         no_energy_radius=no_energy_radius,
         no_energy_corr=no_energy_corr,
+        threshold_macro=threshold_macro,
+        threshold_shift=threshold_shift,
+        threshold_state=threshold_state,
+        threshold_radius=threshold_radius,
+        threshold_corr=threshold_corr,
     )
 
     baseline.to_csv(outdir / "panel_a_observable_prediction.csv", index=False)
@@ -62,9 +82,13 @@ def main() -> None:
     _shielding_shift(shielding).to_csv(outdir / "panel_e_no_shielding_shift.csv", index=False)
     _radius_slope(radius_response).to_csv(outdir / "panel_f_radius_slope.csv", index=False)
     energy_shift.to_csv(outdir / "panel_g_no_energy_active_shift.csv", index=False)
+    threshold_active_shift.to_csv(outdir / "panel_g_threshold_active_shift.csv", index=False)
+    constraint_shift.to_csv(outdir / "panel_g_constraint_active_shift.csv", index=False)
     fraction_impact.to_csv(outdir / "panel_h_mechanism_fraction_impact.csv", index=False)
     radius_fraction.to_csv(outdir / "mechanism_radius_fraction_metrics.csv", index=False)
     state_fraction.to_csv(outdir / "mechanism_state_fraction_metrics.csv", index=False)
+    threshold_radius.to_csv(outdir / "threshold_radius_fraction_metrics.csv", index=False)
+    threshold_state.to_csv(outdir / "threshold_state_fraction_metrics.csv", index=False)
     summary_table.to_csv(outdir / "internal_validation_summary_table.csv", index=False)
     (outdir / "internal_validation_summary_table.md").write_text(
         summary_table.to_markdown(index=False), encoding="utf-8"
@@ -78,7 +102,7 @@ def main() -> None:
         shielding=shielding,
         radius_response=radius_response,
         radius_fraction=radius_fraction,
-        energy_shift=energy_shift,
+        constraint_shift=constraint_shift,
         fraction_impact=fraction_impact,
         path_png=figure_png,
         path_pdf=figure_pdf,
@@ -90,7 +114,8 @@ def main() -> None:
         radius_response,
         radius_fraction,
         no_energy_macro,
-        energy_shift,
+        threshold_macro,
+        constraint_shift,
         fraction_impact,
     )
     print(f"Wrote {figure_png}")
@@ -167,7 +192,11 @@ def _latent_summary() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _mechanism_observable_mae(mechanism_macro: pd.DataFrame, no_energy_macro: pd.DataFrame) -> pd.DataFrame:
+def _mechanism_observable_mae(
+    mechanism_macro: pd.DataFrame,
+    no_energy_macro: pd.DataFrame,
+    threshold_macro: pd.DataFrame,
+) -> pd.DataFrame:
     rows = []
     for _, row in mechanism_macro.iterrows():
         for obs, label in zip(OBSERVABLES, OBS_LABELS):
@@ -185,6 +214,15 @@ def _mechanism_observable_mae(mechanism_macro: pd.DataFrame, no_energy_macro: pd
                 "ablation": "no_energy",
                 "observable": label,
                 "paired_log10_mae": float(no_energy[f"{obs}_paired_log10_mae"]),
+            }
+        )
+    threshold = threshold_macro.iloc[0]
+    for obs, label in zip(OBSERVABLES, OBS_LABELS):
+        rows.append(
+            {
+                "ablation": "threshold_constraint",
+                "observable": label,
+                "paired_log10_mae": float(threshold[f"{obs}_paired_log10_mae"]),
             }
         )
     return pd.DataFrame(rows)
@@ -225,11 +263,32 @@ def _energy_active_shift(no_energy_shift: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def _threshold_active_shift(threshold_shift: pd.DataFrame) -> pd.DataFrame:
+    return (
+        threshold_shift[threshold_shift["subset"] == "threshold_active"][
+            ["observable_label", "rows", "median_log10_shift", "p10_log10_shift", "mean_abs_log10_shift"]
+        ]
+        .rename(columns={"observable_label": "observable", "p10_log10_shift": "tail_log10_shift"})
+        .reset_index(drop=True)
+    )
+
+
+def _constraint_active_shift(energy_shift: pd.DataFrame, threshold_shift: pd.DataFrame) -> pd.DataFrame:
+    energy = energy_shift.copy()
+    energy["ablation"] = "no_energy"
+    energy = energy.rename(columns={"p90_log10_shift": "tail_log10_shift"})
+    threshold = threshold_shift.copy()
+    threshold["ablation"] = "threshold_constraint"
+    return pd.concat([energy, threshold], ignore_index=True)
+
+
 def _mechanism_fraction_impact(
     state_fraction: pd.DataFrame,
     radius_fraction: pd.DataFrame,
     no_energy_state: pd.DataFrame,
     no_energy_radius: pd.DataFrame,
+    threshold_state: pd.DataFrame,
+    threshold_radius: pd.DataFrame,
 ) -> pd.DataFrame:
     rows = []
     for _, row in state_fraction.iterrows():
@@ -256,6 +315,20 @@ def _mechanism_fraction_impact(
             "value": float(no_energy_radius["radius_state_fraction_mae"].iloc[0]),
         }
     )
+    rows.append(
+        {
+            "ablation": "threshold_constraint",
+            "metric": "state fraction MAE",
+            "value": float(threshold_state["state_fraction_mae"].iloc[0]),
+        }
+    )
+    rows.append(
+        {
+            "ablation": "threshold_constraint",
+            "metric": "radius-state fraction MAE",
+            "value": float(threshold_radius["radius_state_fraction_mae"].iloc[0]),
+        }
+    )
     return pd.DataFrame(rows)
 
 
@@ -272,6 +345,11 @@ def _internal_validation_summary_table(
     no_energy_state: pd.DataFrame,
     no_energy_radius: pd.DataFrame,
     no_energy_corr: pd.DataFrame,
+    threshold_macro: pd.DataFrame,
+    threshold_shift: pd.DataFrame,
+    threshold_state: pd.DataFrame,
+    threshold_radius: pd.DataFrame,
+    threshold_corr: pd.DataFrame,
 ) -> pd.DataFrame:
     rows = []
     labels = _labels()
@@ -337,6 +415,32 @@ def _internal_validation_summary_table(
             "radius_state_fraction_mae": float(no_energy_radius["radius_state_fraction_mae"].iloc[0]),
         }
     )
+
+    threshold = threshold_macro.iloc[0]
+    threshold_active = threshold_shift[threshold_shift["subset"] == "threshold_active"].set_index("observable_label")
+    rows.append(
+        {
+            "category": "mechanism constraint",
+            "entry": "Threshold gate",
+            "primary_metric": "threshold-active fraction",
+            "primary_value": float(threshold["threshold_active_fraction"]),
+            "secondary_metric": "active median log10 shift SL/OH/H2O2/KI",
+            "secondary_value": (
+                f"{threshold_active.loc['SL', 'median_log10_shift']:.3f} / "
+                f"{threshold_active.loc['OH', 'median_log10_shift']:.3f} / "
+                f"{threshold_active.loc['H2O2', 'median_log10_shift']:.3f} / "
+                f"{threshold_active.loc['KI', 'median_log10_shift']:.3f}"
+            ),
+            "interpretation": (
+                "Soft threshold gate selectively suppresses s2/s3/s4 and changes latent composition; "
+                "it is not a calibrated reactor threshold."
+            ),
+            "source": "results/ablations/threshold_constraint",
+            "correlation_distance_to_full": float(threshold_corr["corr_frobenius_distance"].iloc[0]),
+            "state_fraction_mae": float(threshold_state["state_fraction_mae"].iloc[0]),
+            "radius_state_fraction_mae": float(threshold_radius["radius_state_fraction_mae"].iloc[0]),
+        }
+    )
     return pd.DataFrame(rows)
 
 
@@ -361,7 +465,7 @@ def _plot_figure(
     shielding: pd.DataFrame,
     radius_response: pd.DataFrame,
     radius_fraction: pd.DataFrame,
-    energy_shift: pd.DataFrame,
+    constraint_shift: pd.DataFrame,
     fraction_impact: pd.DataFrame,
     path_png: Path,
     path_pdf: Path,
@@ -392,7 +496,7 @@ def _plot_figure(
     _mechanism_panel(axes[0, 3], mechanism_impact, colors, labels)
     _shielding_panel(axes[1, 0], _shielding_shift(shielding))
     _radius_panel(axes[1, 1], _radius_slope(radius_response), radius_fraction, colors, labels)
-    _energy_panel(axes[1, 2], energy_shift)
+    _constraint_shift_panel(axes[1, 2], constraint_shift, colors, labels)
     _fraction_panel(axes[1, 3], fraction_impact, colors, labels)
 
     fig.suptitle("Internal validation and mechanism ablations", fontsize=14)
@@ -429,10 +533,10 @@ def _latent_panel(ax, latent: pd.DataFrame, colors: dict) -> None:
 
 def _mechanism_panel(ax, frame: pd.DataFrame, colors: dict, labels: dict) -> None:
     obs = OBS_LABELS
-    ablations = ["no_shielding", "fixed_distribution", "no_energy"]
-    width = 0.24
+    ablations = ["no_shielding", "fixed_distribution", "no_energy", "threshold_constraint"]
+    width = 0.19
     x = np.arange(len(obs))
-    offsets = [-width, 0.0, width]
+    offsets = [-1.5 * width, -0.5 * width, 0.5 * width, 1.5 * width]
     for offset, ablation in zip(offsets, ablations):
         group = frame[frame["ablation"] == ablation].set_index("observable").loc[obs]
         ax.bar(
@@ -444,7 +548,7 @@ def _mechanism_panel(ax, frame: pd.DataFrame, colors: dict, labels: dict) -> Non
         )
     ax.set_xticks(x)
     ax.set_xticklabels(obs)
-    ax.set_ylabel("paired log10 MAE vs full")
+    ax.set_ylabel("paired log10 MAE")
     ax.set_title("D  Mechanism ablation impact", loc="left", fontweight="bold")
     ax.legend(fontsize=8)
     ax.grid(True, axis="y", alpha=0.25)
@@ -486,21 +590,33 @@ def _radius_panel(ax, slope: pd.DataFrame, radius_fraction: pd.DataFrame, colors
     )
 
 
-def _energy_panel(ax, frame: pd.DataFrame) -> None:
-    x = np.arange(len(frame))
-    ax.bar(x, frame["median_log10_shift"], color="#c05a4a", width=0.65, label="median")
-    ax.scatter(x, frame["p90_log10_shift"], color="black", s=28, label="p90")
+def _constraint_shift_panel(ax, frame: pd.DataFrame, colors: dict, labels: dict) -> None:
+    obs = OBS_LABELS
+    ablations = ["no_energy", "threshold_constraint"]
+    width = 0.34
+    x = np.arange(len(obs))
+    offsets = [-width / 2, width / 2]
+    for offset, ablation in zip(offsets, ablations):
+        group = frame[frame["ablation"] == ablation].set_index("observable").loc[obs]
+        ax.bar(
+            x + offset,
+            group["median_log10_shift"],
+            width=width,
+            label=labels[ablation],
+            color=colors[ablation],
+        )
+        ax.scatter(x + offset, group["tail_log10_shift"], color="black", s=18)
     ax.axhline(0.0, color="black", linewidth=1, alpha=0.45)
     ax.set_xticks(x)
-    ax.set_xticklabels(frame["observable"])
-    ax.set_ylabel("no-energy log10 shift")
-    ax.set_title("G  Budget-active worlds", loc="left", fontweight="bold")
+    ax.set_xticklabels(obs)
+    ax.set_ylabel("active-row median log10 shift")
+    ax.set_title("G  Constraint-active worlds", loc="left", fontweight="bold")
     ax.legend(fontsize=8)
     ax.grid(True, axis="y", alpha=0.25)
     ax.text(
         0.02,
         0.94,
-        "cap active: 19.17%",
+        "black dots: p90 for no-energy,\np10 for threshold",
         transform=ax.transAxes,
         fontsize=8,
         va="top",
@@ -509,7 +625,7 @@ def _energy_panel(ax, frame: pd.DataFrame) -> None:
 
 
 def _fraction_panel(ax, frame: pd.DataFrame, colors: dict, labels: dict) -> None:
-    ablations = ["no_shielding", "fixed_distribution", "no_energy"]
+    ablations = ["no_shielding", "fixed_distribution", "no_energy", "threshold_constraint"]
     metrics = ["state fraction MAE", "radius-state fraction MAE"]
     width = 0.34
     x = np.arange(len(ablations))
@@ -547,7 +663,8 @@ def _write_caption(
     radius_response: pd.DataFrame,
     radius_fraction: pd.DataFrame,
     no_energy_macro: pd.DataFrame,
-    energy_shift: pd.DataFrame,
+    threshold_macro: pd.DataFrame,
+    constraint_shift: pd.DataFrame,
     fraction_impact: pd.DataFrame,
 ) -> None:
     scalar = baseline[baseline["model"] == "single_scalar_activity"].iloc[0]
@@ -558,14 +675,15 @@ def _write_caption(
     full_slope = _radius_slope(radius_response).set_index("model").loc["full", "median_radius_frequency_slope"]
     fixed_mae = radius_fraction[radius_fraction["ablation"] == "fixed_distribution"]["radius_state_fraction_mae"].iloc[0]
     no_energy = no_energy_macro.iloc[0]
-    active = energy_shift.set_index("observable")
+    threshold = threshold_macro.iloc[0]
+    active = constraint_shift.set_index(["ablation", "observable"])
     composition = fraction_impact.set_index(["ablation", "metric"])
     notes = [
         "# Figure 6 Notes",
         "",
         "Draft caption: Internal validation and mechanism ablations for LABP v1.",
         "Panels A-B compare observable prediction and correlation-structure recovery across state-resolved LABP, radius-binned LABP, direct MLP, the best tree baseline, a one-dimensional activity bottleneck, and a representative single-bubble baseline.",
-        "Panels C-H summarize latent reconstruction and mechanism ablations for shielding, dynamic radius distributions, and the idealized energy budget.",
+        "Panels C-H summarize latent reconstruction and mechanism ablations for shielding, dynamic radius distributions, the idealized energy budget, and the formal soft threshold gate.",
         "",
         "Key values:",
         f"- Radius-binned LABP test observable log10 MAE mean: {radius['obs_log10_mae_mean']:.3f}.",
@@ -575,8 +693,11 @@ def _write_caption(
         f"- Full radius-frequency slope: {full_slope:.3f}; fixed-distribution slope: {fixed_slope:.3f}.",
         f"- Fixed-distribution radius-state MAE vs full: {fixed_mae:.4f}.",
         f"- Energy cap active fraction: {no_energy['budget_active_fraction']:.3f}.",
-        f"- No-energy active median log10 shifts: SL {active.loc['SL', 'median_log10_shift']:.3f}, OH {active.loc['OH', 'median_log10_shift']:.3f}, H2O2 {active.loc['H2O2', 'median_log10_shift']:.3f}, KI {active.loc['KI', 'median_log10_shift']:.3f}.",
+        f"- No-energy active median log10 shifts: SL {active.loc[('no_energy', 'SL'), 'median_log10_shift']:.3f}, OH {active.loc[('no_energy', 'OH'), 'median_log10_shift']:.3f}, H2O2 {active.loc[('no_energy', 'H2O2'), 'median_log10_shift']:.3f}, KI {active.loc[('no_energy', 'KI'), 'median_log10_shift']:.3f}.",
         f"- No-energy state-fraction MAE: {composition.loc[('no_energy', 'state fraction MAE'), 'value']:.2e}; radius-state MAE: {composition.loc[('no_energy', 'radius-state fraction MAE'), 'value']:.2e}.",
+        f"- Threshold-active fraction: {threshold['threshold_active_fraction']:.3f}.",
+        f"- Threshold-active median log10 shifts: SL {active.loc[('threshold_constraint', 'SL'), 'median_log10_shift']:.3f}, OH {active.loc[('threshold_constraint', 'OH'), 'median_log10_shift']:.3f}, H2O2 {active.loc[('threshold_constraint', 'H2O2'), 'median_log10_shift']:.3f}, KI {active.loc[('threshold_constraint', 'KI'), 'median_log10_shift']:.3f}.",
+        f"- Threshold state-fraction MAE: {composition.loc[('threshold_constraint', 'state fraction MAE'), 'value']:.3f}; radius-state MAE: {composition.loc[('threshold_constraint', 'radius-state fraction MAE'), 'value']:.4f}.",
         "",
     ]
     path.write_text("\n".join(notes), encoding="utf-8")
@@ -594,6 +715,7 @@ def _colors() -> dict[str, str]:
         "no_shielding": "#b37a2a",
         "fixed_distribution": "#8e4f9e",
         "no_energy": "#c05a4a",
+        "threshold_constraint": "#4c8f8f",
         "full": "#3267a8",
     }
 
@@ -610,6 +732,7 @@ def _labels() -> dict[str, str]:
         "no_shielding": "No shielding",
         "fixed_distribution": "Fixed distribution",
         "no_energy": "No energy cap",
+        "threshold_constraint": "Threshold gate",
         "full": "Full",
     }
 
