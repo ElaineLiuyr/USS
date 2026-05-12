@@ -1,0 +1,56 @@
+# Submission Claim Audit
+
+Date: 2026-05-12
+
+Scope:
+
+- `manuscript/labp_manuscript_draft_v0.md`
+- `manuscript/figure_captions_v0.md`
+- `manuscript/methods_equations_v0.md`
+- `manuscript/supplementary_information_draft_v0.md`
+- training and validation scripts under `scripts/`
+- model configs under `configs/`
+
+## Summary
+
+The current draft is aligned with the intended LABP positioning: a simulation-trained, physics-constrained reduced-order closure checked against external literature trends, correlations and orderings. The audit found no claim that literature data are used for training, no claim that SCL is a fitted quantitative output, and no claim that the true experimental bubble population is uniquely recovered.
+
+During the audit, several potentially over-strong phrases were softened:
+
+- `recover Juretic ... orderings` -> `match Juretic ... orderings`
+- `recover the simulated latent decomposition` -> `match the simulated latent decomposition`
+- `recovering the latent decomposition` -> `predicting the simulated latent decomposition`
+
+Remaining `recover` occurrences are either explicit negations of true-population recovery or quoted examples of phrases to avoid.
+
+## Checklist
+
+| Check | Status | Evidence | Action |
+|---|---|---|---|
+| Direct-ML overclaim avoided | Pass | Manuscript frames direct MLP/tree models as predictive baselines without latent decomposition; `results/ablations/summary.md` has the claim-evidence row. | No change needed |
+| Literature data excluded from training | Pass | Training configs use simulated `Y_SL`, `Y_OH`, `Y_H2O2`, `Y_KI`; only `scripts/run_literature_model_checks.py` reads `data/literature/*`; `configs/base.yaml` sets `literature_used_for_training: false`. | No change needed |
+| SCL remains correlation-only | Pass | LABP closure configs target only `Y_SL`, `Y_OH`, `Y_H2O2`, `Y_KI`; `configs/labp.yaml` lists SCL under `correlation_checks`; `src/observables/scl_check.py` states that SCL is not calibrated or fitted. | No change needed |
+| True bubble population recovery not claimed | Pass | The manuscript says the latent population is a constrained closure and not the uniquely recovered true bubble population. Risky unqualified uses of `recover` were replaced. | Completed |
+| Absolute yield prediction not overclaimed | Pass | External checks are described as normalized trends, orderings and correlation checks; figure captions state that literature data are insufficient for uncalibrated absolute-yield prediction. | No change needed |
+| High-fidelity chemistry not claimed as complete | Pass | Evidence map and limitations mark high-fidelity chemistry as pending; current chemistry is described as low-fidelity proxy chemistry. | No change needed |
+| Uncertainty-band source is explicit | Caution | Virtual-world outputs include nuisance-prior spreads and literature checks use model quantiles, but formal nuisance marginalization and uncertainty coverage remain pending. | Do not claim calibrated uncertainty coverage; keep `results/literature/uncertainty_coverage.md` as future work |
+
+## Remaining Claim Boundaries
+
+- Use "consistent with", "checked against", "trend/order/correlation model checking" for literature comparisons.
+- Do not write "absolute prediction", "true bubble population recovery", or "quantitative SCL prediction".
+- Treat threshold and energy constraints as idealized virtual-world diagnostics, not calibrated reactor laws.
+- Keep high-fidelity chemistry as future work unless a dedicated high-fidelity correction dataset is implemented.
+- If uncertainty bands are discussed, describe them as virtual-world/nuisance-prior spread, not statistical coverage of experimental measurements.
+
+## Files Checked for Training Separation
+
+- `configs/labp_closure_v1.yaml`
+- `configs/labp_closure_v1_radius.yaml`
+- `configs/labp_closure_v1_no_states.yaml`
+- `configs/labp_closure_v1_single_scalar.yaml`
+- `scripts/prepare_labp_closure_smoke_data.py`
+- `scripts/train_labp_closure_smoke.py`
+- `scripts/run_literature_model_checks.py`
+
+Only the literature model-checking script reads `data/literature/*`.

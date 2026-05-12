@@ -247,9 +247,9 @@
 | 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
 |---|---|---|---|---|
 | [x] | P0 | 检查是否有 direct ML 式过度表述 | `docs/claim_checklist.md` | 已建立 claim checklist，列出禁用措辞和推荐表述 |
-| [ ] | P0 | 检查文献是否未进入训练 | 训练脚本和数据说明 | 文献数据只在 validation pipeline 调用 |
-| [ ] | P0 | 检查 SCL 是否只作为 correlation check | 文稿和代码 | SCL 不作为主训练 target |
-| [ ] | P0 | 检查 uncertainty band 来源 | 方法和结果 | 明确来自 nuisance-variable marginalization |
+| [x] | P0 | 检查文献是否未进入训练 | `docs/submission_claim_audit.md` | 已确认只有 literature model-checking 脚本读取 `data/literature/*`，训练配置不使用文献数据 |
+| [x] | P0 | 检查 SCL 是否只作为 correlation check | `docs/submission_claim_audit.md` | 已确认 LABP 训练 target 只有 SL/OH/H₂O₂/KI；SCL 只在 `correlation_checks` 和外部 proxy 中出现 |
+| [x] | P0 | 检查 uncertainty band 来源 | `docs/submission_claim_audit.md` | 已确认当前只能写 virtual-world/nuisance-prior spread；不能声称 calibrated uncertainty coverage |
 | [x] | P0 | 检查所有消融是否支撑主张 | `results/ablations/summary.md` | 已生成 claim-evidence 总表；覆盖 direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold/head sensitivity |
 | [ ] | P0 | 复现实验全流程 | `scripts/reproduce_all.*` | 可从配置生成主要结果和图 |
 | [ ] | P1 | 开源代码和数据准备 | GitHub/Zenodo 草稿 | 包含 license、README、数据说明 |
@@ -281,7 +281,8 @@
 20. `[x]` 完成 formal threshold constraint 与 paired diagnostic。
 21. `[x]` 把 threshold diagnostic 汇入内部验证总表和 Figure 6 v3。
 22. `[x]` 整理 internal validation / ablation / sensitivity 总证据表。
-23. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步建议做投稿前 claim audit 或开始全文投稿版压缩。
+23. `[x]` 完成投稿前 claim audit。
+24. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步建议开始全文投稿版压缩。
 
 ⸻
 

@@ -2,6 +2,8 @@
 
 Purpose: keep the manuscript aligned with the LABP v2.0 positioning and avoid overclaiming.
 
+Latest audit: `docs/submission_claim_audit.md`.
+
 ## Required Positioning
 
 - The model is a physics-constrained latent closure, not a generic ML predictor.

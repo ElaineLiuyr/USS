@@ -52,3 +52,4 @@
 | 2026-05-12 | 完成 formal cavitation threshold constraint | 已接入 Minnaert-aware soft gate；paired diagnostic 显示 threshold 会选择性压制 s2/s3/s4 并改变 state/radius-state composition | [formal_threshold_constraint](docs/work/2026-05-12_formal_threshold_constraint.md) |
 | 2026-05-12 | 生成 Figure 6 v3 并闭合内部验证总表 | threshold gate 已加入 Figure 6 的机制影响、constraint-active shift、latent composition impact 和 internal validation summary table | [fig6_internal_validation](docs/work/2026-05-12_fig6_internal_validation.md) |
 | 2026-05-12 | 整理内部验证消融总证据表和 SI 敏感性表 | 已生成 `results/ablations/summary.md` 和 `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` | [ablation_summary_si_tables](docs/work/2026-05-12_ablation_summary_si_tables.md) |
+| 2026-05-12 | 完成投稿前 claim audit | 已确认文献不进入训练、SCL 只作为 correlation-only、uncertainty 不做 coverage 过度表述，并软化潜在过强措辞 | [submission_claim_audit](docs/work/2026-05-12_submission_claim_audit.md) |
