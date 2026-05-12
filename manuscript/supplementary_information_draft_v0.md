@@ -14,6 +14,7 @@ This draft collects implementation-level equations, parameter choices and reprod
 | LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml` | `results/labp/labp_closure_v1*/` |
 | mechanism ablations | `configs/population_prior_v1_no_shielding.yaml`, `configs/population_prior_v1_fixed_distribution.yaml` | `results/ablations/mechanism_v1/` |
 | energy-budget ablation | `configs/population_prior_v1_energy_budget.yaml`, `configs/population_prior_v1_no_energy.yaml`, `scripts/analyze_energy_budget_ablation.py` | `results/ablations/no_energy/` |
+| threshold constraint diagnostic | `configs/population_prior_v1_threshold.yaml`, `scripts/analyze_threshold_constraint.py` | `results/ablations/threshold_constraint/` |
 | literature checks | `scripts/run_literature_model_checks.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_v1.png` |
 
 ## S2. Acoustic Fields and Shielding
@@ -144,6 +145,55 @@ n_u \leftarrow s_E n_u .
 ```
 
 The no-energy ablation sets `s_E=1` while keeping the same sampled worlds and acoustic fields. This constraint is used as an idealized virtual-world energy diagnostic, not as a calibrated acoustic power balance for a specific reactor.
+
+### Cavitation-Threshold Soft Gate
+
+The v1 threshold constraint applies an idealized Minnaert-radius-aware pressure gate to the strong activity states. The resonant radius is
+
+```math
+R_\mathrm{res}(f)=
+\frac{1}{2\pi f}
+\sqrt{\frac{3\gamma p_0}{\rho}}.
+```
+
+The local pressure threshold is
+
+```math
+P_\mathrm{th}(R_0,f)
+=
+P_{\mathrm{th},0}
+\left[
+1+a_\mathrm{th}
+\left|\log\left(\frac{R_0}{R_\mathrm{res}}\right)\right|^2
+\right],
+```
+
+with `P_th,0=150 kPa` and `a_th=0.35` in the v1 diagnostic. The soft gate is
+
+```math
+g_\mathrm{th}
+=
+g_\mathrm{min}
++
+(1-g_\mathrm{min})
+\sigma\left(
+\frac{P_a^\mathrm{eff}-P_\mathrm{th}}{\Delta P_\mathrm{th}}
+\right),
+```
+
+where `g_min=0.02` and `Delta P_th=45 kPa`. For `s2_radical_producing`, `s3_sl_active` and `s4_over_hot_consuming`, the state probabilities are updated as
+
+```math
+\tilde{\pi}_s
+=
+g_\mathrm{th}\pi_s,
+\quad
+s\in\{s2,s3,s4\},
+```
+
+and then all five state probabilities are renormalized. The no-threshold paired comparison sets `g_th=1` while keeping the same virtual-world seed, acoustic fields and nuclei priors.
+
+This constraint is intended to formalize the assumption that strong collapse/radical/SL states should be improbable below a radius- and frequency-dependent cavitation threshold. It is not a calibrated threshold law for a specific transducer or reactor.
 
 ## S4. Physics-Defined Activity States
 

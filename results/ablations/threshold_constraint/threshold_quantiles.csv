@@ -1,0 +1,2 @@
+rows,threshold_active_fraction,below_fraction_q50,below_fraction_q90,gate_q10,gate_q50,gate_q90,suppressed_fraction_q50,suppressed_fraction_q90,suppressed_fraction_q99
+2160,0.9902777777777778,1.0,1.0,0.030252725424468902,0.1189410595358683,0.6740015082367032,0.7107048899574823,0.9469704499373343,0.9724185586861178

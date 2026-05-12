@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.acoustics.fields import apply_mean_field_attenuation, build_acoustic_points
 from src.constraints.energy import apply_energy_budget
+from src.constraints.threshold import CavitationThresholdParams, apply_cavitation_threshold
 from src.inference.surrogate_predict import FailureRiskModel, SingleBubbleSurrogate
 from src.models.state_prior import append_state_priors
 from src.observables.heads import integrate_observables
@@ -66,6 +67,7 @@ def main() -> None:
     disable_shielding = bool(ablation_cfg.get("disable_shielding", False))
     fixed_distribution = bool(ablation_cfg.get("fixed_distribution", False))
     disable_energy_budget = bool(ablation_cfg.get("disable_energy_budget", False))
+    disable_threshold = bool(ablation_cfg.get("disable_threshold", False))
     fixed_median_m = float(ablation_cfg.get("fixed_radius_median_m", 2.5e-6))
     fixed_sigma = float(ablation_cfg.get("fixed_radius_sigma", 1.0))
     expected_worlds = (
@@ -147,6 +149,21 @@ def main() -> None:
                         disable_energy_budget=disable_energy_budget,
                     )
                     combined = append_state_priors(combined)
+                    threshold_cfg = cfg.get("cavitation_threshold", {})
+                    threshold_metrics = apply_cavitation_threshold(
+                        combined,
+                        enabled=bool(threshold_cfg.get("enabled", False)),
+                        disable_threshold=disable_threshold,
+                        params=CavitationThresholdParams(
+                            base_pressure_Pa=float(threshold_cfg.get("base_pressure_Pa", 150_000.0)),
+                            mismatch_weight=float(threshold_cfg.get("mismatch_weight", 0.35)),
+                            gate_width_Pa=float(threshold_cfg.get("gate_width_Pa", 45_000.0)),
+                            min_strong_gate=float(threshold_cfg.get("min_strong_gate", 0.02)),
+                            gamma=float(threshold_cfg.get("gamma", 1.4)),
+                            ambient_pressure_Pa=float(threshold_cfg.get("ambient_pressure_Pa", 101_325.0)),
+                            rho_kg_m3=float(threshold_cfg.get("rho_kg_m3", 997.0)),
+                        ),
+                    )
                     observables, state_decomp = integrate_observables(combined)
                     radius_state_decomp = _radius_state_decomposition(combined, radius_state_edges)
 
@@ -168,7 +185,9 @@ def main() -> None:
                             "disable_shielding": disable_shielding,
                             "fixed_distribution": fixed_distribution,
                             "disable_energy_budget": disable_energy_budget,
+                            "disable_threshold": disable_threshold,
                             **energy_metrics,
+                            **threshold_metrics,
                             **observables,
                         }
                     )
@@ -244,6 +263,9 @@ def _summary(macro: pd.DataFrame) -> pd.DataFrame:
             "Pa_eff_max",
             "energy_budget_ratio_uncapped",
             "energy_budget_scale",
+            "cavitation_threshold_below_fraction_weighted",
+            "cavitation_threshold_gate_weighted_mean",
+            "cavitation_threshold_strong_suppressed_fraction",
         ]:
             if col not in group:
                 continue

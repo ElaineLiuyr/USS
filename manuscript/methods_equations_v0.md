@@ -122,6 +122,32 @@ S(R_j,P_a^\mathrm{eff}(x_i),f,u).
 
 This density is used to generate simulated prior worlds. It is not claimed to be the true population in a real reactor.
 
+The formal threshold diagnostic applies a soft gate to strong states using
+
+```math
+P_\mathrm{th}(R_0,f)
+=
+P_{\mathrm{th},0}
+\left[
+1+a_\mathrm{th}
+\left|\log\left(\frac{R_0}{R_\mathrm{res}}\right)\right|^2
+\right],
+```
+
+```math
+g_\mathrm{th}(R_0,x,f)
+=
+g_\mathrm{min}
++
+(1-g_\mathrm{min})
+\sigma\left(
+\frac{P_a^\mathrm{eff}(x)-P_\mathrm{th}(R_0,f)}
+{\Delta P_\mathrm{th}}
+\right).
+```
+
+For `s in {s2,s3,s4}`, `pi_s` is multiplied by `g_th` and the five-state vector is renormalized. The v1 diagnostic uses `P_th,0=150 kPa`, `a_th=0.35`, `g_min=0.02` and `Delta P_th=45 kPa`.
+
 ## 4. Single-Bubble Response
 
 The single-bubble simulator or surrogate maps local conditions to

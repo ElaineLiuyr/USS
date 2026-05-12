@@ -120,7 +120,7 @@
 | [x] | P0 | 实现 horn near-field reactor | `src/acoustics/fields.py` | 已实现 idealized near-field representation，不是校准 horn 仿真 |
 | [~] | P0 | 实现 mean-field attenuation | `src/acoustics/fields.py` | v0 path-integrated attenuation 已用于 smoke test；仍需物理参数校准 |
 | [x] | P0 | 实现 energy budget constraint | `src/constraints/energy.py` | 已在 virtual worlds 中加入 absorbed/available energy proxy；超预算时统一缩放 `n_density_m3_m`，当前为诊断性约束而非校准功率平衡 |
-| [ ] | P0 | 实现 cavitation threshold constraint | `src/constraints/threshold.*` | 低于 `P_th(R0,f)` 时 s2-s4 概率被惩罚 |
+| [x] | P0 | 实现 cavitation threshold constraint | `src/constraints/threshold.py`；`results/ablations/threshold_constraint/` | 已实现 Minnaert-aware soft gate；低于 `P_th(R0,f)` 时选择性惩罚 s2-s4，state-fraction MAE 0.049、radius-state MAE 0.0041 |
 | [ ] | P1 | 实现空间平滑约束 | `src/constraints/smoothness.*` | standing-wave 与 horn 可设置不同权重 |
 | [ ] | P1 | 检查 shielding 对高功率 plateau 的影响 | `results/acoustics/shielding_sanity.md` | 有无 shielding 的趋势差异清楚 |
 
@@ -147,7 +147,7 @@
 | [ ] | P0 | 实现 mixture-lognormal `n_theta(x,R0|xi,u)` | `src/models/labp_population.*` | K=3 或 4，可输出非负密度 |
 | [ ] | P0 | 实现状态修正 `pi_theta ∝ pi_phys exp(r_theta)` | `src/models/labp_states.*` | 状态概率受物理先验约束 |
 | [~] | P0 | 实现 KL state-prior loss | `src/losses/labp_smoke_loss.py` | smoke test 已实现 state-fraction KL + reverse-KL；正式 `pi_theta || pi_phys` KL 待接入 |
-| [~] | P0 | 实现 LABP 主损失 | `src/losses/labp_smoke_loss.py` | smoke test 已包含 observable MSE + state loss；energy/threshold/attenuation/smoothness 正式项待接入 |
+| [~] | P0 | 实现 LABP 主损失 | `src/losses/labp_smoke_loss.py` | smoke test 已包含 observable MSE + state loss；energy/threshold 已在 virtual-world constraints/diagnostics 中接入，attenuation/smoothness 正式损失仍待接入 |
 | [ ] | P0 | 实现 nuisance marginalization | `src/inference/marginalize_u.*` | 输出 mean prediction 和 uncertainty band |
 | [x] | P0 | 训练 LABP closure smoke test | `data/virtual_worlds/labp_closure_smoke_v0/`；`models/labp_closure/labp_closure_smoke_v0.pt`；`results/labp/labp_closure_smoke_v0/` | 108-world 双头 MLP 已训练；test state-fraction MAE mean 0.046，observable log10 MAE mean 2.277 |
 | [x] | P0 | 训练 LABP v1 | `results/labp/labp_closure_v1/` | test observable log10 MAE mean 0.634；state-fraction MAE mean 0.0107；correlation distance 0.0938 |
@@ -183,12 +183,13 @@
 | [x] | P0 | 做 single scalar activity 消融 | `results/ablations/single_scalar_activity/labp_closure_v1/` | single-scalar test observable log10 MAE mean 1.381，correlation distance 0.938，明显弱于 LABP v1 |
 | [x] | P0 | 做 no shielding 消融 | `data/virtual_worlds/population_prior_v1_no_shielding/`；`results/ablations/mechanism_v1/` | 高 attenuation/high pressure 子集关闭 shielding 后 OH/H2O2/KI median log10 shift 约 0.24-0.31，SL shift 约 0.30-0.36 |
 | [x] | P0 | 做 no energy constraint 消融 | `results/ablations/no_energy/` | 19.17% worlds 触发 budget cap；no-energy 在 active rows 中使 SL/OH/H₂O₂ median log10 shift 分别约 0.623/0.623/0.549；v1 统一缩放不改变 state fractions |
+| [x] | P0 | 做 formal threshold constraint diagnostic | `results/ablations/threshold_constraint/`；`figures/draft/threshold_constraint_diagnostic_v1.png` | 阈值门控使 s2/s3/s4 全局 fraction 分别下降 0.063/0.050/0.0006；threshold-active rows 中 SL/OH/H₂O₂/KI median log10 shift 为 -0.449/-0.102/-0.022/-0.004 |
 | [ ] | P1 | 做 freely learned states 消融 | `results/ablations/free_states/` | 对比 physics-defined states 的泛化和可解释性 |
 | [ ] | P1 | 做 no high-fidelity correction 消融 | `results/ablations/no_hf_correction/` | 检查 OH/H₂O₂ optimum 是否偏移 |
 | [ ] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | 检查 Juretic flow 趋势是否变差 |
 | [x] | P0 | 汇总内部验证图 | `figures/draft/Fig6_internal_validation_ablation_v1.*`；`results/figures/fig6_internal_validation_ablation_v1/internal_validation_summary_table.*` | 已把 direct/tree/single-bubble baselines、no-shielding、fixed-distribution 和 no-energy ablation 汇入 Figure 6 与内部验证总表 |
 
-当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。CatBoost/tree baseline 与 head sensitivity 已完成，详见 `docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md`。energy budget diagnostic / no-energy ablation 已完成，详见 `docs/work/2026-05-12_energy_budget_no_energy_ablation.md`。Figure 6 内部验证总图与总表已闭合，详见 `docs/work/2026-05-12_fig6_internal_validation.md`。投稿前内部验证剩余主缺口是 formal threshold constraint，以及 P1 的 freely learned states / RTD / high-fidelity 相关消融。
+当前内部验证判断见 `docs/work/2026-05-12_internal_validation_status.md`。direct MLP 与 single-bubble representative baseline 已补齐，详见 `docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md`。CatBoost/tree baseline 与 head sensitivity 已完成，详见 `docs/work/2026-05-12_catboost_tree_and_head_sensitivity.md`。energy budget diagnostic / no-energy ablation 已完成，详见 `docs/work/2026-05-12_energy_budget_no_energy_ablation.md`。formal threshold constraint 已完成，详见 `docs/work/2026-05-12_formal_threshold_constraint.md`。Figure 6 内部验证总图与总表已闭合，详见 `docs/work/2026-05-12_fig6_internal_validation.md`。投稿前内部验证剩余主缺口是 P1 的 freely learned states / RTD / high-fidelity 相关消融，以及是否把 threshold diagnostic 汇入 Fig6 v3。
 
 ⸻
 
@@ -277,7 +278,8 @@
 17. `[x]` 补齐 direct MLP baseline packaging 和 single-bubble representative baseline。
 18. `[x]` 完成 CatBoost/tree baseline 和 head weight sensitivity。
 19. `[x]` 完成 energy budget diagnostic / no-energy ablation。
-20. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步进入 formal threshold constraint 或补充材料敏感性表整理。
+20. `[x]` 完成 formal threshold constraint 与 paired diagnostic。
+21. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步建议把 threshold diagnostic 汇入内部验证总表/Fig6 v3，或继续补充材料敏感性表整理。
 
 ⸻
 
