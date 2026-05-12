@@ -1,2 +1,2 @@
 status,high_fidelity_artifact_count,can_measure_oh_h2o2_optimum_shift,conclusion
-not_applicable_in_v1,0,False,"No trained high-fidelity residual-correction model exists in v1. High-fidelity target data may exist, but a no-HF correction ablation requires a paired corrected surrogate/phase map."
+ready_for_paired_ablation,3,True,Residual-correction artifacts were found; a paired low-vs-corrected optimum-shift ablation should be run.

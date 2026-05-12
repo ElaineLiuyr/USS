@@ -27,6 +27,7 @@ def main() -> None:
     free_states = pd.read_csv(ROOT / "results/ablations/free_states/summary_metrics.csv").iloc[0]
     no_rtd = pd.read_csv(ROOT / "results/ablations/no_rtd/no_rtd_metrics.csv")
     no_hf = pd.read_csv(ROOT / "results/ablations/no_hf_correction/status.csv").iloc[0]
+    no_hf_peak = pd.read_csv(ROOT / "results/ablations/no_hf_correction/phase_map_peak_shift_summary.csv")
     head_stability = pd.read_csv(ROOT / "results/observables/head_sensitivity/dominant_state_stability.csv")
     head_corr = pd.read_csv(ROOT / "results/observables/head_sensitivity/correlation_distance_summary.csv").iloc[0]
     head_shift = pd.read_csv(ROOT / "results/observables/head_sensitivity/observable_shift_summary.csv")
@@ -41,6 +42,7 @@ def main() -> None:
         free_states,
         no_rtd,
         no_hf,
+        no_hf_peak,
         head_stability,
         head_corr,
     )
@@ -71,6 +73,7 @@ def build_claim_table(
     free_states: pd.Series,
     no_rtd: pd.DataFrame,
     no_hf: pd.Series,
+    no_hf_peak: pd.DataFrame,
     head_stability: pd.DataFrame,
     head_corr: pd.Series,
 ) -> pd.DataFrame:
@@ -85,6 +88,7 @@ def build_claim_table(
     )
     stability = head_stability.set_index("observable")["dominant_match_fraction"]
     no_rtd_lookup = no_rtd.set_index("metric")["value"].astype(float)
+    no_hf_peak_lookup = no_hf_peak.set_index("observable")
 
     rows = [
         {
@@ -217,15 +221,19 @@ def build_claim_table(
             "status": "supports RTD/proxy flow head",
         },
         {
-            "claim": "No high-fidelity correction ablation is not yet a paired v1 test",
+            "claim": "High-fidelity residual correction can shift single-bubble optima",
             "evidence": (
-                f"HF artifact count {int(no_hf['high_fidelity_artifact_count'])}; "
-                f"status {no_hf['status']}; can measure OH/H2O2 optimum shift = "
-                f"{bool(no_hf['can_measure_oh_h2o2_optimum_shift'])}."
+                f"HF artifact count {int(no_hf['high_fidelity_artifact_count'])}; status {no_hf['status']}. "
+                f"Low-vs-corrected phase-map peaks changed in "
+                f"{no_hf_peak_lookup.loc['OH', 'changed_peak_location_fraction']:.3f} of frequency groups for OH "
+                f"and {no_hf_peak_lookup.loc['H2O2', 'changed_peak_location_fraction']:.3f} for H2O2; "
+                f"median absolute pressure shift is "
+                f"{no_hf_peak_lookup.loc['OH', 'median_abs_peak_pressure_shift_MPa']:.3f}/"
+                f"{no_hf_peak_lookup.loc['H2O2', 'median_abs_peak_pressure_shift_MPa']:.3f} MPa."
             ),
-            "interpretation": "Current v1 results should be described as low-fidelity/proxy based; high-fidelity correction remains a future work package.",
+            "interpretation": "Reduced high-fidelity v0 corrections affect optimum regions, but this remains mechanism sensitivity rather than calibrated yield prediction.",
             "source": "results/ablations/no_hf_correction",
-            "status": "required limitation",
+            "status": "supports high-fidelity correction work package",
         },
         {
             "claim": "Current evidence is simulation-trained and literature-checked, not a true-population recovery",

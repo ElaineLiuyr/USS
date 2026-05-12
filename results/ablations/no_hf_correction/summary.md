@@ -4,13 +4,15 @@ This audit checks whether the planned no-HF-correction ablation can be run with 
 
 ## Status
 
-| status               |   high_fidelity_artifact_count | can_measure_oh_h2o2_optimum_shift   | conclusion                                                                                                                                                                             |
-|:---------------------|-------------------------------:|:------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| not_applicable_in_v1 |                              0 | False                               | No trained high-fidelity residual-correction model exists in v1. High-fidelity target data may exist, but a no-HF correction ablation requires a paired corrected surrogate/phase map. |
+| status                    |   high_fidelity_artifact_count | can_measure_oh_h2o2_optimum_shift   | conclusion                                                                                                |
+|:--------------------------|-------------------------------:|:------------------------------------|:----------------------------------------------------------------------------------------------------------|
+| ready_for_paired_ablation |                              3 | True                                | Residual-correction artifacts were found; a paired low-vs-corrected optimum-shift ablation should be run. |
 
 ## Artifact Scan
 
-No paired high-fidelity correction artifacts found.
+- `configs/residual_correction_v0.yaml`
+- `models/residual_correction/residual_correction_v0.joblib`
+- `src/models/residual_correction.py`
 
 ## Interpretation
 

@@ -1,0 +1,12 @@
+{
+  "run_name": "residual_correction_v0",
+  "rows_after_filter": 1082,
+  "targets": [
+    "Delta_log10_OH_high_minus_low",
+    "Delta_log10_H2O2_high_minus_low",
+    "Delta_log10_red_high_minus_low",
+    "Delta_log10_consume_high_minus_low"
+  ],
+  "model_file": "models/residual_correction/residual_correction_v0.joblib",
+  "results_dir": "results/high_fidelity/residual_correction_v0"
+}

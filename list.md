@@ -77,9 +77,9 @@
 | [x] | P0 | 设计 10^3-10^4 代表点采样 | `configs/high_fidelity_points.yaml`；`data/single_bubble/high_fidelity_points_v0.csv` | 已选 1084 个代表点，覆盖 s4 dominant、高温尾部、radical-producing、SL-active、threshold、高压和 controls |
 | [x] | P0 | 实现或接入高保真化学求解器 | `src/chemistry/high_fidelity.py`；`scripts/run_high_fidelity_points.py` | 已对 1084 点输出 reduced high-fidelity `q_high`；总体 32.8 rows/s，failure fraction 0.18% |
 | [x] | P0 | 记录 solver failure 和 stiff regimes | `data/single_bubble/high_fidelity_failures.csv` | 已记录 2 个 KM re-integration overflow failure；inactive chemistry-window fraction 24.35%，未静默删除 |
-| [ ] | P1 | 训练 residual correction 模型 | `src/models/residual_correction.*` | 学习 `q_high = q_low + Delta` |
+| [x] | P1 | 训练 residual correction 模型 | `src/models/residual_correction.py`；`results/high_fidelity/residual_correction_v0/` | 已训练 clipped log-space residual model；test ΔMAE OH=13.18、H₂O₂=17.30，OH test R²=0.641、H₂O₂ test R²=0.323 |
 | [x] | P1 | 评估化学机制敏感性 | `results/high_fidelity/mechanism_sensitivity.md`；`figures/draft/high_fidelity_v0_sensitivity.*` | 已量化 high-vs-low OH/H₂O₂ residual；overall median Δlog10 OH=-21.86、H₂O₂=-42.32，说明必须做 residual correction 而非直接替换 |
-| [ ] | P1 | 更新单泡相图为校正版 | `figures/draft/Fig2_phase_maps_corrected.*` | 能显示 low vs corrected 的主要差异 |
+| [x] | P1 | 更新单泡相图为校正版 | `data/single_bubble/phase_maps_multifrequency_corrected.csv`；`figures/draft/Fig2_phase_maps_corrected.*` | 已生成 low vs corrected OH/H₂O₂ phase maps；corrected peak 位置在 OH/H₂O₂ 的 5 个频率组中均有 80% 发生变化 |
 
 ⸻
 
@@ -185,7 +185,7 @@
 | [x] | P0 | 做 no energy constraint 消融 | `results/ablations/no_energy/` | 19.17% worlds 触发 budget cap；no-energy 在 active rows 中使 SL/OH/H₂O₂ median log10 shift 分别约 0.623/0.623/0.549；v1 统一缩放不改变 state fractions |
 | [x] | P0 | 做 formal threshold constraint diagnostic | `results/ablations/threshold_constraint/`；`figures/draft/threshold_constraint_diagnostic_v1.png` | 阈值门控使 s2/s3/s4 全局 fraction 分别下降 0.063/0.050/0.0006；threshold-active rows 中 SL/OH/H₂O₂/KI median log10 shift 为 -0.449/-0.102/-0.022/-0.004 |
 | [x] | P1 | 做 freely learned states 消融 | `results/ablations/free_states/` | 自由 5-component NMF 可重构 observable（scaled-log RMSE 0.0006），但对 physics states 对齐弱：median cosine 0.621、state-weight MAE 0.237、ARI 0.036 |
-| [x] | P1 | 完成 no high-fidelity correction 适用性审计 | `results/ablations/no_hf_correction/` | v1 中无 high-fidelity correction artifact；该项不能作为配对消融运行，应作为当前 low-fidelity/proxy 限制而非结果主张 |
+| [x] | P1 | 完成 no high-fidelity correction phase-map 消融 | `results/ablations/no_hf_correction/` | residual correction artifact 已存在；low-vs-corrected phase-map peak 在 OH/H₂O₂ 的 5 个频率组中均有 80% 发生位置变化，median pressure shift 0.167 MPa |
 | [x] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | Juretic Fig. 6 同振幅配对 24 个；RTD strict accuracy 1.000，no-RTD strict accuracy 0.000（tie-aware 0.500） |
 | [x] | P0 | 汇总内部验证图 | `figures/draft/Fig6_internal_validation_ablation_v3.*`；`results/figures/fig6_internal_validation_ablation_v3/internal_validation_summary_table.*` | 已把 direct/tree/single-bubble baselines、no-shielding、fixed-distribution、no-energy 和 threshold gate 汇入 Figure 6 v3 与内部验证总表 |
 

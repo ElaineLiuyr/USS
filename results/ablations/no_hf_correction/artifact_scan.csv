@@ -1,1 +1,4 @@
 artifact_path
+configs/residual_correction_v0.yaml
+models/residual_correction/residual_correction_v0.joblib
+src/models/residual_correction.py

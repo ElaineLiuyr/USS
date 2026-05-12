@@ -1,0 +1,29 @@
+run:
+  name: residual_correction_v0
+  seed: 20260512
+
+inputs:
+  high_fidelity_dataset: data/single_bubble/high_fidelity_v0.csv
+  phase_maps: data/single_bubble/phase_maps_multifrequency.csv
+
+outputs:
+  results_dir: results/high_fidelity/residual_correction_v0
+  model_dir: models/residual_correction
+  model_file: models/residual_correction/residual_correction_v0.joblib
+  corrected_phase_maps: data/single_bubble/phase_maps_multifrequency_corrected.csv
+  corrected_phase_map_summary: results/high_fidelity/corrected_phase_maps_summary.csv
+  corrected_phase_map_figure_png: figures/draft/Fig2_phase_maps_corrected.png
+  corrected_phase_map_figure_pdf: figures/draft/Fig2_phase_maps_corrected.pdf
+
+training:
+  targets:
+    - Delta_log10_OH_high_minus_low
+    - Delta_log10_H2O2_high_minus_low
+    - Delta_log10_red_high_minus_low
+    - Delta_log10_consume_high_minus_low
+  primary_targets:
+    - Delta_log10_OH_high_minus_low
+    - Delta_log10_H2O2_high_minus_low
+  target_clip_min: -80.0
+  target_clip_max: 25.0
+  random_state: 20260512

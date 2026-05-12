@@ -1,0 +1,3 @@
+observable,frequency_groups,changed_peak_location_fraction,median_peak_R0_ratio_corrected_over_low,median_abs_peak_pressure_shift_MPa,global_same_peak_location
+H2O2,5,0.8,0.5730758171372295,0.16666666666666674,False
+OH,5,0.8,1.0,0.16666666666666674,False
