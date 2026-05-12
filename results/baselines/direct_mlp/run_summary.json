@@ -1,0 +1,9 @@
+{
+  "run_name": "labp_closure_v1_no_states",
+  "model_mode": "no_states",
+  "device": "cuda",
+  "best_epoch": 319,
+  "best_val_loss": 0.07291073786715667,
+  "checkpoint": "models/labp_closure/labp_closure_v1_no_states.pt",
+  "figure": "figures/draft/labp_closure_v1_no_states_predictions.png"
+}

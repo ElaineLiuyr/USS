@@ -44,3 +44,4 @@
 | 2026-05-12 | 压缩主文 Methods 并建立 Supplementary Information 草稿 | 主文 Methods 已重写为投稿式结构；state-score、head 权重和实现细节已移入补充材料草稿 | [methods_maintext_and_si](docs/work/2026-05-12_methods_maintext_and_si.md) |
 | 2026-05-12 | 编写主图和补充图 captions v0 | 已为 Figure 1-7 和 Juretic Fig. 6 补图写入投稿式 caption；SI 增加 S8 补图 caption | [figure_captions_v0](docs/work/2026-05-12_figure_captions_v0.md) |
 | 2026-05-12 | 梳理内部验证与消融状态并初始化 git 管理 | 已明确当前结果符合 v1 预期但 baseline/energy/head sensitivity 仍未完成；项目已初始化 git，生成忽略规则避免追踪大数据、模型权重和 PDF | [internal_validation_status](docs/work/2026-05-12_internal_validation_status.md) |
+| 2026-05-12 | 补齐 direct MLP 和 representative single-bubble baseline | direct MLP 已整理为正式 baseline；single-bubble representative test log10 MAE mean 3.660，明显弱于 LABP | [direct_mlp_and_single_bubble_baselines](docs/work/2026-05-12_direct_mlp_and_single_bubble_baselines.md) |

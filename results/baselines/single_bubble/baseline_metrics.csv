@@ -1,0 +1,2 @@
+model,source,rows,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean,corr_frobenius_distance,corr_mean_abs_error,has_latent_decomposition,notes
+single_bubble_representative,data/single_bubble/dataset_v1_100k_low_fidelity.csv,324,3.660014766327326,5.292723599182981,-0.32674673560719447,0.09655012641150999,0.015961311354156335,False,Minnaert-radius representative bubble at Pa_eff_max; one train-split log-scale intercept per observable.

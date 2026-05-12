@@ -1,0 +1,5 @@
+model,rows,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean,corr_frobenius_distance,corr_mean_abs_error,has_latent_decomposition,notes,source
+state_resolved_labp_v1,324,0.6344926335388291,1.32544303599179,0.9131697843826956,0.09378225210140836,0.016978927517796796,True,Reference LABP model for baseline comparison.,results/labp/labp_closure_v1
+radius_binned_labp_v1,324,0.5332488112340901,1.1634143401519088,0.9319401179191747,0.1485099920479691,0.02761762388552806,True,Reference LABP model for baseline comparison.,results/labp/labp_closure_v1_radius
+direct_mlp,324,0.6480254415214358,1.1952943933351403,0.9273734492772356,0.10108024808381949,0.01845942851366944,False,Packaged from no-states direct MLP ablation; predicts observables only.,results/ablations/no_states/labp_closure_v1
+single_bubble_representative,324,3.660014766327326,5.292723599182981,-0.32674673560719447,0.09655012641150999,0.015961311354156335,False,Minnaert-radius representative bubble at Pa_eff_max; one train-split log-scale intercept per observable.,data/single_bubble/dataset_v1_100k_low_fidelity.csv
