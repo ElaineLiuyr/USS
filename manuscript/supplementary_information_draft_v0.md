@@ -55,6 +55,28 @@ The no-shielding ablation sets `lambda_u=0`.
 
 The attenuation strength `lambda_u` is a bounded nuisance/sensitivity parameter in the virtual-world ensemble, not a calibrated acoustic absorption coefficient. The standalone attenuation sensitivity check pairs full and no-shielding worlds over `0 <= lambda_u <= 1.5` and reports effective-pressure and observable shifts.
 
+Spatial smoothness is computed from the pointwise latent density:
+
+```math
+N_\theta(x_i)=\int n_\theta(x_i,R_0)dR_0.
+```
+
+With graph edges `e=(i,j)`, the diagnostic/regularization term is
+
+```math
+\mathcal L_\mathrm{smooth}
+=
+\lambda_r
+\frac{\sum_e w_e
+\left[
+\frac{\log(N_\theta(x_j)+\epsilon)-\log(N_\theta(x_i)+\epsilon)}
+{d_e}
+\right]^2}
+{\sum_e w_e}.
+```
+
+The default weights are `lambda_r=0.1` for uniform fields, `1.0` for standing-wave fields and `0.25` for horn near-fields. The lower horn weight prevents the diagnostic from penalizing the intended near-field localization too strongly.
+
 ## S3. Population-Prior Worlds
 
 The Minnaert radius proxy is

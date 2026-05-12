@@ -48,6 +48,28 @@ C_u(x_i)
 
 Here `lambda_u` is the attenuation-strength nuisance variable, `ell_i` is the path coordinate, `w_j` is the spatial quadrature weight and `rho_u^proxy` is a cheap local density proxy computed from the population prior before attenuation. `lambda_u` is used as a bounded sensitivity parameter and is not interpreted as a calibrated reactor attenuation coefficient.
 
+The spatial smoothness diagnostic is applied to the pointwise latent density
+
+```math
+N_\theta(x_i)=\int n_\theta(x_i,R_0)\,dR_0.
+```
+
+For graph edges `e=(i,j)`, the penalty is
+
+```math
+\mathcal L_\mathrm{smooth}
+=
+\lambda_r
+\frac{\sum_e w_e
+\left[
+\frac{\log(N_\theta(x_j)+\epsilon)-\log(N_\theta(x_i)+\epsilon)}
+{d_e}
+\right]^2}
+{\sum_e w_e}.
+```
+
+The reactor weight `lambda_r` is set higher for standing-wave fields and lower for horn near-fields, where strong spatial gradients are expected.
+
 ## 3. Population-Prior Worlds
 
 The Minnaert radius proxy is

@@ -121,7 +121,7 @@
 | [x] | P0 | 实现 mean-field attenuation | `src/acoustics/fields.py`；`results/acoustics/attenuation_sensitivity.md` | 已实现 path-integrated mean-field attenuation，并完成 bounded sensitivity proxy 分析；`attenuation_strength` 明确为 nuisance/sensitivity parameter，不作为已校准声衰减系数 |
 | [x] | P0 | 实现 energy budget constraint | `src/constraints/energy.py` | 已在 virtual worlds 中加入 absorbed/available energy proxy；超预算时统一缩放 `n_density_m3_m`，当前为诊断性约束而非校准功率平衡 |
 | [x] | P0 | 实现 cavitation threshold constraint | `src/constraints/threshold.py`；`results/ablations/threshold_constraint/` | 已实现 Minnaert-aware soft gate；低于 `P_th(R0,f)` 时选择性惩罚 s2-s4，state-fraction MAE 0.049、radius-state MAE 0.0041 |
-| [ ] | P1 | 实现空间平滑约束 | `src/constraints/smoothness.*` | standing-wave 与 horn 可设置不同权重 |
+| [x] | P1 | 实现空间平滑约束 | `src/constraints/smoothness.py`；`results/acoustics/spatial_smoothness.md` | 已实现 `N_theta(x)` log-density graph smoothness penalty；standing-wave 权重 1.0、horn near-field 权重 0.25，constant-field sanity penalty 为 0 |
 | [x] | P1 | 检查 shielding 对高功率 plateau 的影响 | `results/acoustics/shielding_sanity.md` | 已完成 standalone shielding sanity；高 attenuation/high pressure 子集中 no-shielding 使 SL/OH/H₂O₂/KI median log10 shift = 0.295/0.262/0.258/0.244，支持 limiting effect，不主张已校准真实 plateau |
 
 ⸻

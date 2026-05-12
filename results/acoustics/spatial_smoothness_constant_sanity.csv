@@ -1,0 +1,4 @@
+reactor_type,smoothness_raw_penalty,smoothness_weight,smoothness_weighted_penalty,smoothness_edge_count,smoothness_value_min,smoothness_value_median,smoothness_value_max,smoothness_log_value_range
+uniform,0.0,0.1,0.0,23,1.0,1.0,1.0,0.0
+standing_wave,0.0,1.0,0.0,23,1.0,1.0,1.0,0.0
+horn_near_field,0.0,0.25,0.0,40,1.0,1.0,1.0,0.0

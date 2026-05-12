@@ -136,6 +136,8 @@ S(R_j,P_a^\mathrm{eff}(x_i),f,u).
 
 Strong activity states are additionally regularized by a soft cavitation-threshold gate. The threshold is written as a function of radius and frequency around the Minnaert resonant radius, and the gate selectively suppresses `s2`, `s3` and `s4` before state renormalization when `P_a^\mathrm{eff}<P_\mathrm{th}(R_0,f)`. This threshold is used as an idealized virtual-world constraint, not as a calibrated threshold for a specific reactor.
 
+A spatial smoothness penalty was also implemented for the pointwise latent population density `N_theta(x)=int n_theta(x,R0)dR0`. The penalty is evaluated on graph finite differences of log `N_theta(x)` with reactor-specific weights. Standing-wave fields use a stronger weight, whereas horn near-fields use a weaker weight to preserve the intended near-field localization.
+
 The current population-prior dataset contains 2160 worlds, covering 3 reactor types, 8 frequencies, 6 pressure amplitudes and 15 nuisance worlds per condition.
 
 At the manuscript level, the LABP closure is
