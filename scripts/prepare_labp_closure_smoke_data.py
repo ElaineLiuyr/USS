@@ -28,6 +28,9 @@ def main() -> None:
 
     macro = pd.read_csv(ROOT / cfg["inputs"]["macro_csv"])
     states = pd.read_csv(ROOT / cfg["inputs"]["state_csv"])
+    state_priors = None
+    if cfg["inputs"].get("state_prior_csv"):
+        state_priors = pd.read_csv(ROOT / cfg["inputs"]["state_prior_csv"])
     radius_states = None
     if cfg["inputs"].get("radius_state_csv"):
         radius_states = pd.read_csv(ROOT / cfg["inputs"]["radius_state_csv"])
@@ -35,6 +38,7 @@ def main() -> None:
     observable_targets = list(cfg["data"]["observable_targets"])
 
     data = _merge_state_targets(macro, states, state_order)
+    data = _merge_state_prior_targets(data, state_priors, state_order)
     radius_target, radius_target_names, radius_bins = _radius_state_targets(
         data,
         radius_states,
@@ -62,6 +66,9 @@ def main() -> None:
 
     state_target = data[state_order].to_numpy(dtype=np.float64)
     state_target = state_target / np.clip(state_target.sum(axis=1, keepdims=True), 1.0e-30, None)
+    state_prior_cols = [f"prior_{state}" for state in state_order]
+    state_prior_target = data[state_prior_cols].to_numpy(dtype=np.float64)
+    state_prior_target = state_prior_target / np.clip(state_prior_target.sum(axis=1, keepdims=True), 1.0e-30, None)
     radius_state_target = radius_target.to_numpy(dtype=np.float64) if radius_target is not None else None
 
     split_rows = []
@@ -76,6 +83,7 @@ def main() -> None:
             y_obs_raw=y_raw[indices].astype(np.float32),
             y_obs_log10_floor=floors.astype(np.float32),
             y_state=state_target[indices].astype(np.float32),
+            y_state_prior=state_prior_target[indices].astype(np.float32),
             y_radius_state=(
                 radius_state_target[indices].astype(np.float32)
                 if radius_state_target is not None
@@ -100,7 +108,7 @@ def main() -> None:
             "failure_risk_weighted_mean",
             "active_population_integral",
         ]
-        data.iloc[indices][metadata_cols + observable_targets + state_order].to_csv(
+        data.iloc[indices][metadata_cols + observable_targets + state_order + state_prior_cols].to_csv(
             outdir / f"{split_name}_metadata.csv",
             index=False,
         )
@@ -110,6 +118,7 @@ def main() -> None:
         "input_features": input_features,
         "observable_targets": observable_targets,
         "state_targets": state_order,
+        "state_prior_targets": state_prior_cols,
         "radius_state_targets": radius_target_names,
         "radius_bins": radius_bins,
         "input_mean": x_mean.tolist(),
@@ -122,6 +131,7 @@ def main() -> None:
         "log_epsilon": eps,
         "source_macro_csv": cfg["inputs"]["macro_csv"],
         "source_state_csv": cfg["inputs"]["state_csv"],
+        "source_state_prior_csv": cfg["inputs"].get("state_prior_csv", cfg["inputs"]["state_csv"]),
     }
     (outdir / "transforms.json").write_text(json.dumps(transforms, indent=2), encoding="utf-8")
 
@@ -143,6 +153,32 @@ def main() -> None:
 
 
 def _merge_state_targets(macro: pd.DataFrame, states: pd.DataFrame, state_order: list[str]) -> pd.DataFrame:
+    fractions = _state_fraction_table(states, state_order)
+    merged = macro.merge(fractions, left_on="world_id", right_index=True, how="inner")
+    if len(merged) != len(macro):
+        raise RuntimeError(f"State merge dropped rows: macro={len(macro)} merged={len(merged)}")
+    return merged.sort_values("world_id").reset_index(drop=True)
+
+
+def _merge_state_prior_targets(
+    data: pd.DataFrame,
+    state_priors: pd.DataFrame | None,
+    state_order: list[str],
+) -> pd.DataFrame:
+    output = data.copy()
+    if state_priors is None:
+        for state in state_order:
+            output[f"prior_{state}"] = output[state]
+        return output
+    prior = _state_fraction_table(state_priors, state_order)
+    prior.columns = [f"prior_{state}" for state in state_order]
+    merged = output.merge(prior, left_on="world_id", right_index=True, how="inner")
+    if len(merged) != len(output):
+        raise RuntimeError(f"State-prior merge dropped rows: data={len(output)} merged={len(merged)}")
+    return merged.sort_values("world_id").reset_index(drop=True)
+
+
+def _state_fraction_table(states: pd.DataFrame, state_order: list[str]) -> pd.DataFrame:
     pop = states.pivot_table(
         index="world_id",
         columns="state",
@@ -156,10 +192,7 @@ def _merge_state_targets(macro: pd.DataFrame, states: pd.DataFrame, state_order:
     pop = pop[state_order]
     fractions = pop.div(pop.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0)
     fractions.columns = state_order
-    merged = macro.merge(fractions, left_on="world_id", right_index=True, how="inner")
-    if len(merged) != len(macro):
-        raise RuntimeError(f"State merge dropped rows: macro={len(macro)} merged={len(merged)}")
-    return merged.sort_values("world_id").reset_index(drop=True)
+    return fractions
 
 
 def _radius_state_targets(

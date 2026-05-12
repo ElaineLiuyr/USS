@@ -20,7 +20,12 @@ from torch.utils.data import DataLoader, TensorDataset
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.losses.labp_smoke_loss import labp_smoke_loss, state_fraction_kl, state_fraction_reverse_kl
+from src.losses.labp_smoke_loss import (
+    labp_formal_loss,
+    labp_smoke_loss,
+    state_fraction_kl,
+    state_fraction_reverse_kl,
+)
 from src.models.labp_closure import (
     LABPClosureArchitecture,
     LABPClosureRadiusMLP,
@@ -28,6 +33,7 @@ from src.models.labp_closure import (
     ObservableOnlyClosureMLP,
     SingleScalarActivityClosureMLP,
 )
+from src.models.labp_states import StateCorrectionConfig, corrected_state_probabilities
 
 
 def main() -> None:
@@ -80,6 +86,9 @@ def main() -> None:
     state_reverse_kl_weight = float(train_cfg.get("state_reverse_kl_weight", 0.0))
     radius_state_loss_weight = float(train_cfg.get("radius_state_loss_weight", 0.0))
     radius_state_reverse_kl_weight = float(train_cfg.get("radius_state_reverse_kl_weight", 0.0))
+    formal_cfg = dict(train_cfg.get("formal_state_correction", {}))
+    formal_cfg.setdefault("enabled", False)
+    transforms["formal_state_correction"] = formal_cfg
     train_loader = _loader(train, batch_size, shuffle=True, num_workers=int(train_cfg["num_workers"]))
     val_loader = _loader(val, batch_size, shuffle=False, num_workers=int(train_cfg["num_workers"]))
 
@@ -105,6 +114,7 @@ def main() -> None:
             state_reverse_kl_weight,
             radius_state_loss_weight,
             radius_state_reverse_kl_weight,
+            formal_cfg,
             model_mode,
             device,
         )
@@ -115,6 +125,7 @@ def main() -> None:
             state_reverse_kl_weight,
             radius_state_loss_weight,
             radius_state_reverse_kl_weight,
+            formal_cfg,
             model_mode,
             device,
         )
@@ -229,16 +240,18 @@ def _train_epoch(
     state_reverse_kl_weight: float,
     radius_state_loss_weight: float,
     radius_state_reverse_kl_weight: float,
+    formal_cfg: dict,
     model_mode: str,
     device: torch.device,
 ) -> tuple[float, float, float]:
     model.train()
     totals = np.zeros(3, dtype=float)
     rows = 0
-    for x, y_obs, y_state, y_radius_state in loader:
+    for x, y_obs, y_state, y_state_prior, y_radius_state in loader:
         x = x.to(device)
         y_obs = y_obs.to(device)
         y_state = y_state.to(device)
+        y_state_prior = y_state_prior.to(device)
         y_radius_state = y_radius_state.to(device)
         optimizer.zero_grad(set_to_none=True)
         obs_pred, state_logits, radius_state_logits = _forward_model(model, x, model_mode)
@@ -247,12 +260,14 @@ def _train_epoch(
             y_obs,
             state_logits,
             y_state,
+            y_state_prior,
             radius_state_logits,
             y_radius_state,
             state_loss_weight,
             state_reverse_kl_weight,
             radius_state_loss_weight,
             radius_state_reverse_kl_weight,
+            formal_cfg,
         )
         total.backward()
         optimizer.step()
@@ -270,16 +285,18 @@ def _eval_loss(
     state_reverse_kl_weight: float,
     radius_state_loss_weight: float,
     radius_state_reverse_kl_weight: float,
+    formal_cfg: dict,
     model_mode: str,
     device: torch.device,
 ) -> tuple[float, float, float]:
     model.eval()
     totals = np.zeros(3, dtype=float)
     rows = 0
-    for x, y_obs, y_state, y_radius_state in loader:
+    for x, y_obs, y_state, y_state_prior, y_radius_state in loader:
         x = x.to(device)
         y_obs = y_obs.to(device)
         y_state = y_state.to(device)
+        y_state_prior = y_state_prior.to(device)
         y_radius_state = y_radius_state.to(device)
         obs_pred, state_logits, radius_state_logits = _forward_model(model, x, model_mode)
         total, obs_loss, state_loss = _closure_loss(
@@ -287,12 +304,14 @@ def _eval_loss(
             y_obs,
             state_logits,
             y_state,
+            y_state_prior,
             radius_state_logits,
             y_radius_state,
             state_loss_weight,
             state_reverse_kl_weight,
             radius_state_loss_weight,
             radius_state_reverse_kl_weight,
+            formal_cfg,
         )
         batch_rows = x.shape[0]
         totals += np.array([float(total.detach().cpu()), float(obs_loss.detach().cpu()), float(state_loss.detach().cpu())]) * batch_rows
@@ -313,7 +332,7 @@ def _predict(
     obs_chunks = []
     state_chunks = []
     radius_state_chunks = []
-    for x, _, _, _ in loader:
+    for x, _, _, _, _ in loader:
         obs_pred, state_logits, radius_state_logits = _forward_model(model, x.to(device), model_mode)
         obs_chunks.append(obs_pred.detach().cpu().numpy())
         if state_logits is not None:
@@ -350,26 +369,54 @@ def _closure_loss(
     y_obs: torch.Tensor,
     state_logits: torch.Tensor | None,
     y_state: torch.Tensor,
+    y_state_prior: torch.Tensor,
     radius_state_logits: torch.Tensor | None,
     y_radius_state: torch.Tensor,
     state_loss_weight: float,
     state_reverse_kl_weight: float,
     radius_state_loss_weight: float,
     radius_state_reverse_kl_weight: float,
+    formal_cfg: dict,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     obs_loss = torch.nn.functional.mse_loss(obs_pred, y_obs)
     state_loss = torch.zeros((), device=obs_pred.device)
     total = obs_loss
     if state_logits is not None:
-        _total, _obs, state_loss = labp_smoke_loss(
-            obs_pred,
-            y_obs,
-            state_logits,
-            y_state,
-            state_loss_weight,
-            state_reverse_kl_weight,
-        )
-        total = _total
+        if bool(formal_cfg.get("enabled", False)):
+            pi_theta = corrected_state_probabilities(
+                y_state_prior,
+                state_logits,
+                StateCorrectionConfig(
+                    state_dim=y_state_prior.shape[-1],
+                    residual_clip=float(formal_cfg.get("residual_clip", 4.0)),
+                    eps=float(formal_cfg.get("eps", 1.0e-8)),
+                ),
+            )
+            _total, terms = labp_formal_loss(
+                obs_pred,
+                y_obs,
+                pi_theta,
+                y_state,
+                y_state_prior,
+                observable_weight=float(formal_cfg.get("observable_weight", 1.0)),
+                state_supervision_weight=float(formal_cfg.get("state_supervision_weight", state_loss_weight)),
+                state_prior_weight=float(formal_cfg.get("state_prior_weight", 0.1)),
+            )
+            total = _total
+            obs_loss = terms["observable_mse"]
+            state_loss = terms["state_supervision_kl"] + float(formal_cfg.get("state_prior_weight", 0.1)) * terms[
+                "state_prior_kl"
+            ]
+        else:
+            _total, _obs, state_loss = labp_smoke_loss(
+                obs_pred,
+                y_obs,
+                state_logits,
+                y_state,
+                state_loss_weight,
+                state_reverse_kl_weight,
+            )
+            total = _total
     if radius_state_logits is not None and y_radius_state.shape[1] > 0:
         radius_state_loss = state_fraction_kl(radius_state_logits, y_radius_state)
         if radius_state_reverse_kl_weight > 0.0:
@@ -402,13 +449,23 @@ def _metrics(
     obs_r2 = _r2(obs_true_log10, obs_pred_log10)
 
     state_true = data["y_state"].astype(float)
+    state_prior = data.get("y_state_prior", state_true).astype(float)
     if state_logits is None:
         state_pred = np.full_like(state_true, np.nan)
         state_mae = np.full(len(state_targets), np.nan)
         state_rmse = np.full(len(state_targets), np.nan)
         state_kl = np.full(len(state_true), np.nan)
     else:
-        state_pred = _softmax_np(state_logits)
+        formal_cfg = dict(transforms.get("formal_state_correction", {}))
+        if bool(formal_cfg.get("enabled", False)):
+            state_pred = _corrected_state_probabilities_np(
+                state_prior,
+                state_logits,
+                residual_clip=float(formal_cfg.get("residual_clip", 4.0)),
+                eps=float(formal_cfg.get("eps", 1.0e-8)),
+            )
+        else:
+            state_pred = _softmax_np(state_logits)
         state_error = state_pred - state_true
         state_mae = np.mean(np.abs(state_error), axis=0)
         state_rmse = np.sqrt(np.mean(state_error**2, axis=0))
@@ -454,26 +511,27 @@ def _metrics(
             "fraction_rmse": float(state_rmse[idx]),
             "true_mean_fraction": float(np.mean(state_true[:, idx])),
             "pred_mean_fraction": float(np.mean(state_pred[:, idx])),
+            "prior_mean_fraction": float(np.mean(state_prior[:, idx])),
         }
         for idx, state in enumerate(state_targets)
     ]
 
-    pred_frame = pd.DataFrame(
-        {
-            "split": split,
-            "world_id": data["world_id"].astype(int),
-        }
-    )
+    pred_cols = {
+        "split": np.full(len(obs_true_log10), split, dtype=object),
+        "world_id": data["world_id"].astype(int),
+    }
     for idx, target in enumerate(observable_targets):
-        pred_frame[f"{target}_true_log10"] = obs_true_log10[:, idx]
-        pred_frame[f"{target}_pred_log10"] = obs_pred_log10[:, idx]
+        pred_cols[f"{target}_true_log10"] = obs_true_log10[:, idx]
+        pred_cols[f"{target}_pred_log10"] = obs_pred_log10[:, idx]
     for idx, state in enumerate(state_targets):
-        pred_frame[f"{state}_true_fraction"] = state_true[:, idx]
-        pred_frame[f"{state}_pred_fraction"] = state_pred[:, idx]
+        pred_cols[f"{state}_true_fraction"] = state_true[:, idx]
+        pred_cols[f"{state}_pred_fraction"] = state_pred[:, idx]
+        pred_cols[f"{state}_prior_fraction"] = state_prior[:, idx]
     if radius_pred is not None and radius_true is not None:
         for idx, target in enumerate(radius_state_targets):
-            pred_frame[f"{target}_true_fraction"] = radius_true[:, idx]
-            pred_frame[f"{target}_pred_fraction"] = radius_pred[:, idx]
+            pred_cols[f"{target}_true_fraction"] = radius_true[:, idx]
+            pred_cols[f"{target}_pred_fraction"] = radius_pred[:, idx]
+    pred_frame = pd.DataFrame(pred_cols)
     return metric_row, observable_rows, state_rows, pred_frame
 
 
@@ -562,10 +620,14 @@ def _loader(data: dict[str, np.ndarray], batch_size: int, shuffle: bool, num_wor
     y_radius_state = data.get("y_radius_state")
     if y_radius_state is None:
         y_radius_state = np.empty((len(data["X"]), 0), dtype=np.float32)
+    y_state_prior = data.get("y_state_prior")
+    if y_state_prior is None:
+        y_state_prior = data["y_state"]
     dataset = TensorDataset(
         torch.from_numpy(data["X"]).float(),
         torch.from_numpy(data["y_obs"]).float(),
         torch.from_numpy(data["y_state"]).float(),
+        torch.from_numpy(y_state_prior).float(),
         torch.from_numpy(y_radius_state).float(),
     )
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, num_workers=num_workers)
@@ -600,6 +662,19 @@ def _softmax_np(logits: np.ndarray) -> np.ndarray:
     shifted = logits - np.max(logits, axis=1, keepdims=True)
     exp = np.exp(shifted)
     return exp / np.sum(exp, axis=1, keepdims=True)
+
+
+def _corrected_state_probabilities_np(
+    prior: np.ndarray,
+    residual_logits: np.ndarray,
+    residual_clip: float = 4.0,
+    eps: float = 1.0e-8,
+) -> np.ndarray:
+    prior = np.clip(prior.astype(float), eps, None)
+    prior = prior / np.clip(prior.sum(axis=1, keepdims=True), eps, None)
+    residual = np.clip(residual_logits.astype(float), -float(residual_clip), float(residual_clip))
+    logits = np.log(prior) + residual
+    return _softmax_np(logits)
 
 
 def _kl_np(target: np.ndarray, pred: np.ndarray, eps: float = 1.0e-8) -> np.ndarray:

@@ -17,7 +17,11 @@ sys.path.insert(0, str(ROOT))
 from src.acoustics.fields import apply_mean_field_attenuation, build_acoustic_points
 from src.constraints.energy import apply_energy_budget
 from src.constraints.threshold import CavitationThresholdParams, apply_cavitation_threshold
-from src.inference.surrogate_predict import FailureRiskModel, SingleBubbleSurrogate
+from src.inference.surrogate_predict import (
+    FailureRiskModel,
+    ResidualCorrectedSingleBubbleSurrogate,
+    SingleBubbleSurrogate,
+)
 from src.models.state_prior import append_state_priors
 from src.observables.heads import integrate_observables
 from src.population.priors import (
@@ -41,7 +45,14 @@ def main() -> None:
     surrogate_path = surrogate_cfg["balanced_checkpoint"]
     if surrogate_cfg.get("use_checkpoint") == "chemical":
         surrogate_path = surrogate_cfg["chemical_checkpoint"]
-    surrogate = SingleBubbleSurrogate(ROOT / surrogate_path)
+    if bool(surrogate_cfg.get("apply_residual_correction", False)):
+        surrogate = ResidualCorrectedSingleBubbleSurrogate(
+            ROOT / surrogate_path,
+            ROOT / surrogate_cfg["residual_correction_model"],
+            targets=tuple(surrogate_cfg.get("residual_targets", ())),
+        )
+    else:
+        surrogate = SingleBubbleSurrogate(ROOT / surrogate_path)
     risk_model = FailureRiskModel(ROOT / surrogate_cfg["failure_risk_checkpoint"])
 
     outdir = ROOT / cfg["outputs"]["outdir"]
@@ -186,6 +197,8 @@ def main() -> None:
                             "fixed_distribution": fixed_distribution,
                             "disable_energy_budget": disable_energy_budget,
                             "disable_threshold": disable_threshold,
+                            "residual_correction_applied": bool(surrogate_cfg.get("apply_residual_correction", False)),
+                            **_residual_correction_metrics(combined),
                             **energy_metrics,
                             **threshold_metrics,
                             **observables,
@@ -266,6 +279,8 @@ def _summary(macro: pd.DataFrame) -> pd.DataFrame:
             "cavitation_threshold_below_fraction_weighted",
             "cavitation_threshold_gate_weighted_mean",
             "cavitation_threshold_strong_suppressed_fraction",
+            "Delta_log10_OH_residual_pred_mean",
+            "Delta_log10_H2O2_residual_pred_mean",
         ]:
             if col not in group:
                 continue
@@ -274,6 +289,24 @@ def _summary(macro: pd.DataFrame) -> pd.DataFrame:
             row[f"{col}_max"] = float(group[col].max())
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+def _residual_correction_metrics(table: pd.DataFrame) -> dict[str, float]:
+    rows: dict[str, float] = {}
+    weight = (
+        table["n_density_m3_m"].to_numpy(dtype=float)
+        * table["dR_m"].to_numpy(dtype=float)
+        * table["space_weight"].to_numpy(dtype=float)
+    )
+    total = float(np.sum(weight))
+    if total <= 0.0:
+        total = 1.0
+    for column in ["Delta_log10_OH_residual_pred", "Delta_log10_H2O2_residual_pred"]:
+        if column in table:
+            values = table[column].to_numpy(dtype=float)
+            rows[f"{column}_mean"] = float(np.sum(weight * values) / total)
+            rows[f"{column}_median"] = float(np.median(values))
+    return rows
 
 
 def _radius_state_edges(cfg: dict) -> np.ndarray:

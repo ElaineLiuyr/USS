@@ -9,6 +9,8 @@ import numpy as np
 import pandas as pd
 import torch
 
+from src.models.residual_correction import LOG_EPS, TARGET_TO_LOW_HIGH, prepare_features
+from src.models.state_prior import append_state_priors
 from src.models.single_bubble_surrogate import SurrogateArchitecture, build_surrogate_model
 from src.population.priors import P_ATM, minnaert_radius
 
@@ -53,6 +55,69 @@ class FailureRiskModel:
     def predict_probability(self, frame: pd.DataFrame) -> np.ndarray:
         x = build_surrogate_inputs(frame, self.transforms)
         return self.model.predict_proba(x)[:, 1]
+
+
+class ResidualCorrectedSingleBubbleSurrogate:
+    """Single-bubble surrogate with optional high-fidelity residual correction.
+
+    The residual model is a log-space correction around low-fidelity surrogate
+    outputs. Corrected columns replace the corresponding `*_low` values so
+    downstream state priors and observable heads consume the corrected
+    chemistry features without changing their public interface.
+    """
+
+    def __init__(
+        self,
+        checkpoint_path: str | Path,
+        residual_correction_path: str | Path,
+        device: str = "auto",
+        targets: tuple[str, ...] | list[str] | None = None,
+    ):
+        self.base = SingleBubbleSurrogate(checkpoint_path, device=device)
+        self.artifact = joblib.load(residual_correction_path)
+        self.targets = tuple(targets) if targets is not None else tuple(self.artifact.get("targets", ()))
+
+    def predict(self, frame: pd.DataFrame, batch_size: int = 8192) -> pd.DataFrame:
+        low = self.base.predict(frame, batch_size=batch_size)
+        return apply_residual_correction_to_prediction_frame(frame, low, self.artifact, self.targets)
+
+
+def apply_residual_correction_to_prediction_frame(
+    input_frame: pd.DataFrame,
+    prediction_frame: pd.DataFrame,
+    artifact: dict,
+    targets: tuple[str, ...] | list[str] | None = None,
+) -> pd.DataFrame:
+    """Apply trained residual-correction models to surrogate outputs."""
+
+    output = prediction_frame.copy()
+    feature_frame = pd.concat(
+        [input_frame.reset_index(drop=True), output.reset_index(drop=True)],
+        axis=1,
+    )
+    feature_frame = append_state_priors(feature_frame)
+    features = prepare_features(feature_frame)
+    selected_targets = tuple(targets) if targets is not None else tuple(artifact.get("targets", ()))
+    clip_min = float(artifact.get("target_clip_min", -80.0))
+    clip_max = float(artifact.get("target_clip_max", 25.0))
+    for target in selected_targets:
+        if target not in artifact.get("models", {}) or target not in TARGET_TO_LOW_HIGH:
+            continue
+        low_col, _high_col = TARGET_TO_LOW_HIGH[target]
+        if low_col not in output:
+            continue
+        model = artifact["models"][target]
+        pred_delta = np.clip(model.predict(features), clip_min, clip_max)
+        obs_name = target.removeprefix("Delta_log10_").removesuffix("_high_minus_low")
+        original = np.clip(output[low_col].to_numpy(dtype=float), LOG_EPS, None)
+        corrected_log10 = np.log10(original) + pred_delta
+        corrected_value = np.power(10.0, np.clip(corrected_log10, -300.0, 300.0))
+        output[f"{low_col}_uncorrected"] = output[low_col]
+        output[f"Delta_log10_{obs_name}_residual_pred"] = pred_delta
+        output[f"log10_{low_col}_corrected"] = corrected_log10
+        output[low_col] = corrected_value
+    output["residual_correction_applied"] = bool(selected_targets)
+    return output
 
 
 def build_surrogate_inputs(frame: pd.DataFrame, transforms: dict) -> np.ndarray:

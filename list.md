@@ -152,6 +152,7 @@
 | [x] | P0 | 训练 LABP closure smoke test | `data/virtual_worlds/labp_closure_smoke_v0/`；`models/labp_closure/labp_closure_smoke_v0.pt`；`results/labp/labp_closure_smoke_v0/` | 108-world 双头 MLP 已训练；test state-fraction MAE mean 0.046，observable log10 MAE mean 2.277 |
 | [x] | P0 | 训练 LABP v1 | `results/labp/labp_closure_v1/` | test observable log10 MAE mean 0.634；state-fraction MAE mean 0.0107；correlation distance 0.0938 |
 | [x] | P0 | 训练 radius-binned LABP closure | `results/labp/labp_closure_v1_radius/`；`models/labp_closure/labp_closure_v1_radius.pt` | 预测 12-bin × 5-state `n(R0,s)` 离散分布；test radius-state MAE mean 0.00149 |
+| [x] | P1 | 接入 corrected surrogate / formal LABP v2 训练配置 | `configs/population_prior_v2_corrected.yaml`；`configs/labp_closure_v2_formal.yaml`；`results/labp/labp_closure_v2_formal/` | 2160 个 corrected worlds 已生成；formal `pi_phys -> pi_theta` 训练完成，test observable log10 MAE mean 2.699、state-fraction MAE mean 0.00646、radius-state MAE mean 0.00184 |
 | [x] | P1 | 绘制 latent population predictions | `figures/draft/Fig4_radius_binned_latent_population_v1.png` | 已展示 held-out worlds 下 true vs predicted radius-binned `n(R0,s)`；空间分辨 `n(x,R0,s)` 仍待后续扩展 |
 
 ⸻
