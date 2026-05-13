@@ -543,6 +543,25 @@ z_4 =
 
 `F` is the solver-failure flag or risk signal.
 
+### S5.1 s4 Merge and Over-Hot Threshold Sensitivity
+
+The `s4_over_hot_consuming` state is intentionally restrictive and is retained as a rare stress-state rather than as a broadly populated class. A post-hoc sensitivity diagnostic tests two questions:
+
+1. whether merging `s4` into `s3_sl_active` changes the main observable decomposition;
+2. whether changing the over-hot midpoint, width and boost parameters creates low-temperature or statistically dominant `s4` behavior.
+
+In the population-prior virtual worlds, `s4` contributes `0.00117` of the total latent population and `0.00160` of the SL observable-head contribution. It contributes zero direct OH, H2O2 and KI positive observable-head mass under the current head definitions. The stress-channel terms associated with `s4` correspond to H2O2 consumption/source ratio `0.0706` and KI reduction/source ratio `0.181`. Thus `s4` is a mechanism tag for extreme-collapse consuming/reducing channels, not a dominant net-oxidant source.
+
+On the formal 100k single-bubble map, the baseline prior has 14 dominant `s4` cases, and none occur below 5000 K. The threshold variants tested were:
+
+- `merge_s4_to_s3`, which transfers baseline `s4` probability to `s3`;
+- `strict_mid5500`, with over-hot midpoint 5500 K;
+- `loose_mid4800_width800`, with midpoint 4800 K and width 800 K;
+- `broad_width1200`, with width 1200 K;
+- `low_boost0` and `high_boost4`, with over-hot boost 0 and 4.
+
+The number of dominant `s4` cases ranges from 0 to 26 across these variants, and no variant produces a dominant `s4` case below 5000 K. Across the tested variants and observables, the maximum contribution-fraction L1 distance from the baseline is `0.150`, and the maximum single-state fraction shift is `0.0749`. The largest shift occurs in the SL split between `s3` and `s4`; OH, H2O2 and KI key radical/oxidant group fractions change only weakly. The full diagnostic is stored in `results/states/s4_merge_sensitivity/`, with compact tables in `manuscript/supplementary_tables/s4_sensitivity_v1.*` and the supplementary figure `figures/draft/s4_sensitivity_v1.png`.
+
 ## S6. LABP Closure Loss
 
 The manuscript-level closure is

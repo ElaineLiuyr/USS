@@ -1,0 +1,9 @@
+diagnostic,quantity,value,interpretation
+virtual_world_share,s4_population_fraction,0.0011714207880420405,s4 population share in population-prior v1 worlds
+virtual_world_merge,population_fraction_shift_if_s4_merged_to_s3,0.0011714207880420405,mass added to s3 under label merge
+virtual_world_share,s4_SL_contribution_fraction,0.0016025332849359788,s4 share of SL observable-head contribution
+virtual_world_share,s4_OH_contribution_fraction,0.0,s4 share of OH observable-head contribution
+virtual_world_share,s4_H2O2_contribution_fraction,0.0,s4 share of H2O2 observable-head contribution
+virtual_world_share,s4_KI_contribution_fraction,0.0,s4 share of KI observable-head contribution
+virtual_world_stress_channel,H2O2_consumption_over_source,0.07057848370820526,stress-channel proxy relative to positive observable contribution
+virtual_world_stress_channel,KI_reduction_over_source,0.18111714682412788,stress-channel proxy relative to positive observable contribution

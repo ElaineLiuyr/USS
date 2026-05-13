@@ -165,6 +165,17 @@ steps:
       - manuscript/supplementary_tables/kanthale_mapping_sensitivity_v1.md
       - figures/draft/kanthale_mapping_sensitivity_v1.png
 
+  - id: s4_merge_sensitivity
+    description: Regenerate s4 merge and over-hot threshold sensitivity diagnostics.
+    script: scripts/analyze_s4_merge_sensitivity.py
+    outputs:
+      - results/states/s4_merge_sensitivity/summary.md
+      - results/states/s4_merge_sensitivity/virtual_world_s4_merge_summary.csv
+      - results/states/s4_merge_sensitivity/single_bubble_s4_variant_summary.csv
+      - results/states/s4_merge_sensitivity/single_bubble_s4_decomposition_shift.csv
+      - manuscript/supplementary_tables/s4_sensitivity_v1.md
+      - figures/draft/s4_sensitivity_v1.png
+
   - id: ablation_summary_tables
     description: Regenerate claim-evidence and SI ablation summary tables.
     script: scripts/build_ablation_summary.py

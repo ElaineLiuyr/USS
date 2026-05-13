@@ -1,0 +1,141 @@
+variant,label,observable,state,contribution,contribution_fraction
+baseline,baseline,SL,s0_low_activity,0.0,0.0
+baseline,baseline,SL,s1_interfacial_ros,0.0,0.0
+baseline,baseline,SL,s2_radical_producing,0.0,0.0
+baseline,baseline,SL,s3_sl_active,9.19877514968494e-24,0.9251169999312897
+baseline,baseline,SL,s4_over_hot_consuming,7.445889333101315e-25,0.07488300006871029
+baseline,baseline,OH,s0_low_activity,0.0,0.0
+baseline,baseline,OH,s1_interfacial_ros,3.914595510516302e-17,0.1623686946694938
+baseline,baseline,OH,s2_radical_producing,1.479703139267993e-16,0.6137478740162563
+baseline,baseline,OH,s3_sl_active,5.3976727280200895e-17,0.2238834313142499
+baseline,baseline,OH,s4_over_hot_consuming,0.0,0.0
+baseline,baseline,H2O2,s0_low_activity,0.0,0.0
+baseline,baseline,H2O2,s1_interfacial_ros,2.2302743192914255e-16,0.23984382552795253
+baseline,baseline,H2O2,s2_radical_producing,5.253089424320737e-16,0.5649175316558376
+baseline,baseline,H2O2,s3_sl_active,1.815496939509733e-16,0.19523864281620984
+baseline,baseline,H2O2,s4_over_hot_consuming,0.0,0.0
+baseline,baseline,KI,s0_low_activity,0.0,0.0
+baseline,baseline,KI,s1_interfacial_ros,2.7077460679583576e-16,0.24589184859199145
+baseline,baseline,KI,s2_radical_producing,6.4848949616203e-16,0.5888967318268598
+baseline,baseline,KI,s3_sl_active,1.8192980951351627e-16,0.16521141958114874
+baseline,baseline,KI,s4_over_hot_consuming,0.0,0.0
+merge_s4_to_s3,merge s4->s3,SL,s0_low_activity,0.0,0.0
+merge_s4_to_s3,merge s4->s3,SL,s1_interfacial_ros,0.0,0.0
+merge_s4_to_s3,merge s4->s3,SL,s2_radical_producing,0.0,0.0
+merge_s4_to_s3,merge s4->s3,SL,s3_sl_active,1.0344296585546679e-23,1.0
+merge_s4_to_s3,merge s4->s3,SL,s4_over_hot_consuming,0.0,0.0
+merge_s4_to_s3,merge s4->s3,OH,s0_low_activity,0.0,0.0
+merge_s4_to_s3,merge s4->s3,OH,s1_interfacial_ros,3.914595510516302e-17,0.16057788213147256
+merge_s4_to_s3,merge s4->s3,OH,s2_radical_producing,1.479703139267993e-16,0.6069786665023974
+merge_s4_to_s3,merge s4->s3,OH,s3_sl_active,5.666546843741353e-17,0.23244345136612996
+merge_s4_to_s3,merge s4->s3,OH,s4_over_hot_consuming,0.0,0.0
+merge_s4_to_s3,merge s4->s3,H2O2,s0_low_activity,0.0,0.0
+merge_s4_to_s3,merge s4->s3,H2O2,s1_interfacial_ros,2.2309265748353515e-16,0.2385302255686203
+merge_s4_to_s3,merge s4->s3,H2O2,s2_radical_producing,5.254507620488681e-16,0.5618109094691747
+merge_s4_to_s3,merge s4->s3,H2O2,s3_sl_active,1.867370337171405e-16,0.19965886496220495
+merge_s4_to_s3,merge s4->s3,H2O2,s4_over_hot_consuming,0.0,0.0
+merge_s4_to_s3,merge s4->s3,KI,s0_low_activity,0.0,0.0
+merge_s4_to_s3,merge s4->s3,KI,s1_interfacial_ros,2.7077460679583576e-16,0.24452177458865745
+merge_s4_to_s3,merge s4->s3,KI,s2_radical_producing,6.4848949616203e-16,0.5856154839630353
+merge_s4_to_s3,merge s4->s3,KI,s3_sl_active,1.8809988232050743e-16,0.16986274144830726
+merge_s4_to_s3,merge s4->s3,KI,s4_over_hot_consuming,0.0,0.0
+strict_mid5500,strict mid 5500 K,SL,s0_low_activity,0.0,0.0
+strict_mid5500,strict mid 5500 K,SL,s1_interfacial_ros,0.0,0.0
+strict_mid5500,strict mid 5500 K,SL,s2_radical_producing,0.0,0.0
+strict_mid5500,strict mid 5500 K,SL,s3_sl_active,9.566125387069932e-24,0.9820162823834887
+strict_mid5500,strict mid 5500 K,SL,s4_over_hot_consuming,1.7518497476197965e-25,0.0179837176165112
+strict_mid5500,strict mid 5500 K,OH,s0_low_activity,0.0,0.0
+strict_mid5500,strict mid 5500 K,OH,s1_interfacial_ros,3.982515198534197e-17,0.16143036045132822
+strict_mid5500,strict mid 5500 K,OH,s2_radical_producing,1.522340638342229e-16,0.6170773637417442
+strict_mid5500,strict mid 5500 K,OH,s3_sl_active,5.4642531447792487e-17,0.2214922758069277
+strict_mid5500,strict mid 5500 K,OH,s4_over_hot_consuming,0.0,0.0
+strict_mid5500,strict mid 5500 K,H2O2,s0_low_activity,0.0,0.0
+strict_mid5500,strict mid 5500 K,H2O2,s1_interfacial_ros,2.2504233782610635e-16,0.23902295027900158
+strict_mid5500,strict mid 5500 K,H2O2,s2_radical_producing,5.338442148430858e-16,0.5670089479774726
+strict_mid5500,strict mid 5500 K,H2O2,s3_sl_active,1.8262277755798368e-16,0.1939681017435258
+strict_mid5500,strict mid 5500 K,H2O2,s4_over_hot_consuming,0.0,0.0
+strict_mid5500,strict mid 5500 K,KI,s0_low_activity,0.0,0.0
+strict_mid5500,strict mid 5500 K,KI,s1_interfacial_ros,2.7377570094831535e-16,0.2448510393295008
+strict_mid5500,strict mid 5500 K,KI,s2_radical_producing,6.610869661296221e-16,0.5912425032000288
+strict_mid5500,strict mid 5500 K,KI,s3_sl_active,1.8326900064143081e-16,0.16390645747047045
+strict_mid5500,strict mid 5500 K,KI,s4_over_hot_consuming,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,SL,s0_low_activity,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,SL,s1_interfacial_ros,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,SL,s2_radical_producing,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,SL,s3_sl_active,9.26831990648524e-24,0.9088511034368421
+loose_mid4800_width800,loose mid 4800 K,SL,s4_over_hot_consuming,9.295220408225955e-25,0.09114889656315799
+loose_mid4800_width800,loose mid 4800 K,OH,s0_low_activity,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,OH,s1_interfacial_ros,3.856603249278658e-17,0.16344704172532734
+loose_mid4800_width800,loose mid 4800 K,OH,s2_radical_producing,1.4282954332080588e-16,0.6053271445832985
+loose_mid4800_width800,loose mid 4800 K,OH,s3_sl_active,5.4558725259636965e-17,0.2312258136913742
+loose_mid4800_width800,loose mid 4800 K,OH,s4_over_hot_consuming,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,H2O2,s0_low_activity,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,H2O2,s1_interfacial_ros,2.2079318855216668e-16,0.24102206975160212
+loose_mid4800_width800,loose mid 4800 K,H2O2,s2_radical_producing,5.118496692273692e-16,0.5587448937524881
+loose_mid4800_width800,loose mid 4800 K,H2O2,s3_sl_active,1.8342756174559987e-16,0.20023303649590976
+loose_mid4800_width800,loose mid 4800 K,H2O2,s4_over_hot_consuming,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,KI,s0_low_activity,0.0,0.0
+loose_mid4800_width800,loose mid 4800 K,KI,s1_interfacial_ros,2.677156474305135e-16,0.24746774448873396
+loose_mid4800_width800,loose mid 4800 K,KI,s2_radical_producing,6.302277631118724e-16,0.5825622990227174
+loose_mid4800_width800,loose mid 4800 K,KI,s3_sl_active,1.8387696157767171e-16,0.16996995648854865
+loose_mid4800_width800,loose mid 4800 K,KI,s4_over_hot_consuming,0.0,0.0
+broad_width1200,broad width 1200 K,SL,s0_low_activity,0.0,0.0
+broad_width1200,broad width 1200 K,SL,s1_interfacial_ros,0.0,0.0
+broad_width1200,broad width 1200 K,SL,s2_radical_producing,0.0,0.0
+broad_width1200,broad width 1200 K,SL,s3_sl_active,9.662935842777929e-24,0.9413760447100186
+broad_width1200,broad width 1200 K,SL,s4_over_hot_consuming,6.017568876967445e-25,0.05862395528998141
+broad_width1200,broad width 1200 K,OH,s0_low_activity,0.0,0.0
+broad_width1200,broad width 1200 K,OH,s1_interfacial_ros,3.861603183535794e-17,0.1636083157012104
+broad_width1200,broad width 1200 K,OH,s2_radical_producing,1.415353194648109e-16,0.5996565190488535
+broad_width1200,broad width 1200 K,OH,s3_sl_active,5.587596595356077e-17,0.2367351652499361
+broad_width1200,broad width 1200 K,OH,s4_over_hot_consuming,0.0,0.0
+broad_width1200,broad width 1200 K,H2O2,s0_low_activity,0.0,0.0
+broad_width1200,broad width 1200 K,H2O2,s1_interfacial_ros,2.202466763023378e-16,0.24149150523895954
+broad_width1200,broad width 1200 K,H2O2,s2_radical_producing,5.049093997977796e-16,0.5536125811909525
+broad_width1200,broad width 1200 K,H2O2,s3_sl_active,1.8687052328026375e-16,0.20489591357008785
+broad_width1200,broad width 1200 K,H2O2,s4_over_hot_consuming,0.0,0.0
+broad_width1200,broad width 1200 K,KI,s0_low_activity,0.0,0.0
+broad_width1200,broad width 1200 K,KI,s1_interfacial_ros,2.672896119464496e-16,0.24813878215253765
+broad_width1200,broad width 1200 K,KI,s2_radical_producing,6.223027835275701e-16,0.5777158854404054
+broad_width1200,broad width 1200 K,KI,s3_sl_active,1.8758550323163063e-16,0.17414533240705699
+broad_width1200,broad width 1200 K,KI,s4_over_hot_consuming,0.0,0.0
+low_boost0,low boost 0,SL,s0_low_activity,0.0,0.0
+low_boost0,low boost 0,SL,s1_interfacial_ros,0.0,0.0
+low_boost0,low boost 0,SL,s2_radical_producing,0.0,0.0
+low_boost0,low boost 0,SL,s3_sl_active,9.671435091004307e-24,0.9722375054969032
+low_boost0,low boost 0,SL,s4_over_hot_consuming,2.761703411285645e-25,0.027762494503096775
+low_boost0,low boost 0,OH,s0_low_activity,0.0,0.0
+low_boost0,low boost 0,OH,s1_interfacial_ros,3.954895134935028e-17,0.16195823831160464
+low_boost0,low boost 0,OH,s2_radical_producing,1.495907244010258e-16,0.6125939971893825
+low_boost0,low boost 0,OH,s3_sl_active,5.505260345470414e-17,0.22544776449901294
+low_boost0,low boost 0,OH,s4_over_hot_consuming,0.0,0.0
+low_boost0,low boost 0,H2O2,s0_low_activity,0.0,0.0
+low_boost0,low boost 0,H2O2,s1_interfacial_ros,2.2418403786261287e-16,0.23949370999116265
+low_boost0,low boost 0,H2O2,s2_radical_producing,5.283373335086798e-16,0.5644178298116643
+low_boost0,low boost 0,H2O2,s3_sl_active,1.835534753162688e-16,0.1960884601971731
+low_boost0,low boost 0,H2O2,s4_over_hot_consuming,0.0,0.0
+low_boost0,low boost 0,KI,s0_low_activity,0.0,0.0
+low_boost0,low boost 0,KI,s1_interfacial_ros,2.725115871931634e-16,0.24553143863502278
+low_boost0,low boost 0,KI,s2_radical_producing,6.530343865018116e-16,0.5883803842890385
+low_boost0,low boost 0,KI,s3_sl_active,1.8433872664373005e-16,0.16608817707593873
+low_boost0,low boost 0,KI,s4_over_hot_consuming,0.0,0.0
+high_boost4,high boost 4,SL,s0_low_activity,0.0,0.0
+high_boost4,high boost 4,SL,s1_interfacial_ros,0.0,0.0
+high_boost4,high boost 4,SL,s2_radical_producing,0.0,0.0
+high_boost4,high boost 4,SL,s3_sl_active,8.740791651453144e-24,0.8784068319825352
+high_boost4,high boost 4,SL,s4_over_hot_consuming,1.2099411220220641e-24,0.12159316801746475
+high_boost4,high boost 4,OH,s0_low_activity,0.0,0.0
+high_boost4,high boost 4,OH,s1_interfacial_ros,3.870838772528951e-17,0.16284962014183207
+high_boost4,high boost 4,OH,s2_radical_producing,1.4613117821284881e-16,0.6147868268688738
+high_boost4,high boost 4,OH,s3_sl_active,5.285449617620288e-17,0.2223635529892941
+high_boost4,high boost 4,OH,s4_over_hot_consuming,0.0,0.0
+high_boost4,high boost 4,H2O2,s0_low_activity,0.0,0.0
+high_boost4,high boost 4,H2O2,s1_interfacial_ros,2.2174959974164036e-16,0.2402517466398869
+high_boost4,high boost 4,H2O2,s2_radical_producing,5.218127242112285e-16,0.5653512725918297
+high_boost4,high boost 4,H2O2,s3_sl_active,1.7942617807879638e-16,0.19439698076828346
+high_boost4,high boost 4,H2O2,s4_over_hot_consuming,0.0,0.0
+high_boost4,high boost 4,KI,s0_low_activity,0.0,0.0
+high_boost4,high boost 4,KI,s1_interfacial_ros,2.688701808515883e-16,0.24632056505581693
+high_boost4,high boost 4,KI,s2_radical_producing,6.432803450290673e-16,0.5893296816143555
+high_boost4,high boost 4,KI,s3_sl_active,1.793952847205079e-16,0.16434975332982757
+high_boost4,high boost 4,KI,s4_over_hot_consuming,0.0,0.0

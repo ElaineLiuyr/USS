@@ -107,3 +107,8 @@ File: `figures/draft/dataset_v1_100k_coverage.png`
 The normalized Kanthale SL/H2O2 model check is repeated under 28 reported-power to virtual-pressure mapping scenarios. Scenarios vary linear versus square-root power transforms, pressure endpoint perturbations and nearest versus log-frequency-interpolated virtual-world matching. SL rank metrics remain comparatively stable, whereas H2O2 is more sensitive to square-root/high-pressure mappings. This figure supports using Kanthale as a normalized trend model check but not as calibrated evidence for a unique pressure-power mapping.
 
 File: `figures/draft/kanthale_mapping_sensitivity_v1.png`
+
+**Figure S14. s4 merge and over-hot threshold sensitivity.**
+The rare `s4_over_hot_consuming` state is tested by merging `s4` into `s3_sl_active` and by varying over-hot score thresholds on the formal 100000-row single-bubble map. In the virtual-world decomposition, `s4` has a very small population and SL contribution and no direct OH/H2O2/KI positive contribution under the current heads, while retaining the explicit consuming/reducing stress-channel terms. The threshold sweep confirms that `s4` remains restricted to high-temperature cases and that the largest decomposition shift occurs in the SL split between `s3` and `s4`, not in the bulk oxidant heads.
+
+File: `figures/draft/s4_sensitivity_v1.png`
