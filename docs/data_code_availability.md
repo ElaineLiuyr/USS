@@ -11,7 +11,9 @@ The public repository should contain:
 - source code under `src/`;
 - runnable scripts under `scripts/`;
 - configuration files under `configs/`;
-- manuscript-facing lightweight tables under `results/`;
+- generated simulation datasets under `data/single_bubble/` and `data/virtual_worlds/`;
+- model checkpoints under `models/`;
+- manuscript-facing tables and diagnostics under `results/`;
 - manually extracted literature tables under `data/literature/`;
 - figure-generation outputs under `figures/draft/`;
 - manuscript and supplementary draft files under `manuscript/`;
@@ -31,13 +33,13 @@ The current artifact-mode reproduction refreshes lightweight figures, diagnostic
 
 | Category | Current path | Release plan |
 |---|---|---|
-| Manually extracted literature tables | `data/literature/*.csv`, `data/literature/extracted/*.csv` | Include in repository if source copyright allows extracted numeric tables and citation metadata |
+| Manually extracted literature tables | `data/literature/*.csv`, `data/literature/extracted/*.csv` | Include in GitHub repository with citation metadata |
 | Downloaded publisher PDFs | `docs/references/pdfs/`, `PDF/` if present | Do not redistribute; cite DOI and ask users to download from publishers |
-| Single-bubble generated datasets | `data/single_bubble/` | Deposit as Zenodo/OSF archive because files are large and generated |
-| Virtual-world datasets | `data/virtual_worlds/` | Deposit as Zenodo/OSF archive because files are large and generated |
-| Model checkpoints | `models/` | Deposit as optional archive; repository should include scripts/configs needed to regenerate them |
-| Summary tables | `results/**/*.csv`, `results/**/*.md` | Include key lightweight summaries in repository or archive |
-| Figures | `figures/draft/*.png`, `figures/draft/*.pdf` | Include final manuscript figures; keep intermediate exploratory figures optional |
+| Single-bubble generated datasets | `data/single_bubble/` | Include in GitHub repository |
+| Virtual-world datasets | `data/virtual_worlds/` | Include in GitHub repository |
+| Model checkpoints | `models/` | Include in GitHub repository |
+| Summary tables | `results/**/*.csv`, `results/**/*.md` | Include in GitHub repository |
+| Figures | `figures/draft/*.png`, `figures/draft/*.pdf` | Include in GitHub repository |
 
 ## Frozen Artifacts Needed for Artifact-Mode Reproduction
 
@@ -52,46 +54,44 @@ The current `configs/reproduce_all.yaml` checks the following expensive prerequi
 - `models/labp_closure/labp_closure_v1_radius.pt`
 - `models/labp_closure/labp_closure_v2_formal.pt`
 
-These artifacts should be packaged in a separate archive with the same relative paths so that users can place them into the repository root and run `scripts/reproduce_all.py`.
+These artifacts should retain the same relative paths in the GitHub repository so that users can clone the repository and run `scripts/reproduce_all.py` directly.
 
-## Suggested Archive Layout
+## Repository Layout
 
 ```text
-labp-release/
-  code/
-    src/
-    scripts/
-    configs/
-    manuscript/
-    docs/
-    environment.yml
-  data_archive/
-    data/single_bubble/
-    data/virtual_worlds/
-    models/
-  results_archive/
-    results/
-    figures/
+USS/
+  src/
+  scripts/
+  configs/
+  data/
+    literature/
+    single_bubble/
+    virtual_worlds/
+  models/
+  results/
+  figures/
+  manuscript/
+  docs/
+  environment.yml
 ```
 
 ## Proposed Manuscript Statement
 
-Code, configuration files, extracted literature tables, generated summary tables and lightweight reproduction scripts are available at <https://github.com/ElaineLiuyr/USS.git>. A permanent archive DOI will be added before final submission. Large generated simulation datasets and model checkpoints are excluded from the git repository and will be deposited as accompanying data archives where permitted. Downloaded copyrighted publisher PDFs are not redistributed.
+All code and data supporting this study, including source code, configuration files, generated simulation datasets, model checkpoints, extracted literature tables, generated summary tables, figures and reproduction scripts, will be made available at <https://github.com/ElaineLiuyr/USS.git>. Downloaded copyrighted publisher PDFs are not redistributed.
 
-## License and DOI Placeholders
+## License Placeholders
 
 - Code license: pending author confirmation. Common choices are MIT or BSD-3-Clause for academic computational code.
 - Data license: pending author confirmation. Common choices are CC BY 4.0 for generated data and extracted tables where permitted.
 - Repository URL: <https://github.com/ElaineLiuyr/USS.git>.
-- Data archive DOI: `TBD`.
 
 ## Pre-Release Checklist
 
 - [ ] Remove private or machine-specific paths from configs and logs.
 - [ ] Confirm that no downloaded copyrighted PDFs are included.
-- [ ] Confirm that large generated datasets are in the archive, not git history.
+- [ ] Confirm that generated datasets and model checkpoints are available in the GitHub repository with the expected relative paths.
 - [ ] Add final code license.
 - [ ] Add final data license.
-- [~] Add final repository URL and archive DOI to the manuscript. Repository URL is set; archive DOI remains pending.
-- [ ] Run `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml` after a clean checkout plus archive restore.
+- [x] Add final repository URL to the manuscript.
+- [ ] Run `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml` after a clean checkout.
 - [x] Update `Data and code availability` in `manuscript/elsarticle/labp_manuscript.tex`.
