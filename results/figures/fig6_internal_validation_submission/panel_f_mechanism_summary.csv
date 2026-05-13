@@ -1,0 +1,5 @@
+entry,primary_metric,primary_value,state_fraction_mae,radius_state_fraction_mae,interpretation
+No shielding,mean paired observable log10 MAE,1.178326616879566,0.02488,0.002394,"Removing shielding increases effective high-density response, especially in high-attenuation/high-pressure subsets."
+Fixed distribution,mean paired observable log10 MAE,0.7112507756576762,0.07015,0.01767,Fixed radius priors suppress the radius-frequency response (-0.519 to 0.010).
+No energy cap,budget-active fraction,0.1916666666666666,4.9366084056881074e-18,4.2333596806686057e-19,Energy cap constrains observable magnitudes in 19.17% of worlds; v1 uniform scaling leaves latent fractions unchanged.
+Threshold gate,threshold-active fraction,0.9902777777777778,0.0493617692763221,0.0041134807730268,Soft threshold gate selectively suppresses s2/s3/s4 and changes latent composition; it is not a calibrated reactor threshold.

@@ -1,0 +1,6 @@
+model,metric,value
+Radius-only no-state,radius fraction MAE,0.0054049684146372
+LABP radius-state,state fraction MAE,0.0074452639189042
+LABP radius-state,radius-state MAE,0.0014924119608049
+Integrated-head prototype,state fraction MAE,0.0042501889880198
+Integrated-head prototype,radius-state MAE,0.0007312610734718

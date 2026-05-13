@@ -37,6 +37,18 @@ prerequisites:
     path: models/labp_closure/labp_closure_v1_radius.pt
     description: Trained radius-binned LABP v1 model.
     expensive_to_regenerate: false
+  - id: labp_grouped_validation_summary
+    path: results/labp/grouped_validation/grouped_validation_summary.csv
+    description: Frozen grouped / out-of-prior validation fold summary.
+    expensive_to_regenerate: false
+  - id: major_revision_baseline_summary
+    path: results/ablations/major_revision_baselines/summary.csv
+    description: Frozen direct, scalar, radius-only and LABP baseline summary used by Fig. 6.
+    expensive_to_regenerate: false
+  - id: integrated_head_labp_summary
+    path: results/labp/labp_integrated_head_v1/comparison_to_joint_v1.csv
+    description: Frozen integrated-head LABP prototype comparison table used by Fig. 6.
+    expensive_to_regenerate: false
   - id: labp_v2_formal_model
     path: models/labp_closure/labp_closure_v2_formal.pt
     description: Trained formal corrected LABP v2 model.
@@ -101,13 +113,14 @@ steps:
       - results/figures/fig5_observable_decomposition_v1/panel_b_contribution_matrix.csv
 
   - id: fig6_internal_validation
-    description: Regenerate internal validation and ablation figure/table.
-    script: scripts/plot_fig6_internal_validation.py
+    description: Regenerate submission-oriented internal validation, grouped holdout and ablation figure/table.
+    script: scripts/plot_fig6_submission.py
     outputs:
-      - figures/draft/Fig6_internal_validation_ablation_v3.png
-      - figures/draft/Fig6_internal_validation_ablation_v3.pdf
-      - results/figures/fig6_internal_validation_ablation_v3/internal_validation_summary_table.csv
-      - results/figures/fig6_internal_validation_ablation_v3/internal_validation_summary_table.md
+      - figures/draft/Fig6_internal_validation_submission.png
+      - figures/draft/Fig6_internal_validation_submission.pdf
+      - results/figures/fig6_internal_validation_submission/panel_a_model_family_summary.csv
+      - results/figures/fig6_internal_validation_submission/panel_d_e_grouped_validation_summary.csv
+      - results/figures/fig6_internal_validation_submission/caption_and_notes.md
 
   - id: fig7_literature_checks
     description: Regenerate external literature model-checking outputs.
@@ -196,7 +209,7 @@ expected_artifacts:
   - figures/draft/Fig2_phase_maps_multifrequency_features.png
   - figures/draft/Fig3_state_partition_multifrequency.png
   - figures/draft/Fig4_radius_binned_latent_population_v2.png
-  - figures/draft/Fig6_internal_validation_ablation_v3.png
+  - figures/draft/Fig6_internal_validation_submission.png
   - figures/draft/Fig7_external_literature_checks_v1.png
   - results/ablations/summary.md
   - results/literature/summary.md

@@ -1,0 +1,13 @@
+model_id,label,family,family_short,obs_log10_mae_mean,observable_corr_distance,has_state_decomposition,note
+direct_mlp,"Direct
+MLP",direct predictor,Direct,0.6480254415214358,0.1010802480838194,False,Packaged from no-states direct MLP ablation; predicts observables only.
+hgb_pi_like,"Dim.-group
+tree",direct predictor,Direct,0.7073503260862039,0.1300729752242022,False,hist_gradient_boosting direct observable baseline using pi_like descriptors.
+single_bubble_representative,"Rep.
+bubble",single-bubble,Single bubble,3.660014766327326,0.0965501264115099,False,Minnaert-radius representative bubble at Pa_eff_max; one train-split log-scale intercept per observable.
+radius_no_state,"Radius-only
+no-state",population without states,Population no-state,0.6136042530426775,0.122237022146406,False,12 radius bins but collapsed state dimension
+radius_binned_labp_v1,"LABP
+R-state",state-resolved LABP,State LABP,0.5332488112340901,0.1485099920479691,True,Reference LABP model for baseline comparison.
+integrated_head_v1,"Integrated
+head",state-resolved LABP,State LABP,0.0169740427505652,0.0007188420154077,True,observables computed from predicted radius-state fractions

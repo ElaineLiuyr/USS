@@ -1,0 +1,8 @@
+model,label,obs_log10_mae_mean,observable_corr_distance,kind
+LABP radius-state,LABP,0.5332488112340901,0.1485099920479691,state-resolved reference
+Scalar linear decoder,"Scalar
+linear",1.380814508294387,0.9381542260031724,single scalar
+Scalar flexible decoder,"Scalar
+nonlinear",1.3807121454130808,0.3513465948449874,strong single scalar
+Oracle PCA scalar,"Oracle
+PCA",1.244317378699552,0.9381542260031736,oracle scalar reconstruction
