@@ -1,9 +1,12 @@
 # RSC 2025 Correlation Model Check
 
 - Reported correlations are manually transcribed from Fig. 15.
+- This is a summary-statistic correlation check, not a setting-level validation of the 114 experimental settings.
 - Model variables use log10 virtual-world observables; selected SCL proxy variant: `population_fraction_v2`.
+- The selected display proxy is the predefined default relative s1 interfacial-ROS population fraction; all predefined SCL variants are reported below.
 - SCL variants are diagnostic proxies derived from interfacial state/radius information and are not trained quantitative heads.
 - This check targets correlation structure, not absolute SCL intensity.
+- Full proxy sensitivity and proxy-envelope tables are stored in `results/literature/rsc_2025/` and `manuscript/supplementary_tables/external_check_mapping_audit_v1.*`.
 
 ## Metrics
 

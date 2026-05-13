@@ -11,12 +11,16 @@
 
 ## Kanthale 2008
 
+Mapping audit: reported power is linearly mapped to the virtual pressure grid before nearest-neighbor pressure selection; one-point calibration is reported only as a raw-scale diagnostic.
+
 | observable   | scope             | series_id   |   rows |   spearman |   normalized_rmse |   trend_sign_accuracy |   peak_power_exp_W |   peak_power_model_W |
 |:-------------|:------------------|:------------|-------:|-----------:|------------------:|----------------------:|-------------------:|---------------------:|
 | H2O2         | global_observable | all         |     22 |   0.897618 |          0.189133 |                   nan |               29   |                 15   |
 | SL           | global_observable | all         |     22 |   0.962575 |          0.351466 |                   nan |               19.5 |                 19.5 |
 
 ## RSC 2025
+
+This is a summary-statistic correlation check against reported Fig. 15 correlations, not a setting-level validation of the 114 settings.
 
 Selected SCL proxy variant: `population_fraction_v2`.
 
@@ -103,5 +107,6 @@ Fig. 6 flow-rate/residence proxy metrics:
 ## Interpretation
 
 - These checks use approximate literature extraction and idealized mapping from reported power to pressure.
-- SCL is checked only through a state-derived correlation proxy, consistent with the manuscript plan.
+- SCL is checked only through predefined state-derived correlation proxies, consistent with the manuscript plan.
+- Full Kanthale mapping/calibration and RSC SCL proxy-sensitivity audits are stored in `results/literature/external_mapping_audit/`.
 - Juretic Fig. 6 now supports a residence-time proxy check through flow-rate ordering; a calibrated RTD head still needs chamber-volume/RTD details.

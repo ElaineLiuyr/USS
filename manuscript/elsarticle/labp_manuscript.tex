@@ -270,7 +270,15 @@ Simulation metrics included log$_{10}$ MAE/RMSE, $R^2_{\log_{10}}$, state-fracti
 \subsection{External model checking}
 \label{subsec:external-methods}
 
-External literature data were not used for fitting. Kanthale 2008 was used for normalized SL and H$_2$O$_2$ trend checks, RSC 2025 for multi-observable correlation-matrix checking, and Juretic 2015 for OH/TA batch-flow and flow-rate/residence proxy orderings. Metrics included Spearman correlation, normalized RMSE, one-point calibration diagnostics, correlation-matrix distance and ordering accuracy. Figure~\ref{fig:literature-checks} shows the literature checks.
+External literature data were not used for fitting. Kanthale 2008 was used for normalized SL and H$_2$O$_2$ trend checks. Because local pressure amplitudes were not reported, digitized acoustic powers $W$ were mapped to the virtual-world pressure grid by
+\begin{equation}
+P_\mathrm{map}=P_\mathrm{min}+
+\operatorname{clip}\left(\frac{W-W_\mathrm{min}}{W_\mathrm{max}-W_\mathrm{min}},0,1\right)
+(P_\mathrm{max}-P_\mathrm{min}),
+\end{equation}
+followed by nearest-neighbor pressure selection. In the current audit $W_\mathrm{min}=2.4$ W, $W_\mathrm{max}=29$ W, $P_\mathrm{min}=0.12$ MPa, $P_\mathrm{max}=0.80$ MPa, the pressure grid is 0.12--0.80 MPa, and the standing-wave reactor proxy is used. Kanthale frequencies are also mapped to the nearest simulated frequencies. One-point calibration is reported only as a raw-scale diagnostic: one scale factor is computed per observable-frequency series from the first finite positive experimental/model pair in ascending digitized power order. The primary Kanthale metrics remain normalized trend metrics.
+
+RSC 2025 was used only as a summary-statistic correlation check based on reported Fig. 15 correlations; it is not a setting-level validation of all 114 experimental settings. Model variables are log$_{10}$ virtual-world observables, and SCL is represented through predefined state-derived correlation proxies rather than a trained SCL head. The main figure uses the predefined \texttt{population\_fraction\_v2} proxy, the relative $s_1$ interfacial-ROS population fraction, while all SCL proxy variants are reported as a sensitivity analysis. Juretic 2015 was used for OH/TA batch-flow and flow-rate/residence proxy orderings. Figure~\ref{fig:literature-checks} shows the literature checks.
 
 \section{Results}
 \label{sec:results}
@@ -351,9 +359,9 @@ Taken together, these internal tests support a specific interpretation of LABP. 
 \subsection{External literature model checking}
 \label{subsec:literature-checks}
 
-External model checks use normalized trends, ordering tests and reported correlation matrices without fitting literature measurements. Kanthale 2008 normalized trend checks give global Spearman correlations of 0.963 for SL and 0.898 for H$_2$O$_2$ under the current idealized pressure mapping.
+External model checks use normalized trends, ordering tests and reported correlation matrices without fitting literature measurements. Under the current Kanthale mapping rule, global normalized Spearman correlations are 0.963 for SL and 0.898 for H$_2$O$_2$. Within-frequency Spearman correlations range from 0.941 to 0.971 for SL and from 0.926 to 0.949 for H$_2$O$_2$. These values should be read together with the mapping audit: the four Kanthale frequencies are represented by nearest simulated frequencies of 150, 300, 500 and 1000 kHz, and acoustic power is only an idealized pressure-amplitude proxy. One-point calibration scales are therefore reported as raw-scale diagnostics, not as fitted evidence of absolute prediction.
 
-For RSC 2025, the reported multi-observable correlation matrix is compared with model-derived proxies. The selected population-fraction SCL proxy gives Spearman pair MAE 0.183 and matrix Frobenius distance 0.962. The old flux-like SCL proxy over-couples SCL to bulk oxidant observables, which supports treating SCL as a separate interfacial/correlation diagnostic.
+For RSC 2025, the reported multi-observable correlation matrix is compared with model-derived proxies at the summary-statistic level. The predefined population-fraction SCL proxy gives Spearman pair MAE 0.183 and matrix Frobenius distance 0.962. Across all seven predefined SCL proxies, the Spearman pair MAE ranges from 0.183 to 0.400, and the reported SCL-involving Spearman correlations fall within the proxy envelope for 4/4 pairs. The old flux-like SCL proxy over-couples SCL to bulk oxidant observables, with Spearman correlations of 0.998 to H$_2$O$_2$ and 0.999 to total ROS, whereas radius/state fraction proxies produce weaker SCL--bulk-oxidant coupling. This sensitivity supports treating SCL as a separate interfacial/correlation diagnostic, but it is not a data-level validation of absolute SCL intensity.
 
 For Juretic 2015, Fig. 9 digitization shows batch 2-HTA/OH exceeds continuous flow in 4/4 comparable energy-density bins. Fig. 6 digitization gives flow rate versus OH Spearman -0.916, residence proxy $1/\mathrm{flow\ rate}$ versus OH Spearman 0.916, and formal reduced-order RTD-head score versus OH Spearman 0.960; lower-flow/higher-residence points exceed higher-flow points in 24/24 same-amplitude comparisons.
 

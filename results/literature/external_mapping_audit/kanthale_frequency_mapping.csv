@@ -1,0 +1,9 @@
+observable,series_id,frequency_kHz,model_frequency_kHz,frequency_error_kHz
+H2O2,213_kHz,213.0,150.0,-63.0
+H2O2,355_kHz,355.0,300.0,-55.0
+H2O2,647_kHz,647.0,500.0,-147.0
+H2O2,1056_kHz,1056.0,1000.0,-56.0
+SL,213_kHz,213.0,150.0,-63.0
+SL,355_kHz,355.0,300.0,-55.0
+SL,647_kHz,647.0,500.0,-147.0
+SL,1056_kHz,1056.0,1000.0,-56.0

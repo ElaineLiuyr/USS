@@ -644,6 +644,22 @@ Literature data are not used for training. The external checks are:
 - RSC 2025: reported vs model-derived correlation matrix.
 - Juretic 2015: batch-flow OH/TA ordering and flow-rate/residence proxy ordering.
 
+### S8.1 Kanthale Power--Pressure Mapping and One-Point Calibration
+
+Kanthale 2008 reports acoustic power, not local pressure amplitude. The current check therefore uses an explicit idealized mapping to the standing-wave virtual-reactor pressure grid:
+
+```math
+P_\mathrm{map}=P_\mathrm{min}+
+\operatorname{clip}
+\left(
+\frac{W-W_\mathrm{min}}{W_\mathrm{max}-W_\mathrm{min}},
+0,1
+\right)
+(P_\mathrm{max}-P_\mathrm{min}).
+```
+
+For the current audit, `W_min=2.4 W`, `W_max=29 W`, `P_min=0.12 MPa`, `P_max=0.80 MPa`, and the nearest pressure is selected from `[0.12, 0.20, 0.35, 0.50, 0.65, 0.80] MPa`. The digitized frequencies are mapped to the nearest simulated frequencies: 213 to 150 kHz, 355 to 300 kHz, 647 to 500 kHz, and 1056 to 1000 kHz. This mapping is a model-checking device, not an acoustic calibration of the Kanthale reactor.
+
 The one-point scale diagnostic is
 
 ```math
@@ -653,6 +669,18 @@ a_m =
 \quad
 \hat Y^\mathrm{cal}_{m,j}=a_m\hat Y^\mathrm{model}_{m,j}.
 ```
+
+In implementation, this scale is computed separately for each observable-frequency series from the first finite positive experimental/model pair in ascending digitized power order. It is used only to inspect raw-scale behavior and nuisance-band inclusion. The primary reported Kanthale comparison uses global and within-frequency normalized trends. The complete mapping and one-point calibration tables are stored in `results/literature/external_mapping_audit/` and `manuscript/supplementary_tables/external_check_mapping_audit_v1.*`.
+
+### S8.2 RSC 2025 Summary-Statistic Correlation Check
+
+The RSC 2025 check uses manually transcribed reported Pearson and Spearman correlations from Fig. 15. It is therefore a summary-statistic correlation check, not a setting-level validation of the 114 experimental settings. The model-side variables are log10 virtual-world observables for SL, KI/I3-, H2O2 and total ROS. SCL is represented only by predefined correlation proxies derived from the interfacial `s1` state and radius/state information; it is not a trained quantitative head.
+
+The default display proxy is `population_fraction_v2`, the relative `s1_interfacial_ros` population fraction. All predefined proxy variants are reported in the sensitivity table, including `flux_v1`, `surface_window_v2`, `surface_saturating_v2`, `population_fraction_v2`, `surface_fraction_v2`, `interface_contrast_v2` and `inverse_radius_v2`. For the selected display proxy, Spearman pair MAE is 0.183 and the matrix Frobenius distance is 0.962. Across all seven proxy variants, Spearman pair MAE ranges from 0.183 to 0.400, and the reported SCL-involving Spearman correlations fall within the proxy envelope for 4/4 pairs. Pearson pair MAE ranges from 0.215 to 0.353, with proxy-envelope inclusion for 3/4 SCL-involving Pearson pairs.
+
+The complete RSC proxy-sensitivity table is stored in `results/literature/rsc_2025/scl_proxy_sensitivity.csv` and summarized in `manuscript/supplementary_tables/external_check_mapping_audit_v1.md`.
+
+### S8.3 Correlation and Ordering Metrics
 
 Correlation-matrix distance is
 

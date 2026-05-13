@@ -270,7 +270,7 @@
 | [x] | P0 | scalar activity baseline 可能过弱 | 增加强 scalar baseline：learned scalar + flexible observable decoders；PCA/supervised scalar reconstruction 可选 | `results/ablations/strong_scalar/`；`manuscript/supplementary_tables/major_revision_baselines_v1.*` | flexible scalar test log10 MAE 1.381；oracle PCA scalar test log10 MAE 1.244，仍弱于 LABP，支撑“非单一 activity scalar”主张 |
 | [x] | P0 | no-state control 不够 capacity-matched | 增加 radius-resolved no-state population baseline，保留 radius/shielding/energy/threshold 但去掉 state `s` | `results/ablations/radius_no_state/`；`manuscript/supplementary_tables/major_revision_baselines_v1.*` | radius no-state test log10 MAE 0.614、radius MAE 0.00541；半径有用但 state-resolved LABP 仍更强且可解释 |
 | [x] | P1 | high-fidelity chemistry 表述可能被误解为验证 | 在主文加入 residual correction 性能、适用范围和 large log-shift 限制 | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md` | 已报告 residual correction test ΔMAE/R²、representative-set residual、corrected phase-map large shifts；明确不作为 OH/H₂O₂ head validation |
-| [ ] | P1 | external checks mapping 不透明 | 明确 Kanthale power-pressure mapping、one-point calibration、global/within-frequency metrics；RSC 改称 summary-statistic correlation check 并报告所有 SCL proxy sensitivity | `manuscript/elsarticle/labp_manuscript.tex`；`results/literature/` | 所有外部检查规则可审计，不使用 validation 过强措辞 |
+| [x] | P1 | external checks mapping 不透明 | 明确 Kanthale power-pressure mapping、one-point calibration、global/within-frequency metrics；RSC 改称 summary-statistic correlation check 并报告所有 SCL proxy sensitivity | `manuscript/elsarticle/labp_manuscript.tex`；`results/literature/external_mapping_audit/`；`manuscript/supplementary_tables/external_check_mapping_audit_v1.*` | 已明确 Kanthale 映射公式、压力/频率匹配、one-point calibration 规则；RSC 改为 Fig.15 summary-statistic correlation check，并报告 7 个 SCL proxies |
 | [ ] | P1 | figures 太密 | 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI | `figures/draft/*_submission.*` | PDF 中主要轴、色标和 panel label 可读 |
 | [ ] | P1 | terminology dense | 增加 nomenclature / symbol table | `manuscript/elsarticle/labp_manuscript.tex` 或 SI | 覆盖 `xi,u,q_phi,S_phi,n_u,n_theta,pi,Q,C` 等符号 |
 | [ ] | P1 | artifact 不够具体 | 准备匿名 review artifact / release checklist | `docs/data_code_availability.md`；release archive | 明确 repo、archive、license 和 DOI 占位替换计划 |
@@ -310,7 +310,8 @@
 29. `[x]` 补充 single-bubble/proxy 方法可复现性，包括 KM 方程、solver 协议、failure handling 和 proxy equations。
 30. `[x]` 增强 scalar activity baseline 和 capacity-matched radius-resolved no-state population baseline。
 31. `[x]` 修正 high-fidelity chemistry 表述，加入 residual correction 性能、适用范围和 large log-shift 限制。
-32. `[ ]` 下一步：修正 external checks mapping，明确 Kanthale pressure-power mapping、one-point calibration、RSC summary-statistic correlation check 和 SCL proxy sensitivity。
+32. `[x]` 修正 external checks mapping，明确 Kanthale pressure-power mapping、one-point calibration、RSC summary-statistic correlation check 和 SCL proxy sensitivity。
+33. `[ ]` 下一步：改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
 
 ⸻
 

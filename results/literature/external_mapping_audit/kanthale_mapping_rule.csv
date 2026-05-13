@@ -1,0 +1,2 @@
+check,reactor_proxy,power_min_W,power_max_W,pressure_min_MPa,pressure_max_MPa,pressure_grid_MPa,mapping_formula,primary_metrics,one_point_rule
+Kanthale 2008,standing_wave,2.4,29.0,0.12,0.8,"0.12, 0.20, 0.35, 0.50, 0.65, 0.80","P_map = P_min + clip((W-W_min)/(W_max-W_min),0,1)*(P_max-P_min); nearest pressure grid point is then used",global min-max normalized Spearman/RMSE; within-frequency trends reported separately,"one scale per observable-frequency series, using the first finite positive experimental/model pair in ascending digitized power order; raw-scale diagnostic only"
