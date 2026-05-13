@@ -1,0 +1,10 @@
+split,method,observable_corr_distance
+train,direct_pred,0.008707387113046684
+train,latent_recomputed,0.08885520556335604
+train,true_component_recomputed,2.050935175063108e-08
+val,direct_pred,0.1739858936607576
+val,latent_recomputed,0.07367935514393359
+val,true_component_recomputed,0.023441132677404587
+test,direct_pred,0.14850999204796916
+test,latent_recomputed,0.1239447721116247
+test,true_component_recomputed,0.023335909977818932

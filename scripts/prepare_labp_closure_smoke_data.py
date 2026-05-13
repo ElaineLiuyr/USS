@@ -287,6 +287,12 @@ def _observable_log_floors(
 
 
 def _split_worlds(data: pd.DataFrame, cfg: dict, rng: np.random.Generator) -> dict[str, np.ndarray]:
+    split_cfg = dict(cfg["data"].get("split_strategy", {"type": "random"}))
+    strategy = str(split_cfg.get("type", "random"))
+    if strategy == "holdout_column":
+        return _split_holdout_column(data, cfg, split_cfg, rng)
+    if strategy != "random":
+        raise ValueError(f"Unsupported split_strategy type: {strategy}")
     rows = np.arange(len(data), dtype=int)
     rng.shuffle(rows)
     n = len(rows)
@@ -300,6 +306,56 @@ def _split_worlds(data: pd.DataFrame, cfg: dict, rng: np.random.Generator) -> di
         "test": np.sort(rows[n_train + n_val :]),
     }
     return splits
+
+
+def _split_holdout_column(
+    data: pd.DataFrame,
+    cfg: dict,
+    split_cfg: dict,
+    rng: np.random.Generator,
+) -> dict[str, np.ndarray]:
+    column = str(split_cfg["column"])
+    if column not in data.columns:
+        raise ValueError(f"Cannot hold out unknown column {column!r}")
+    values = split_cfg.get("values", split_cfg.get("value"))
+    if values is None:
+        raise ValueError("holdout_column split requires `value` or `values`")
+    if not isinstance(values, list):
+        values = [values]
+    mask = _isin_with_numeric_tolerance(data[column], values)
+    test = np.flatnonzero(mask)
+    pool = np.flatnonzero(~mask)
+    if len(test) == 0:
+        raise ValueError(f"Holdout split for {column}={values!r} produced empty test set")
+    if len(pool) < 3:
+        raise ValueError(f"Holdout split for {column}={values!r} left too few training rows")
+    rng.shuffle(pool)
+    train_fraction = float(cfg["data"]["train_fraction"])
+    val_fraction = float(cfg["data"]["val_fraction"])
+    denom = max(train_fraction + val_fraction, 1.0e-12)
+    val_fraction_pool = float(split_cfg.get("val_fraction_of_pool", val_fraction / denom))
+    n_val = int(round(len(pool) * val_fraction_pool))
+    n_val = min(max(n_val, 1), len(pool) - 1)
+    val = pool[:n_val]
+    train = pool[n_val:]
+    return {
+        "train": np.sort(train),
+        "val": np.sort(val),
+        "test": np.sort(test),
+    }
+
+
+def _isin_with_numeric_tolerance(series: pd.Series, values: list) -> np.ndarray:
+    numeric_series = pd.to_numeric(series, errors="coerce")
+    numeric_values = pd.to_numeric(pd.Series(values), errors="coerce")
+    if numeric_series.notna().all() and numeric_values.notna().all():
+        mask = np.zeros(len(series), dtype=bool)
+        array = numeric_series.to_numpy(dtype=float)
+        for value in numeric_values.to_numpy(dtype=float):
+            mask |= np.isclose(array, value, rtol=1.0e-9, atol=1.0e-9)
+        return mask
+    text_values = {str(value) for value in values}
+    return series.astype(str).isin(text_values).to_numpy(dtype=bool)
 
 
 def _load_yaml(path: Path) -> dict:

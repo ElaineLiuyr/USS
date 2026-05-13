@@ -259,7 +259,25 @@
 
 ⸻
 
-## 16. 当前最优执行顺序
+## 16. Major Revision 修改计划
+
+| 状态 | 优先级 | 审稿问题 | 修改任务 | 交付物 | 验收标准 |
+|---|---|---|---|---|---|
+| [x] | P0 | virtual-world training 可能自证循环 | 增加 grouped / out-of-prior validation：leave-frequency-out、leave-reactor-out、leave-nuclei-family-out | `results/labp/grouped_validation/`；`manuscript/supplementary_tables/grouped_validation_v1.*` | 14 个 holdout folds 已完成；报告 observable logMAE、state MAE、radius-state MAE、correlation distance，并明确非随机 split |
+| [x] | P0 | formal integral model 与 v1 direct heads 不完全一致 | 增加 latent-to-observable consistency diagnostic：用 predicted radius-state distribution 经 fixed observable heads 重算 `Y_from_pred_latent` | `results/labp/latent_head_consistency/`；`manuscript/supplementary_tables/latent_head_consistency_v1.*` | 已说明当前 v1 是 joint amortized closure；oracle fixed-head substitution 的 test latent-recomputed mean log10 MAE = 0.102 |
+| [x] | P0 | state definitions 对主张过于核心但主文不足 | 主文增加 compact state-definition table，并说明 `s4` 是 rare stress state | `manuscript/elsarticle/labp_manuscript.tex` | 已加入 Table `state-definitions`；包含物理变量、score logic、主要 observable、soft/mixed 属性和 `s4` rare stress-state 说明 |
+| [ ] | P0 | single-bubble/proxy 方法可复现性不足 | 主文或 SI 增加 KM 方程、thermal/gas model、cycles/tolerances、failure handling、proxy equations、per-target surrogate errors | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md` | 读者可复现 low-fidelity map 和理解 proxy 物理含义 |
+| [ ] | P0 | scalar activity baseline 可能过弱 | 增加强 scalar baseline：learned scalar + flexible observable decoders；PCA/supervised scalar reconstruction 可选 | `results/ablations/strong_scalar/` | 若仍明显弱于 LABP，则支撑“非单一 activity scalar”主张 |
+| [ ] | P0 | no-state control 不够 capacity-matched | 增加 radius-resolved no-state population baseline，保留 radius/shielding/energy/threshold 但去掉 state `s` | `results/ablations/radius_no_state/` | 回答 radius-resolved but state-collapsed population 是否足够 |
+| [ ] | P1 | high-fidelity chemistry 表述可能被误解为验证 | 在主文加入 residual correction 性能、适用范围和 large log-shift 限制 | `manuscript/elsarticle/labp_manuscript.tex` | 明确 high-fidelity correction 只是 mechanism-sensitivity stress test |
+| [ ] | P1 | external checks mapping 不透明 | 明确 Kanthale power-pressure mapping、one-point calibration、global/within-frequency metrics；RSC 改称 summary-statistic correlation check 并报告所有 SCL proxy sensitivity | `manuscript/elsarticle/labp_manuscript.tex`；`results/literature/` | 所有外部检查规则可审计，不使用 validation 过强措辞 |
+| [ ] | P1 | figures 太密 | 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI | `figures/draft/*_submission.*` | PDF 中主要轴、色标和 panel label 可读 |
+| [ ] | P1 | terminology dense | 增加 nomenclature / symbol table | `manuscript/elsarticle/labp_manuscript.tex` 或 SI | 覆盖 `xi,u,q_phi,S_phi,n_u,n_theta,pi,Q,C` 等符号 |
+| [ ] | P1 | artifact 不够具体 | 准备匿名 review artifact / release checklist | `docs/data_code_availability.md`；release archive | 明确 repo、archive、license 和 DOI 占位替换计划 |
+
+⸻
+
+## 17. 当前最优执行顺序
 
 1. `[x]` 锁定文献验证协议和三个数据表。
 2. `[x]` 实现 Keller-Miksis 单泡 solver。
@@ -284,11 +302,16 @@
 21. `[x]` 把 threshold diagnostic 汇入内部验证总表和 Figure 6 v3。
 22. `[x]` 整理 internal validation / ablation / sensitivity 总证据表。
 23. `[x]` 完成投稿前 claim audit。
-24. `[x]` 完成 SI + figure captions + uncertainty coverage；下一步建议做作者信息/声明/格式检查和开源代码数据准备。
+24. `[x]` 完成 SI + figure captions + uncertainty coverage。
+25. `[x]` 完成作者信息/声明/Fig.1/代码数据开放说明初版。
+26. `[x]` 按 Major Revision 路线完成 grouped / out-of-prior validation。
+27. `[x]` 完成 latent-to-observable consistency diagnostic，明确 v1 computational graph 与 formal integral model 的差距。
+28. `[x]` 主文增加 compact state-definition table，并说明 `s4` rare stress-state。
+29. `[ ]` 下一步：补充 single-bubble/proxy 方法可复现性，包括 KM 方程、solver 协议、failure handling 和 proxy equations。
 
 ⸻
 
-## 17. 每周进度记录模板
+## 18. 每周进度记录模板
 
 ### Week 1
 

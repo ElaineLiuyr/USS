@@ -128,7 +128,25 @@ Five activity states were defined from $q_\phi$: $s_0$ low-activity/stable, $s_1
 \frac{\exp[z_s(q_\phi)/\tau_s]}
 {\sum_{s'}\exp[z_{s'}(q_\phi)/\tau_s]}.
 \end{equation}
-The scores depend on collapse severity, maximum temperature, absorbed energy, SL proxy, interfacial flux, radical proxy and reducing/consumption proxy. Detailed score forms are provided in the Supplementary Information. This design constrains the latent labels with single-bubble physics instead of allowing arbitrary learned state names. Figures~\ref{fig:phase-maps} and \ref{fig:state-partition} show the resulting phase maps and state partition.
+The scores depend on collapse severity, maximum temperature, absorbed energy, SL proxy, interfacial flux, radical proxy and reducing/consumption proxy. The compact definitions are summarized in Table~\ref{tab:state-definitions}; exact score parameters and sensitivity checks are provided in the Supplementary Information. This design constrains the latent labels with single-bubble physics instead of allowing arbitrary learned state names. Figures~\ref{fig:phase-maps} and \ref{fig:state-partition} show the resulting phase maps and state partition.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Physics-defined activity states used as soft priors in LABP. The states are not mutually exclusive hard classes during integration; $\pi_s^\mathrm{phys}$ is a softmax over physical scores and the dominant state is used only for visualization and counting.}
+\label{tab:state-definitions}
+\begin{tabular}{@{}p{0.14\textwidth}p{0.22\textwidth}p{0.34\textwidth}p{0.22\textwidth}@{}}
+\toprule
+State & Physical role & Main score logic & Main observable relevance \\
+\midrule
+$s_0$ low-activity & Stable or weakly oscillating bubbles & Low expansion ratio, low $T_\mathrm{max}$, low absorbed energy and weak collapse-work proxy & Background population; weak direct sonochemical contribution \\
+$s_1$ interfacial ROS & Interface-weighted activity without strongest hot collapse & High interfacial-flux proxy, moderate oscillation, lower SL proxy than $s_3$ & SCL correlation diagnostic and part of OH/TA contribution \\
+$s_2$ radical-producing & Productive oxidant-generation window & High OH and H$_2$O$_2$ proxies, moderate-to-high $T_\mathrm{max}$, not dominated by reducing/consumption proxy & Main OH/TA, H$_2$O$_2$ and KI/I$_3^-$ source state \\
+$s_3$ SL-active & Strong light-emitting collapse & High SL proxy, high $T_\mathrm{max}$ and high collapse-work or collapse-severity proxy & Main SL state; secondary ROS contribution through the OH/H$_2$O$_2$ heads \\
+$s_4$ over-hot consuming & Rare extreme-collapse stress state & Very high $T_\mathrm{max}$ with high reducing or consumption proxy; activated only in targeted high-temperature regimes & May contribute to SL while suppressing net OH/H$_2$O$_2$/KI response; treated as a rare stress-state \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{LABP closure}
 \label{subsec:labp}
@@ -172,6 +190,7 @@ The implemented v1 closure is a discretized amortized version of this model. It 
 \quad
 \hat{\mathbf g}_{b,s}=\operatorname{softmax}(\ell_{\theta,b,s}).
 \end{equation}
+Thus the current v1 training graph predicts observables and latent fractions jointly; it does not yet force $\hat{\tilde{\mathbf y}}$ to be computed only by re-integrating the predicted $\hat{\mathbf g}_{b,s}$ through the observable heads during training. To make this distinction auditable, an additional latent-to-observable consistency diagnostic was performed after training. The virtual-world generator was used to export fixed radius-state observable-head coefficients, and the predicted $\hat{\mathbf g}_{b,s}$ was substituted into those coefficients to recompute $Y_m$ from the learned latent decomposition. This diagnostic is an oracle fixed-head substitution test of consistency, not a claim that the present neural graph is already a fully differentiable latent-integrated model.
 Figure~\ref{fig:latent-population} visualizes held-out radius-state predictions.
 
 \subsection{Observable heads}
@@ -249,6 +268,8 @@ The multi-frequency phase maps show that thermal, radical, SL and over-hot respo
 \label{subsec:latent-population}
 
 The radius-binned LABP closure predicts the latent radius-state decomposition on held-out virtual worlds. The test radius-state MAE is 0.00149, indicating that the closure can match the simulated prior-world latent decomposition without directly observing literature experiments. On the same test split, the radius-binned closure achieves a mean observable log$_{10}$ MAE of 0.533.
+
+The latent-to-observable consistency diagnostic further tests whether the predicted radius-state fractions contain enough information to reconstruct observables through the fixed virtual-world heads. On the test split, direct observable predictions from the amortized closure have mean log$_{10}$ MAE 0.533 and observable-correlation distance 0.149. Substituting the predicted radius-state fractions into fixed radius-state head coefficients gives mean log$_{10}$ MAE 0.102 and correlation distance 0.124, while recomputing from the true radius-state components gives near-zero numerical error. This result supports the interpretability of the learned latent decomposition, but it also clarifies the computational status of v1: the model is a joint amortized closure with a successful consistency audit, not yet a training-time latent-integrated neural operator.
 
 \begin{figure}[t]
 \centering

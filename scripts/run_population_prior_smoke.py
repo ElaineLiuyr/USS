@@ -23,7 +23,7 @@ from src.inference.surrogate_predict import (
     SingleBubbleSurrogate,
 )
 from src.models.state_prior import append_state_priors
-from src.observables.heads import integrate_observables
+from src.observables.heads import STATE_SUFFIXES, integrate_observable_heads
 from src.population.priors import (
     build_population_table,
     build_fixed_distribution_population_table,
@@ -71,6 +71,7 @@ def main() -> None:
     macro_rows = []
     state_rows = []
     radius_state_rows = []
+    radius_state_observable_rows = []
     condition_id = 0
     world_global_id = 0
     radius_state_edges = _radius_state_edges(cfg)
@@ -175,8 +176,12 @@ def main() -> None:
                             rho_kg_m3=float(threshold_cfg.get("rho_kg_m3", 997.0)),
                         ),
                     )
-                    observables, state_decomp = integrate_observables(combined)
+                    observables, state_decomp, component_table = integrate_observable_heads(combined)
                     radius_state_decomp = _radius_state_decomposition(combined, radius_state_edges)
+                    radius_state_observable_decomp = _radius_state_observable_decomposition(
+                        component_table,
+                        radius_state_edges,
+                    )
 
                     macro_rows.append(
                         {
@@ -228,6 +233,18 @@ def main() -> None:
                                 **row.to_dict(),
                             }
                         )
+                    for _, row in radius_state_observable_decomp.iterrows():
+                        radius_state_observable_rows.append(
+                            {
+                                "condition_id": condition_id,
+                                "world_id": world_global_id,
+                                "reactor_type": reactor_type,
+                                "frequency_Hz": float(frequency_Hz),
+                                "pressure_Pa": float(pressure_Pa),
+                                "nuclei_mode": world.nuclei_mode,
+                                **row.to_dict(),
+                            }
+                        )
                     if world_global_id == 1 or world_global_id % 100 == 0 or world_global_id == expected_worlds:
                         print(f"completed {world_global_id}/{expected_worlds} virtual worlds")
                 condition_id += 1
@@ -235,15 +252,18 @@ def main() -> None:
     macro = pd.DataFrame(macro_rows)
     states = pd.DataFrame(state_rows)
     radius_states = pd.DataFrame(radius_state_rows)
+    radius_state_observables = pd.DataFrame(radius_state_observable_rows)
     macro.to_csv(outdir / "macro_observables.csv", index=False)
     states.to_csv(outdir / "latent_state_decomposition.csv", index=False)
     radius_states.to_csv(outdir / "radius_state_decomposition.csv", index=False)
+    radius_state_observables.to_csv(outdir / "radius_state_observable_decomposition.csv", index=False)
     summary = _summary(macro)
     summary.to_csv(results_dir / "summary.csv", index=False)
     _plot_smoke(macro, figure_path)
     print(f"Wrote {outdir / 'macro_observables.csv'}")
     print(f"Wrote {outdir / 'latent_state_decomposition.csv'}")
     print(f"Wrote {outdir / 'radius_state_decomposition.csv'}")
+    print(f"Wrote {outdir / 'radius_state_observable_decomposition.csv'}")
     print(f"Wrote {results_dir / 'summary.csv'}")
     print(f"Wrote {figure_path}")
     print(summary.to_string(index=False))
@@ -354,6 +374,57 @@ def _radius_state_decomposition(table: pd.DataFrame, edges_m: np.ndarray) -> pd.
                     "bin_population_fraction": bin_total / total if total > 0.0 else 0.0,
                 }
             )
+    return pd.DataFrame(rows)
+
+
+def _radius_state_observable_decomposition(table: pd.DataFrame, edges_m: np.ndarray) -> pd.DataFrame:
+    work = table.copy()
+    weight = work["n_density_m3_m"] * work["dR_m"] * work["space_weight"]
+    risk_damping = 1.0 - 0.5 * np.clip(work.get("failure_risk", 0.0), 0.0, 1.0)
+    weight = weight * risk_damping
+    population_total = float(weight.sum())
+    radii = _column_array(work, "R0_m")
+    bin_ids = np.digitize(radii, edges_m, right=False) - 1
+    bin_ids = np.clip(bin_ids, 0, len(edges_m) - 2)
+    state_names = [
+        "s0_low_activity",
+        "s1_interfacial_ros",
+        "s2_radical_producing",
+        "s3_sl_active",
+        "s4_over_hot_consuming",
+    ]
+    observable_prefixes = {
+        "Y_SL": "local_SL",
+        "Y_OH": "local_OH",
+        "Y_H2O2": "local_H2O2",
+        "Y_KI": "local_KI",
+    }
+    observable_totals = {
+        observable: float(work[prefix].sum()) for observable, prefix in observable_prefixes.items()
+    }
+    rows = []
+    for bin_id in range(len(edges_m) - 1):
+        mask = bin_ids == bin_id
+        bin_weight = weight[mask]
+        for state_name, state_suffix in zip(state_names, STATE_SUFFIXES):
+            state_col = f"pi_phys_{state_name}"
+            population_contribution = float((bin_weight * work.loc[mask, state_col]).sum()) if mask.any() else 0.0
+            row = {
+                "radius_bin": int(bin_id),
+                "radius_min_m": float(edges_m[bin_id]),
+                "radius_max_m": float(edges_m[bin_id + 1]),
+                "radius_center_m": float(np.sqrt(edges_m[bin_id] * edges_m[bin_id + 1])),
+                "state": state_name,
+                "population_contribution": population_contribution,
+                "population_fraction": population_contribution / population_total if population_total > 0.0 else 0.0,
+            }
+            for observable, prefix in observable_prefixes.items():
+                contribution_col = f"{prefix}_{state_suffix}"
+                contribution = float(work.loc[mask, contribution_col].sum()) if mask.any() else 0.0
+                row[f"{observable}_contribution_proxy"] = contribution
+                total = observable_totals[observable]
+                row[f"{observable}_fraction_proxy"] = contribution / total if total > 0.0 else 0.0
+            rows.append(row)
     return pd.DataFrame(rows)
 
 

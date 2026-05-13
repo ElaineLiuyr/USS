@@ -31,6 +31,11 @@ data/virtual_worlds/*.parquet
 *.joblib
 /runs/
 
+# Expensive grouped-validation fold outputs are reproducible from configs and
+# scripts. Keep only aggregate summary tables/figures under version control.
+/results/labp/grouped_validation/leave_*/
+/figures/draft/grouped_validation/leave_*.png
+
 # LaTeX build products and bundled template examples.
 *.aux
 *.bbl
