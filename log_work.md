@@ -73,3 +73,4 @@
 | 2026-05-13 | 迁移 Methods 和 Results 到 Elsevier LaTeX 草稿 | Methods 2.1-2.7 与 Results 3.1-3.5 已迁入；PDF 更新为 18 页，引用和图像路径可解析 | [elsarticle_methods_results_migration](docs/work/2026-05-13_elsarticle_methods_results_migration.md) |
 | 2026-05-13 | 扩写 LaTeX 投稿版 Discussion、Limitations 和 Conclusions | 三节已扩写；PDF 更新为 21 页，编译无 unresolved citation/reference/missing figure | [elsarticle_discussion_limitations_conclusions](docs/work/2026-05-13_elsarticle_discussion_limitations_conclusions.md) |
 | 2026-05-13 | 完成 SI、图注和 uncertainty/order diagnostics | SI draft v1 与 captions v1 已更新；新增 uncertainty coverage 汇总脚本和结果，明确只作为 nuisance-prior/proxy-envelope/order diagnostics | [si_captions_uncertainty](docs/work/2026-05-13_si_captions_uncertainty.md) |
+| 2026-05-13 | 更新投稿元数据、声明段和代码/数据开放说明 | LaTeX 已替换 Yirong Liu 与单位，Fig.1 已进入主文；声明段已检查；新增 `docs/data_code_availability.md` | [submission_metadata_and_data_code](docs/work/2026-05-13_submission_metadata_and_data_code.md) |

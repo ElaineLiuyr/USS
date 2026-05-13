@@ -18,15 +18,12 @@
 
 \title{A physics-constrained latent active bubble population model for multi-observable sonochemical activity}
 
-\author[inst1]{Author Name}
-\ead{author.email@example.com}
+\author[inst1]{Yirong Liu}
 
 \affiliation[inst1]{
-  organization={Department or Institute},
-  addressline={Institution address},
-  city={City},
-  postcode={Postcode},
-  country={Country}
+  organization={School of Medical Imaging, Hebei Medical University},
+  city={Shijiazhuang},
+  country={China}
 }
 
 \begin{abstract}
@@ -87,7 +84,14 @@ The specific contributions are: (i) a multiscale simulation workflow linking ide
 \subsection{Study design}
 \label{subsec:study-design}
 
-The model was developed as a simulation-trained reduced-order closure rather than as a literature-fitted regression model. Training data were generated from single-bubble simulations and simulated population-prior worlds. Literature measurements were reserved for external model checking after training. The workflow consists of idealized acoustic fields, single-bubble chemo-dynamics, physics-defined activity states, a latent active bubble population closure and observable-specific heads.
+The model was developed as a simulation-trained reduced-order closure rather than as a literature-fitted regression model. Training data were generated from single-bubble simulations and simulated population-prior worlds. Literature measurements were reserved for external model checking after training. The workflow, summarized in Fig.~\ref{fig:framework}, consists of idealized acoustic fields, single-bubble chemo-dynamics, physics-defined activity states, a latent active bubble population closure and observable-specific heads.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig1_framework_v1.png}
+\caption{Physics-constrained latent active bubble population workflow. Operating descriptors and nuisance variables define an idealized acoustic field, which is passed to a single-bubble chemo-dynamics surrogate. Single-bubble phase maps define physics-based activity-state priors, and the LABP closure predicts a radius- and state-resolved latent bubble population under energy-budget, cavitation-threshold, shielding, spatial-smoothness and state-prior constraints. Literature data are not used for fitting; they are used only for external model checking.}
+\label{fig:framework}
+\end{figure}
 
 The operating descriptor is denoted by $\xi$ and includes frequency, imposed pressure amplitude, reactor type and fluid settings. Unknown experimental factors are represented by nuisance variables $u$, including nuclei distribution, acoustic coupling efficiency, attenuation strength, spatial focusing and fragmentation/survival behavior. The inferred latent population should therefore be interpreted as a constrained closure over plausible worlds, not as the uniquely recovered true bubble population.
 
@@ -346,19 +350,27 @@ The resulting model is not a universal sonochemical yield predictor and does not
 
 \section*{CRediT authorship contribution statement}
 
-Author Name: Conceptualization, Methodology, Software, Formal analysis, Writing -- original draft.
+Yirong Liu: Conceptualization, Methodology, Software, Formal analysis, Data curation, Visualization, Writing -- original draft, Writing -- review and editing.
+
+\section*{Funding}
+
+No specific funding has been declared for this work at the current draft stage. Funding information should be updated before submission if applicable.
 
 \section*{Declaration of competing interest}
 
-The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+During the preparation of this work, the author used AI-assisted tools to support code generation, manuscript drafting, editing and documentation organization. The author reviewed and edited the generated material and takes full responsibility for the content of the manuscript.
 
 \section*{Data and code availability}
 
-Code, configuration files, generated summary tables and lightweight reproduction scripts are maintained in the project repository. Large generated datasets and model checkpoints should be archived separately for submission.
+Code, configuration files, extracted literature tables, generated summary tables and lightweight reproduction scripts will be made available in a public repository and archived with a permanent DOI before final submission. Large generated simulation datasets and model checkpoints are excluded from the git repository and will be deposited as accompanying data archives where permitted. Downloaded copyrighted publisher PDFs are not redistributed.
 
 \section*{Acknowledgements}
 
-Acknowledgements will be added before submission.
+No acknowledgements are included in the current draft.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{../../docs/references/references}
