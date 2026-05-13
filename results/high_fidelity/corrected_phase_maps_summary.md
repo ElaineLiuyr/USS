@@ -25,4 +25,4 @@
 | corrected_state | s2_radical_producing |      10 |                     -11.8568 |                       -29.3947 |              -23.6152 |                    -34.5706 |                -22.6556 |                      -51.4992 |               0.5        |
 | corrected_state | s3_sl_active         |      30 |                     -19.9155 |                       -36.0825 |              -21.5272 |                    -41.8891 |                -20.8516 |                      -58.2069 |               0.266667   |
 
-These corrected maps are mechanism-sensitivity maps from the reduced high-fidelity v0 residual model. They should not be treated as calibrated absolute yields.
+These corrected maps are mechanism-sensitivity maps from the reduced air-chemistry v0 residual model. They should not be treated as calibrated absolute yields.

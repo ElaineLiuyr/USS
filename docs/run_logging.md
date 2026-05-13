@@ -42,5 +42,4 @@ ablation_20260525_no_states
 * 文献数据验证运行不能写入训练数据目录；
 * 文献数据不允许被 LABP 或 surrogate 训练脚本读取；
 * 每个正式图表必须能追溯到一个或多个 `run_id`；
-* 失败运行也要记录，尤其是 solver failure 和 high-fidelity stiff regimes。
-
+* 失败运行也要记录，尤其是 solver failure 和 reduced-chemistry stiff regimes。

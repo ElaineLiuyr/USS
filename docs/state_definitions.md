@@ -103,6 +103,6 @@ Role in observables: can contribute to SL while depressing net OH/H2O2/KI respon
 
 ## Implementation Notes
 
-The current implementation is in `src/models/state_prior.py`. It uses transparent feature scores rather than learned clustering. The over-hot prior uses a calibrated low-fidelity setting (`T_mid = 5000 K`, `T_width = 500 K`, `s4_boost = 2.0`) selected from `results/states/state_sensitivity_overhot_focused_v2/`; this produces only a small number of high-temperature `s4` cases and no low-temperature `s4` cases in the preview datasets. These thresholds remain provisional until high-fidelity chemistry correction is available.
+The current implementation is in `src/models/state_prior.py`. It uses transparent feature scores rather than learned clustering. The over-hot prior uses a calibrated low-fidelity setting (`T_mid = 5000 K`, `T_width = 500 K`, `s4_boost = 2.0`) selected from `results/states/state_sensitivity_overhot_focused_v2/`; this produces only a small number of high-temperature `s4` cases and no low-temperature `s4` cases in the preview datasets. These thresholds remain provisional until reduced-chemistry residual correction is available.
 
 The state labels are interpretable closure variables, not claims of uniquely recovered true bubble populations.

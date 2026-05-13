@@ -33,7 +33,7 @@ Acoustic cavitation; sonochemistry; latent bubble population; Keller-Miksis; son
 | Shielding is mechanistically active | no-shielding shifts high attenuation/high pressure observables upward | `results/ablations/mechanism_v1/summary.md` | draft-ready |
 | Energy and threshold constraints affect different model aspects | no-energy cap active in 19.17% of virtual worlds; budget-active SL/OH/H2O2 median log10 shifts 0.623/0.623/0.549; threshold gate state-fraction MAE 0.049 | `results/ablations/no_energy/summary.md`, `results/ablations/threshold_constraint/summary.md`, `figures/draft/Fig6_internal_validation_ablation_v3.png` | draft-ready |
 | Literature checks support trend and correlation plausibility | Kanthale, RSC 2025 and Juretic checks without fitting | `figures/draft/Fig7_external_literature_checks_v1.png`, `results/literature/summary.md` | draft-ready with caveats |
-| High-fidelity chemistry tests chemical-mechanism sensitivity | 1084 reduced air-chemistry points; residual correction shifts OH/H2O2 peak locations in 80% of frequency groups | `docs/work/2026-05-12_high_fidelity_chemistry_v0.md`, `figures/draft/Fig2_phase_maps_corrected.png` | draft-ready as sensitivity/stress test |
+| Reduced-chemistry sensitivity tests chemical-mechanism sensitivity | 1084 reduced air-chemistry points; residual correction shifts OH/H2O2 peak locations in 80% of frequency groups | `docs/work/2026-05-12_high_fidelity_chemistry_v0.md`, `figures/draft/Fig2_phase_maps_corrected.png` | draft-ready as sensitivity/stress test |
 
 ## 1. Introduction
 
@@ -63,7 +63,7 @@ Keller-Miksis single-bubble simulations define phase maps over frequency, pressu
 
 The specific contributions are:
 
-1. A multiscale simulation workflow that links idealized acoustic fields, Keller-Miksis single-bubble response maps, reduced high-fidelity chemistry correction and population-prior virtual reactors.
+1. A multiscale simulation workflow that links idealized acoustic fields, Keller-Miksis single-bubble response maps, reduced-chemistry sensitivity correction and population-prior virtual reactors.
 2. A physics-defined state prior over five bubble activity classes, so that latent labels remain tied to collapse severity, interfacial flux, radical generation, light emission and over-hot consumption.
 3. A state- and radius-resolved LABP closure that predicts both macroscopic SL/OH/H2O2/KI responses and an interpretable radius-state latent decomposition.
 4. A set of mechanism ablations showing that single-scalar activity, fixed radius distributions, no-shielding, no-energy and threshold-gated variants affect distinct aspects of the modeled response.
@@ -300,7 +300,7 @@ This work supports a reduced-order closure view of sonochemical activity: macros
 
 ## Current Writing Gaps
 
-- Tighten the high-fidelity residual-correction wording so it is clearly presented as sensitivity analysis rather than calibrated absolute chemistry.
+- Tighten the reduced-chemistry residual-correction wording so it is clearly presented as sensitivity analysis rather than calibrated absolute chemistry.
 - Convert the expanded internal validation text into final journal style after figure layout is frozen.
 - Polish journal-ready captions in `manuscript/figure_captions_v0.md` after figure layout is finalized.
 - Replace approximate digitization caveats with final WebPlotDigitizer exports if higher precision is required.

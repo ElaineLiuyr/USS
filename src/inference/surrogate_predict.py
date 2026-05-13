@@ -58,7 +58,7 @@ class FailureRiskModel:
 
 
 class ResidualCorrectedSingleBubbleSurrogate:
-    """Single-bubble surrogate with optional high-fidelity residual correction.
+    """Single-bubble surrogate with optional reduced-chemistry residual correction.
 
     The residual model is a log-space correction around low-fidelity surrogate
     outputs. Corrected columns replace the corresponding `*_low` values so

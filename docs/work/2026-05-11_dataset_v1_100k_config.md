@@ -83,7 +83,7 @@ OOD split 使用精确 stratum 名称 `ood_frequency` 和 `ood_radius`，以匹�
 | atol | 1e-9 |
 | chunk_size | 6 |
 
-这是 `dataset_v1` low-fidelity 生产设置，不是 high-fidelity chemistry 设置。
+这是 `dataset_v1` low-fidelity 生产设置，不是 reduced-chemistry sensitivity 设置。
 
 ## 运行命令
 

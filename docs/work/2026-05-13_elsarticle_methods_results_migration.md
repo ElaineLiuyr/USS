@@ -17,6 +17,6 @@
 
 ## 当前范围
 
-- Methods 已覆盖 study design、acoustic fields/shielding、single-bubble surrogate、high-fidelity residual correction sensitivity、state prior、population-prior worlds、LABP closure、observable heads、training losses、baselines、ablation 和 external model-checking metrics。
+- Methods 已覆盖 study design、acoustic fields/shielding、single-bubble surrogate、reduced-chemistry residual stress test、state prior、population-prior worlds、LABP closure、observable heads、training losses、baselines、ablation 和 external model-checking metrics。
 - Results 已覆盖 phase maps、latent radius-state predictions、observable decomposition、internal validation/ablation 和 external literature model checking。
 - Discussion 和 Limitations 仍需下一步扩写成投稿版。

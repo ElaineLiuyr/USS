@@ -1,4 +1,4 @@
-"""Residual correction utilities for high-fidelity chemistry targets."""
+"""Residual correction utilities for reduced-chemistry sensitivity targets."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def target_frame(
 
 
 def valid_training_rows(frame: pd.DataFrame, targets: Iterable[str] = TARGETS) -> pd.Series:
-    """Rows with successful high-fidelity chemistry and finite targets."""
+    """Rows with successful reduced-chemistry sensitivity targets."""
 
     mask = ~frame["hf_failure_flag"].astype(bool)
     for target in targets:

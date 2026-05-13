@@ -1,15 +1,15 @@
-# High-Fidelity Chemistry v0
+# Reduced Air-Chemistry Sensitivity v0
 
 ## Purpose
 
-The high-fidelity chemistry work package is used as a correction target for the low-fidelity thermal/Arrhenius proxies. It should not silently replace the existing low-fidelity maps until it has been tested on representative points and its stiff-regime failures have been recorded.
+The reduced air-chemistry sensitivity work package is used as a correction target for the low-fidelity thermal/Arrhenius proxies. It should not silently replace the existing low-fidelity maps until it has been tested on representative points and its stiff-regime failures have been recorded.
 
 Current v0 implements a reduced air-chemistry post-processor:
 
 1. Re-run Keller-Miksis on selected representative points.
 2. Extract the active high-temperature collapse window.
 3. Solve a stiff zero-dimensional reduced reaction network driven by the KM temperature and compression traces.
-4. Output `q_high` correction targets and failure metadata.
+4. Output `q_high` reduced-chemistry correction targets and failure metadata.
 
 This is a reduced correction mechanism, not a fully validated gas-phase kinetics model.
 
@@ -85,7 +85,7 @@ It selects 1200 representative points from `dataset_v1_100k_low_fidelity.csv`, c
 
 ## Failure Policy
 
-High-fidelity chemistry can fail because of:
+Reduced air-chemistry sensitivity runs can fail because of:
 
 - KM re-integration failure;
 - non-finite KM trajectory;

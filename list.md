@@ -69,16 +69,16 @@
 
 ⸻
 
-## 4. High-Fidelity 化学校正
+## 4. Reduced-Chemistry Sensitivity 化学机制敏感性
 
 | 状态 | 优先级 | 任务 | 交付物 | 验收标准 |
 |---|---|---|---|---|
-| [x] | P0 | 确定 high-fidelity air chemistry 反应网络 | `docs/high_fidelity_chemistry.md` | v0 reduced network 已覆盖 H₂O/O₂/N₂/H/O/OH/HO₂/H₂O₂/N/NO/NO₂；明确为 correction target，不作为绝对产率模型 |
+| [x] | P0 | 确定 reduced air-chemistry sensitivity 反应网络 | `docs/high_fidelity_chemistry.md` | v0 reduced network 已覆盖 H₂O/O₂/N₂/H/O/OH/HO₂/H₂O₂/N/NO/NO₂；明确为 correction target，不作为绝对产率模型 |
 | [x] | P0 | 设计 10^3-10^4 代表点采样 | `configs/high_fidelity_points.yaml`；`data/single_bubble/high_fidelity_points_v0.csv` | 已选 1084 个代表点，覆盖 s4 dominant、高温尾部、radical-producing、SL-active、threshold、高压和 controls |
-| [x] | P0 | 实现或接入高保真化学求解器 | `src/chemistry/high_fidelity.py`；`scripts/run_high_fidelity_points.py` | 已对 1084 点输出 reduced high-fidelity `q_high`；总体 32.8 rows/s，failure fraction 0.18% |
+| [x] | P0 | 实现 reduced air-chemistry sensitivity 求解器 | `src/chemistry/high_fidelity.py`；`scripts/run_high_fidelity_points.py` | 已对 1084 点输出 reduced-chemistry `q_high`；总体 32.8 rows/s，failure fraction 0.18% |
 | [x] | P0 | 记录 solver failure 和 stiff regimes | `data/single_bubble/high_fidelity_failures.csv` | 已记录 2 个 KM re-integration overflow failure；inactive chemistry-window fraction 24.35%，未静默删除 |
 | [x] | P1 | 训练 residual correction 模型 | `src/models/residual_correction.py`；`results/high_fidelity/residual_correction_v0/` | 已训练 clipped log-space residual model；test ΔMAE OH=13.18、H₂O₂=17.30，OH test R²=0.641、H₂O₂ test R²=0.323 |
-| [x] | P1 | 评估化学机制敏感性 | `results/high_fidelity/mechanism_sensitivity.md`；`figures/draft/high_fidelity_v0_sensitivity.*` | 已量化 high-vs-low OH/H₂O₂ residual；overall median Δlog10 OH=-21.86、H₂O₂=-42.32，说明必须做 residual correction 而非直接替换 |
+| [x] | P1 | 评估化学机制敏感性 | `results/high_fidelity/mechanism_sensitivity.md`；`figures/draft/high_fidelity_v0_sensitivity.*` | 已量化 reduced-vs-low OH/H₂O₂ residual；overall median Δlog10 OH=-21.86、H₂O₂=-42.32，说明必须做 residual correction 而非直接替换 |
 | [x] | P1 | 更新单泡相图为校正版 | `data/single_bubble/phase_maps_multifrequency_corrected.csv`；`figures/draft/Fig2_phase_maps_corrected.*` | 已生成 low vs corrected OH/H₂O₂ phase maps；corrected peak 位置在 OH/H₂O₂ 的 5 个频率组中均有 80% 发生变化 |
 
 ⸻
@@ -153,7 +153,7 @@
 | [x] | P0 | 训练 LABP v1 | `results/labp/labp_closure_v1/` | test observable log10 MAE mean 0.634；state-fraction MAE mean 0.0107；correlation distance 0.0938 |
 | [x] | P0 | 训练 radius-binned LABP closure | `results/labp/labp_closure_v1_radius/`；`models/labp_closure/labp_closure_v1_radius.pt` | 预测 12-bin × 5-state `n(R0,s)` 离散分布；test radius-state MAE mean 0.00149 |
 | [x] | P1 | 接入 corrected surrogate / formal LABP v2 训练配置 | `configs/population_prior_v2_corrected.yaml`；`configs/labp_closure_v2_formal.yaml`；`results/labp/labp_closure_v2_formal/` | 2160 个 corrected worlds 已生成；formal `pi_phys -> pi_theta` 训练完成，test observable log10 MAE mean 2.699、state-fraction MAE mean 0.00646、radius-state MAE mean 0.00184 |
-| [x] | P1 | 生成 v1 vs v2 对比表和诊断图 | `results/labp/v1_v2_comparison/`；`figures/draft/labp_v1_v2_comparison.*` | 已比较 observable error、state MAE、radius-state MAE、OH/KI 动态范围和 residual correction shift；结论为 v2 适合作为 high-fidelity sensitivity/stress test |
+| [x] | P1 | 生成 v1 vs v2 对比表和诊断图 | `results/labp/v1_v2_comparison/`；`figures/draft/labp_v1_v2_comparison.*` | 已比较 observable error、state MAE、radius-state MAE、OH/KI 动态范围和 residual correction shift；结论为 v2 适合作为 reduced air-chemistry residual stress test |
 | [x] | P1 | 绘制 latent population predictions | `figures/draft/Fig4_radius_binned_latent_population_v1.png` | 已展示 held-out worlds 下 true vs predicted radius-binned `n(R0,s)`；空间分辨 `n(x,R0,s)` 仍待后续扩展 |
 
 ⸻
@@ -187,7 +187,7 @@
 | [x] | P0 | 做 no energy constraint 消融 | `results/ablations/no_energy/` | 19.17% worlds 触发 budget cap；no-energy 在 active rows 中使 SL/OH/H₂O₂ median log10 shift 分别约 0.623/0.623/0.549；v1 统一缩放不改变 state fractions |
 | [x] | P0 | 做 formal threshold constraint diagnostic | `results/ablations/threshold_constraint/`；`figures/draft/threshold_constraint_diagnostic_v1.png` | 阈值门控使 s2/s3/s4 全局 fraction 分别下降 0.063/0.050/0.0006；threshold-active rows 中 SL/OH/H₂O₂/KI median log10 shift 为 -0.449/-0.102/-0.022/-0.004 |
 | [x] | P1 | 做 freely learned states 消融 | `results/ablations/free_states/` | 自由 5-component NMF 可重构 observable（scaled-log RMSE 0.0006），但对 physics states 对齐弱：median cosine 0.621、state-weight MAE 0.237、ARI 0.036 |
-| [x] | P1 | 完成 no high-fidelity correction phase-map 消融 | `results/ablations/no_hf_correction/` | residual correction artifact 已存在；low-vs-corrected phase-map peak 在 OH/H₂O₂ 的 5 个频率组中均有 80% 发生位置变化，median pressure shift 0.167 MPa |
+| [x] | P1 | 完成 no reduced-chemistry correction phase-map 消融 | `results/ablations/no_hf_correction/` | residual correction artifact 已存在；low-vs-corrected phase-map peak 在 OH/H₂O₂ 的 5 个频率组中均有 80% 发生位置变化，median pressure shift 0.167 MPa |
 | [x] | P1 | 做 no RTD flow OH 消融 | `results/ablations/no_rtd/` | Juretic Fig. 6 同振幅配对 24 个；RTD strict accuracy 1.000，no-RTD strict accuracy 0.000（tie-aware 0.500） |
 | [x] | P0 | 汇总内部验证图 | `figures/draft/Fig6_internal_validation_ablation_v3.*`；`figures/draft/Fig6_internal_validation_submission.*`；`results/figures/fig6_internal_validation_submission/` | v3 汇总了 direct/tree/single-bubble baselines、机制消融和 threshold gate；submission 版进一步纳入 grouped holdouts 并按模型角色重排 |
 
@@ -221,7 +221,7 @@
 | [x] | P0 | Figure 5 | Observable decomposition | 已生成 `figures/draft/Fig5_observable_decomposition_v1.png` 和 PDF，显示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
 | [x] | P0 | Figure 6 | Internal validation + grouped holdouts + ablation | 已生成 `figures/draft/Fig6_internal_validation_submission.png` 和 PDF；包含 model family、latent error、scalar controls、grouped holdouts 和 mechanism ablations |
 | [x] | P0 | Figure 7 | External literature checks | 已生成 Kanthale + Juretic + RSC 2025 草图 |
-| [x] | P1 | Supplementary figures | 参数敏感性、solver failure、uncertainty | 已整理 S1-S12 补充图 caption，覆盖 high-fidelity correction、head sensitivity、free states、no-RTD、shielding/attenuation/smoothness、energy/threshold 和 solver failure |
+| [x] | P1 | Supplementary figures | 参数敏感性、solver failure、uncertainty | 已整理 S1-S12 补充图 caption，覆盖 reduced-chemistry correction、head sensitivity、free states、no-RTD、shielding/attenuation/smoothness、energy/threshold 和 solver failure |
 
 ⸻
 
@@ -231,14 +231,14 @@
 |---|---|---|---|---|
 | [x] | P0 | Abstract | 写清 LABP 不是 direct ML | `manuscript/labp_manuscript_draft_v0.md` 已改为投稿版 Abstract；238 words，Highlights 为 5 条短句 |
 | [x] | P0 | Introduction | 写多指标不等价和文献动机 | 已重写为投稿版；明确多指标不等价、active-bubble 既有基础、direct ML 边界和 LABP 贡献 |
-| [x] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 已迁入 `manuscript/elsarticle/labp_manuscript.tex`；包含 low-fidelity proxies、surrogate 和 high-fidelity residual correction sensitivity 表述 |
+| [x] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 已迁入 `manuscript/elsarticle/labp_manuscript.tex`；包含 low-fidelity proxies、surrogate 和 reduced-chemistry residual stress-test 表述 |
 | [x] | P0 | Section 3 | 写 physics-defined latent states | 已迁入 LaTeX Methods；主文保留 `pi_phys` 关键公式，state-score 细节放在 SI |
 | [x] | P0 | Section 4 | 写 LABP closure | 已迁入 LaTeX Methods；包含 population-prior worlds、threshold、smoothness、`n_theta/pi_theta` 和 radius-binned closure |
 | [x] | P0 | Section 5 | 写 observable heads | 已迁入 LaTeX Methods；包含通用 head、SL/OH 示例、H₂O₂/KI/SCL 边界 |
 | [x] | P0 | Section 6 | 写 training on prior worlds | 已迁入 LaTeX Methods；包含训练 loss、baselines、mechanism ablations 和 evaluation metrics |
 | [x] | P0 | Section 7 | 写 internal validation and ablation | 已在 `manuscript/labp_manuscript_draft_v0.md` 扩写完整结果段，覆盖 LABP/direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold |
 | [x] | P0 | Section 8 | 写 external model checking | 已迁入 LaTeX Results；包含 Kanthale、RSC 2025、Juretic 的核心指标和 no-fitting 规则 |
-| [x] | P0 | Section 9 | 写 mechanistic interpretation | 已在 `manuscript/elsarticle/labp_manuscript.tex` 扩写投稿版 Discussion；覆盖多指标不等价、SCL、机制消融、high-fidelity sensitivity 和外部检查边界 |
+| [x] | P0 | Section 9 | 写 mechanistic interpretation | 已在 `manuscript/elsarticle/labp_manuscript.tex` 扩写投稿版 Discussion；覆盖多指标不等价、SCL、机制消融、reduced-chemistry sensitivity 和外部检查边界 |
 | [x] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 已在 LaTeX 草稿扩写投稿版 Limitations；明确声场、latent identifiability、化学、文献检查、SCL 和 OOD 边界 |
 | [x] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已更新为投稿式 captions v1 和 SI draft v1；新增 uncertainty/order diagnostics、S1-S12 补充图 caption 和 reproduce map |
 
@@ -269,13 +269,13 @@
 | [x] | P0 | single-bubble/proxy 方法可复现性不足 | 主文或 SI 增加 KM 方程、thermal/gas model、cycles/tolerances、failure handling、proxy equations、per-target surrogate errors | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md`；`manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.*` | 已补 KM 方程、polytropic gas/thermal assumptions、正式 solver 协议、failure handling、proxy equations 和 per-target surrogate errors |
 | [x] | P0 | scalar activity baseline 可能过弱 | 增加强 scalar baseline：learned scalar + flexible observable decoders；PCA/supervised scalar reconstruction 可选 | `results/ablations/strong_scalar/`；`manuscript/supplementary_tables/major_revision_baselines_v1.*` | flexible scalar test log10 MAE 1.381；oracle PCA scalar test log10 MAE 1.244，仍弱于 LABP，支撑“非单一 activity scalar”主张 |
 | [x] | P0 | no-state control 不够 capacity-matched | 增加 radius-resolved no-state population baseline，保留 radius/shielding/energy/threshold 但去掉 state `s` | `results/ablations/radius_no_state/`；`manuscript/supplementary_tables/major_revision_baselines_v1.*` | radius no-state test log10 MAE 0.614、radius MAE 0.00541；半径有用但 state-resolved LABP 仍更强且可解释 |
-| [x] | P1 | high-fidelity chemistry 表述可能被误解为验证 | 在主文加入 residual correction 性能、适用范围和 large log-shift 限制 | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md` | 已报告 residual correction test ΔMAE/R²、representative-set residual、corrected phase-map large shifts；明确不作为 OH/H₂O₂ head validation |
+| [x] | P1 | reduced-chemistry 表述可能被误解为验证 | 在主文加入 residual correction 性能、适用范围和 large log-shift 限制 | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md` | 已报告 residual correction test ΔMAE/R²、representative-set residual、corrected phase-map large shifts；明确不作为 OH/H₂O₂ head validation |
 | [x] | P1 | external checks mapping 不透明 | 明确 Kanthale power-pressure mapping、one-point calibration、global/within-frequency metrics；RSC 改称 summary-statistic correlation check 并报告所有 SCL proxy sensitivity | `manuscript/elsarticle/labp_manuscript.tex`；`results/literature/external_mapping_audit/`；`manuscript/supplementary_tables/external_check_mapping_audit_v1.*` | 已明确 Kanthale 映射公式、压力/频率匹配、one-point calibration 规则；RSC 改为 Fig.15 summary-statistic correlation check，并报告 7 个 SCL proxies |
 | [x] | P0 | v1 仍是 joint amortized closure，而非训练时强制 latent integration | 补一个 integrated-head LABP prototype：模型只预测 radius-state distribution，再由 fixed observable heads 计算 `Y_hat` 并参与训练；若性能较弱也作为 mechanistic-consistency model 报告 | `configs/labp_integrated_head_v1.yaml`；`scripts/train_labp_integrated_head.py`；`results/labp/labp_integrated_head_v1/`；SI 表 | 已完成 integrated-head prototype；训练图为 `g_bs -> fixed A_bs,m -> Y_m`，test mean log10 MAE 0.017、state MAE 0.00425、radius-state MAE 0.000731、corr distance 0.000719 |
 | [x] | P0 | block-split validation 虽已完成，但主文呈现不足 | 将 leave-frequency-out、leave-reactor-out、leave-nuclei-family-out 从补充诊断提升到主文/图表摘要，并明确不是 random split | `manuscript/elsarticle/labp_manuscript.tex`；`figures/draft/Fig6_internal_validation_submission.*`；`results/figures/fig6_internal_validation_submission/` | 已加入主文段落和 Fig.6 submission 版；14 个 grouped folds 以 leave-frequency/reactor/nuclei 展示，均明确为比 random split 更难的 out-of-prior 诊断 |
 | [x] | P0 | Kanthale `W -> P_a` 线性映射仍有人为性 | 增加 pressure mapping sensitivity：linear vs sqrt mapping、`P_min/P_max` 扰动、nearest-frequency vs interpolation 对趋势指标的影响 | `results/literature/kanthale_mapping_sensitivity/`；`manuscript/supplementary_tables/kanthale_mapping_sensitivity_v1.*`；主文/SI 简述 | 已完成 28 个 mapping scenarios；SL global Spearman 0.788--0.963、within 0.816--0.952，H2O2 global 0.589--0.916、within 0.646--0.938；结论降级为 normalized trend compatibility，不主张 calibrated pressure mapping 或 peak-power prediction |
 | [x] | P0 | `s4` over-hot consuming 统计支持偏弱 | 做 `s4` sensitivity：去掉 `s4` 并入 `s3`、改变 over-hot threshold、比较 SL/H₂O₂/KI decomposition 与核心消融结论 | `results/states/s4_merge_sensitivity/`；`figures/draft/s4_sensitivity_v1.*`；`manuscript/supplementary_tables/s4_sensitivity_v1.*` | 已完成；virtual worlds 中 s4 population fraction 0.117%、SL contribution 0.160%、OH/H₂O₂/KI direct contribution 0；formal 100k threshold variants 的 s4 dominant count 为 0--26 且无低于 5000 K；最大 decomposition L1 shift 0.150，主要来自 SL 的 s3/s4 分配 |
-| [ ] | P0 | “high-fidelity chemistry” 术语仍可能过强 | 全文将主要表述改为 `reduced-chemistry sensitivity module` 或 `reduced air-chemistry residual stress test`，只在历史文件/数据名中保留 high-fidelity | `manuscript/elsarticle/labp_manuscript.tex`；SI；`result.md`；claim audit | 不暗示完整热传导、蒸发冷凝、气液传质和 detailed chemistry calibration；OH/H₂O₂ 仍只作机制敏感性 |
+| [x] | P0 | 原高保真化学术语仍可能过强 | 全文将主要表述改为 `reduced-chemistry sensitivity module` 或 `reduced air-chemistry residual stress test`，只在历史文件/数据名中保留 high_fidelity | `manuscript/elsarticle/labp_manuscript.tex`；SI；`result.md`；claim audit | 已完成术语降级；不暗示完整热传导、蒸发冷凝、气液传质和 detailed chemistry calibration；OH/H₂O₂ 仍只作机制敏感性 |
 | [ ] | P0 | 代码/数据可用性仍不够具体 | 准备匿名 review artifact 或最小复现包：`reproduce_all.py`、配置、摘要结果、文献抽取表、轻量图表数据和 README | `release/review_artifact/` 或 `docs/review_artifact_manifest.md`；`docs/data_code_availability.md` | 不依赖大模型权重即可复现实验摘要表和主图；包含 license、环境、入口命令和 DOI/URL 占位 |
 | [ ] | P1 | scalar baseline 结果很强但摘要/结论强调不足 | 修改 Abstract/Conclusions：强调 strengthened scalar bottlenecks 仍失败，限制来自 information bottleneck 而非 decoder 过弱 | `manuscript/elsarticle/labp_manuscript.tex` | 摘要避免过度“predicts”，改为 jointly predicts + latent consistency audit；结论突出 nonlinear scalar 和 PCA scalar 仍失败 |
 | [x] | P1 | radius no-state baseline 需要更醒目 | 重排 Figure 6 或补充图：分成 direct predictors、population without states、state-resolved LABP 三组展示 | `figures/draft/Fig6_internal_validation_submission.*`；caption | Fig.6A 已按 Direct / Single bubble / Population no-state / State LABP 分组展示，并在 caption 中说明 radius-only no-state 与 state-resolved LABP 的对照 |
@@ -320,14 +320,14 @@
 28. `[x]` 主文增加 compact state-definition table，并说明 `s4` rare stress-state。
 29. `[x]` 补充 single-bubble/proxy 方法可复现性，包括 KM 方程、solver 协议、failure handling 和 proxy equations。
 30. `[x]` 增强 scalar activity baseline 和 capacity-matched radius-resolved no-state population baseline。
-31. `[x]` 修正 high-fidelity chemistry 表述，加入 residual correction 性能、适用范围和 large log-shift 限制。
+31. `[x]` 修正 reduced-chemistry 表述，加入 residual correction 性能、适用范围和 large log-shift 限制。
 32. `[x]` 修正 external checks mapping，明确 Kanthale pressure-power mapping、one-point calibration、RSC summary-statistic correlation check 和 SCL proxy sensitivity。
 33. `[x]` 实现 integrated-head LABP prototype，使训练图中 `Y_hat` 由预测 radius-state distribution 经 fixed heads 积分得到。
 34. `[x]` 把 grouped / out-of-prior validation 提升到主文和 Figure 6 submission 版，而不是只作为补充诊断。
 35. `[x]` 完成 Kanthale pressure mapping sensitivity：linear/sqrt、`P_min/P_max` 扰动、nearest/interpolated frequency mapping；SL 趋势较稳，H2O2 对 sqrt/high-pressure 映射更敏感，结论已降级为 normalized trend model checking。
 36. `[x]` 完成 `s4` merge/threshold sensitivity，证明 over-hot rare stress-state 不支配主结论；结果已写入主文/SI。
-37. `[ ]` 下一步：全文术语降级：`high-fidelity chemistry` 改为 reduced-chemistry sensitivity/stress test；外部文献统一写 model checking。
-38. `[ ]` 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
+37. `[x]` 全文术语降级：原高保真化学表述改为 reduced-chemistry sensitivity/stress test；外部文献统一写 model checking。
+38. `[ ]` 下一步：改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
 39. `[ ]` 做 4 vs 8 vs 12 cycles 的单泡 cycle-convergence check。
 40. `[ ]` 增加 nomenclature、补基础参考文献、前置 polytropic model 限制。
 41. `[ ]` 准备匿名 review artifact / 最小复现包。

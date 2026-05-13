@@ -32,7 +32,7 @@ Remaining `recover` occurrences are either explicit negations of true-population
 | SCL remains correlation-only | Pass | LABP closure configs target only `Y_SL`, `Y_OH`, `Y_H2O2`, `Y_KI`; `configs/labp.yaml` lists SCL under `correlation_checks`; `src/observables/scl_check.py` states that SCL is not calibrated or fitted. | No change needed |
 | True bubble population recovery not claimed | Pass | The manuscript says the latent population is a constrained closure and not the uniquely recovered true bubble population. Risky unqualified uses of `recover` were replaced. | Completed |
 | Absolute yield prediction not overclaimed | Pass | External checks are described as normalized trends, orderings and correlation checks; figure captions state that literature data are insufficient for uncalibrated absolute-yield prediction. | No change needed |
-| High-fidelity chemistry not claimed as validation | Pass | The manuscript now reports residual-correction performance and large log-space shifts, and explicitly treats the reduced chemistry path as a mechanism-sensitivity stress test rather than OH/H2O2 head validation. | Keep this boundary in Abstract, Discussion and figure captions |
+| Reduced-chemistry sensitivity not claimed as validation | Pass | The manuscript now reports residual-correction performance and large log-space shifts, and explicitly treats the reduced chemistry path as a mechanism-sensitivity stress test rather than OH/H2O2 head validation. | Keep this boundary in Abstract, Discussion and figure captions |
 | External mapping/proxy rules explicit | Pass | Kanthale power-pressure mapping, one-point calibration rule, RSC summary-statistic status and all predefined SCL proxy sensitivities are documented in `external_check_mapping_audit_v1.*`. | Keep RSC wording as summary-statistic check, not 114-setting validation |
 | Uncertainty-band source is explicit | Caution | Virtual-world outputs include nuisance-prior spreads and literature checks use model quantiles, but formal nuisance marginalization and uncertainty coverage remain pending. | Do not claim calibrated uncertainty coverage; keep `results/literature/uncertainty_coverage.md` as future work |
 
@@ -43,7 +43,7 @@ Remaining `recover` occurrences are either explicit negations of true-population
 - For RSC 2025, call the comparison a summary-statistic correlation check unless full setting-level data are available; report SCL proxy sensitivity rather than a single post-hoc proxy.
 - Do not write "absolute prediction", "true bubble population recovery", or "quantitative SCL prediction".
 - Treat threshold and energy constraints as idealized virtual-world diagnostics, not calibrated reactor laws.
-- Keep high-fidelity chemistry as mechanism sensitivity only. The current residual-correction model has large clipped log-space errors and should not be described as calibrated chemistry or as validation of the OH/H2O2 heads.
+- Keep reduced-chemistry sensitivity as mechanism sensitivity only. The current residual-correction model has large clipped log-space errors and should not be described as calibrated chemistry or as validation of the OH/H2O2 heads.
 - If uncertainty bands are discussed, describe them as virtual-world/nuisance-prior spread, not statistical coverage of experimental measurements.
 
 ## Files Checked for Training Separation

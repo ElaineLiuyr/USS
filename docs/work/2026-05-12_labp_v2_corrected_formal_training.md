@@ -4,7 +4,7 @@
 
 - 在 `src/inference/surrogate_predict.py` 中加入 `ResidualCorrectedSingleBubbleSurrogate`。
 - 在 `scripts/run_population_prior_smoke.py` 中接入 residual-corrected surrogate 开关。
-- 新增 `configs/population_prior_v2_corrected.yaml`，用 target-weighted `S_phi` 加 high-fidelity residual correction 生成 virtual worlds。
+- 新增 `configs/population_prior_v2_corrected.yaml`，用 target-weighted `S_phi` 加 reduced-chemistry residual correction 生成 virtual worlds。
 - 扩展 `scripts/prepare_labp_closure_smoke_data.py`，支持 `state_prior_csv`，可把 uncorrected v1 state fractions 作为 `pi_phys`。
 - 扩展 `scripts/train_labp_closure_smoke.py`，支持 formal state correction：
   - `pi_theta ∝ pi_phys exp(r_theta)`；
@@ -67,4 +67,4 @@
 
 v2 corrected worlds 的 OH/KI 动态范围显著扩大，导致 observable log10 MAE 明显高于 v1 radius closure；但 R2 仍接近 0.90，说明模型主要趋势可学。latent state 与 radius-state decomposition 仍保持较低误差，说明 formal `pi_phys -> pi_theta` 接口已经可以承接 corrected state targets。
 
-这一步不应被表述为“高保真绝对产率预测”。它是 high-fidelity residual correction 对 LABP closure 的机制敏感性接入版本。
+这一步不应被表述为“高保真绝对产率预测”。它是 reduced-chemistry residual correction 对 LABP closure 的机制敏感性接入版本。

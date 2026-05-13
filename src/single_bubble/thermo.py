@@ -2,7 +2,7 @@
 
 The first implementation deliberately uses a compact polytropic air model.
 It is intended for sanity checks and low-fidelity maps, not for final
-high-fidelity intra-bubble chemistry.
+reduced-chemistry sensitivity modules.
 """
 
 from __future__ import annotations
@@ -82,4 +82,3 @@ def gas_temperature(
     R_safe = np.maximum(R_m, 1.0e-12)
     exponent = 3.0 * (gas.polytropic_exponent - 1.0)
     return fluid.temperature_K * (R0_m / R_safe) ** exponent
-

@@ -41,7 +41,7 @@ single-bubble Keller-Miksis simulation
 
 - 100k low-fidelity single-bubble dataset。
 - multi-frequency phase maps。
-- 1084 个 high-fidelity chemistry v0 代表点。
+- 1084 个 reduced air-chemistry sensitivity v0 代表点。
 - residual correction model。
 - population-prior virtual worlds。
 - LABP v1 radius-binned closure。
@@ -104,11 +104,11 @@ conda run -n SNN python scripts/reproduce_all.py
 
 ---
 
-## 4. High-fidelity chemistry 与 residual correction
+## 4. Reduced-chemistry sensitivity 与 residual correction
 
-### 4.1 High-fidelity v0
+### 4.1 Reduced air-chemistry sensitivity v0
 
-当前 high-fidelity chemistry 是 reduced air chemistry v0，不作为绝对声化学产率模型，而作为 correction target 和机制敏感性测试。
+当前 reduced-chemistry sensitivity 是 reduced air chemistry v0，不作为绝对声化学产率模型，而作为 correction target 和机制敏感性测试。
 
 反应网络显式包含：
 
@@ -119,22 +119,22 @@ conda run -n SNN python scripts/reproduce_all.py
 
 代表点：
 
-- high-fidelity points：1084。
+- reduced-chemistry sensitivity points：1084。
 - failure：2。
 - failure fraction：0.185%。
 - inactive chemistry-window fraction：24.35%。
 - throughput：约 32.8 rows/s，4 workers。
 
-high-vs-low 机制敏感性：
+reduced-vs-low 机制敏感性：
 
 | 指标 | 结果 |
 |---|---:|
-| median Delta log10 OH high-low | -21.86 |
-| median Delta log10 H2O2 high-low | -42.32 |
-| Spearman low-vs-high OH | 0.565 |
-| Spearman low-vs-high H2O2 | 0.566 |
+| median Delta log10 OH reduced-low | -21.86 |
+| median Delta log10 H2O2 reduced-low | -42.32 |
+| Spearman low-vs-reduced OH | 0.565 |
+| Spearman low-vs-reduced H2O2 | 0.566 |
 
-解释：low-fidelity smooth proxy 和 reduced high-fidelity chemistry 之间差异跨很多数量级，因此不能直接把 high-fidelity v0 当作校准真值替换 low-fidelity 产率。
+解释：low-fidelity smooth proxy 和 reduced-chemistry sensitivity target 之间差异跨很多数量级，因此不能直接把 reduced-chemistry v0 当作校准真值替换 low-fidelity 产率。
 
 ### 4.2 Residual correction
 
@@ -165,7 +165,7 @@ Corrected phase maps 结果：
 - H2O2 peak location 在 80% frequency groups 中发生变化。
 - median absolute pressure shift：0.167 MPa。
 
-当前建议：high-fidelity correction 可以支持“化学机制会移动最优区间”的论点，但不能写成“已预测真实 OH/H2O2 绝对产率”。
+当前建议：reduced air-chemistry residual correction 可以支持“化学机制会移动最优区间”的论点，但不能写成“已预测真实 OH/H2O2 绝对产率”。
 
 ---
 
@@ -208,7 +208,7 @@ v2 现象：
 
 解释：
 
-v2 不适合作为当前主预测模型，但适合作为 high-fidelity residual-correction sensitivity / stress test。它说明：即使 latent composition 能保持稳定，化学产率尺度的不确定性仍会显著影响 OH/KI 的绝对预测。
+v2 不适合作为当前主预测模型，但适合作为 reduced air-chemistry residual stress test。它说明：即使 latent composition 能保持稳定，化学产率尺度的不确定性仍会显著影响 OH/KI 的绝对预测。
 
 ---
 
@@ -287,7 +287,7 @@ Juretic Fig. 6 检查：
 | no energy cap | 19.17% worlds 触发 energy cap；active worlds 中 SL/OH/H2O2/KI median shifts = 0.623/0.623/0.549/0.054 | energy budget 主要约束 magnitude |
 | threshold gate | threshold-active fraction 0.990；state-fraction MAE 0.049；active median shifts = -0.449/-0.102/-0.022/-0.004 | threshold gate 会选择性改变强塌陷状态组成 |
 | freely learned states | scaled-log observable RMSE 0.0006，但 ARI vs physics states 0.036 | 自由 latent labels 可重构 observable，但不可解释 |
-| no high-fidelity correction | OH/H2O2 peak location 80% 频率组发生变化 | 化学机制影响最优区间 |
+| no reduced-chemistry correction | OH/H2O2 peak location 80% 频率组发生变化 | 化学机制影响最优区间 |
 | no RTD | no-RTD 无法复现 Juretic flow ordering | flow head 需要 residence 信息 |
 
 当前内部验证结论：
@@ -370,7 +370,7 @@ SCL proxy sensitivity 显示：
 
 补充图包括：
 
-- high-fidelity sensitivity。
+- reduced-chemistry sensitivity。
 - head weight sensitivity。
 - no-RTD ablation。
 - shielding sanity。
@@ -392,12 +392,12 @@ SCL proxy sensitivity 显示：
 4. dynamic radius distribution、shielding、threshold、energy budget 都有对应机制诊断。
 5. 文献检查没有用于训练，符合投稿叙事。
 6. SCL 已被降级为 correlation-only proxy，没有过度承诺绝对预测。
-7. high-fidelity chemistry 被定位为 sensitivity/correction，而不是全空间校准真值。
+7. reduced-chemistry sensitivity 被定位为 sensitivity/correction，而不是全空间校准真值。
 
 需要谨慎的部分：
 
 1. direct MLP observable MAE 与 LABP 接近，因此不能把 LABP 写成“预测精度显著优于直接 ML”。应写成“LABP 在保持可解释 latent decomposition 的同时达到相近预测精度”。
-2. high-fidelity v0 对 OH/H2O2 的 correction 很强，v2 observable MAE 变大，说明当前 high-fidelity correction 只能作为机制敏感性。
+2. reduced-chemistry v0 对 OH/H2O2 的 correction 很强，v2 observable MAE 变大，说明当前 reduced air-chemistry residual correction 只能作为机制敏感性。
 3. RSC 2025 correlation matrix distance 仍不小，只适合支持多指标不等价，不适合宣称强定量复现。
 4. 当前 virtual worlds 是 physically plausible prior ensemble，不是真实气泡群反演。不能写“recovered true bubble population”。
 5. energy budget 当前是 magnitude cap，不改变 state fractions；threshold gate 才是改变强状态组成的约束。
@@ -417,9 +417,9 @@ SCL proxy sensitivity 显示：
    - H2O2 head 中 recombination / consumption 项是否需要更明确的先验范围。
    - KI net oxidation head 是否需要弱化具体权重，只强调符号约束和敏感性。
 
-3. high-fidelity correction 应如何表述？
+3. reduced-chemistry correction 应如何表述？
    - 建议只写“mechanism-sensitive correction shifts optimum regions”。
-   - 不建议写“high-fidelity chemistry predicts true OH/H2O2 yields”。
+   - 不建议写“reduced air-chemistry predicts true OH/H2O2 yields”。
 
 4. RSC 2025 model-checking 是否足够？
    - 目前使用 ESI 的 setting-level SL/SCL 表和 Fig. 15 reported correlation matrix。
@@ -460,7 +460,7 @@ SCL proxy sensitivity 显示：
 
 1. 目前没有直接实验成像或本地实验标定，不能声称恢复真实气泡群。
 2. 文献声压、nuclei distribution、耦合效率、光学标定和脱气状态不完整，因此不主张无标定绝对预测。
-3. high-fidelity chemistry v0 是 reduced correction target，不是完整校准反应网络。
+3. reduced-chemistry sensitivity v0 是 reduced correction target，不是完整校准反应网络。
 4. SCL 只作为 correlation-only check，不做绝对强度预测。
 5. LABP 的训练世界是 physically plausible prior worlds，不是真实反应器的唯一 ground truth。
 6. 当前模型主要适用于 water/air/single-frequency 条件。

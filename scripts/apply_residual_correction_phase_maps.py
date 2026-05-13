@@ -188,7 +188,7 @@ def write_notes(path: Path, summary: pd.DataFrame, output_path: Path, figure_png
         "",
         summary.to_markdown(index=False),
         "",
-        "These corrected maps are mechanism-sensitivity maps from the reduced high-fidelity v0 residual model. They should not be treated as calibrated absolute yields.",
+        "These corrected maps are mechanism-sensitivity maps from the reduced air-chemistry v0 residual model. They should not be treated as calibrated absolute yields.",
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")

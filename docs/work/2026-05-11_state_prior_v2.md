@@ -63,4 +63,4 @@
 
 `state_prior_v2` 可以作为后续 low-fidelity dataset generation 的默认状态先验。它不会在宽参数 preview 中制造 `s4`，但会在 targeted high-temperature region 中产生少量可解释的 over-hot edge states。
 
-这个选择仍是 low-fidelity 阶段的 provisional prior。等 high-fidelity chemistry 或 residual correction 可用后，应重新检查 `s4` 与净 OH/H2O2 消耗之间的对应关系。
+这个选择仍是 low-fidelity 阶段的 provisional prior。等 reduced-chemistry sensitivity 或 residual correction 可用后，应重新检查 `s4` 与净 OH/H2O2 消耗之间的对应关系。

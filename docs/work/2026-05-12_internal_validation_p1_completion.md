@@ -4,7 +4,7 @@
 
 - 新增 `scripts/analyze_free_states_ablation.py`，用 observable-only 的 5-component NMF 做 freely learned states 诊断。
 - 新增 `scripts/analyze_no_rtd_ablation.py`，用 Juretic Fig. 6 连续流 OH 数据做 no-RTD 消融。
-- 新增 `scripts/audit_no_hf_correction_ablation.py`，检查当前 v1 是否具备 high-fidelity correction 配对消融条件。
+- 新增 `scripts/audit_no_hf_correction_ablation.py`，检查当前 v1 是否具备 reduced-chemistry correction 配对消融条件。
 - 更新 `scripts/build_ablation_summary.py`，把 free states、no-RTD、no-HF 审计加入内部验证总证据表和 SI 表。
 - 更新 `list.md` 中“内部验证与消融”的剩余 P1 项。
 
@@ -44,19 +44,19 @@
 
 忽略 residence/flow 后，同一振幅下的连续流 OH 排序无法被区分。这支持在 OH/TA flow 检查中保留 RTD/residence proxy，但仍需声明它不是校准后的完整 RTD head。
 
-### No high-fidelity correction
+### No reduced-chemistry correction
 
 输出目录：`results/ablations/no_hf_correction/`
 
 关键结果：
 
-- high-fidelity correction artifact count：`0`。
+- reduced-chemistry correction artifact count：`0`。
 - 当前状态：`not_applicable_in_v1`。
 - `can_measure_oh_h2o2_optimum_shift = False`。
 
 解释：
 
-当前 v1 没有 high-fidelity chemistry residual correction，因此不能运行“去掉 high-fidelity correction 后 OH/H₂O₂ optimum 是否偏移”的配对消融。该项应写成 v1 限制和后续工作，而不是伪造为已完成的机制结果。
+当前 v1 没有 reduced-chemistry residual correction，因此不能运行“去掉 reduced-chemistry correction 后 OH/H₂O₂ optimum 是否偏移”的配对消融。该项应写成 v1 限制和后续工作，而不是伪造为已完成的机制结果。
 
 ## 生成文件
 
@@ -77,5 +77,5 @@
 ## 后续注意
 
 - `freely learned states` 当前是可识别性诊断，不是完整 state-conditioned free-latent model。论文中应避免写成“训练了一个完全自由状态的同构替代模型”。
-- `no_hf_correction` 不能作为支持 high-fidelity chemistry 必要性的证据，只能作为限制说明。
-- 如果之后实现 high-fidelity residual correction，需要重新打开 no-HF paired ablation。
+- `no_hf_correction` 不能作为支持 reduced-chemistry correction 必要性的证据，只能作为限制说明。
+- 如果之后实现 reduced-chemistry residual correction，需要重新打开 no-HF paired ablation。

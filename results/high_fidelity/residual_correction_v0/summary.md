@@ -4,7 +4,7 @@ The residual model learns clipped log-space corrections:
 
 `log10(q_high + eps) = log10(q_low + eps) + Delta_theta(x)`
 
-- Training/evaluation rows after filtering high-fidelity failures: 1082.
+- Training/evaluation rows after filtering reduced-chemistry failures: 1082.
 - Valid target rows: 1082.
 - Target clip range: [-80.0, 25.0].
 

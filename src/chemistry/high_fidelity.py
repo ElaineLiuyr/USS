@@ -1,9 +1,9 @@
-"""Reduced high-fidelity air chemistry correction model.
+"""Reduced air-chemistry sensitivity correction model.
 
 This module is intentionally explicit and conservative. It is not a validated
 combustion/sonochemistry mechanism. It provides a stiff reduced H2O/O2/N2/NOx
 post-processing solver that can be run on representative Keller-Miksis
-trajectories to create a first high-fidelity correction target and to expose
+trajectories to create a first reduced-chemistry correction target and to expose
 solver failures instead of hiding them.
 """
 

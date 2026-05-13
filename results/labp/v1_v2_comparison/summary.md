@@ -7,7 +7,7 @@
 ## Key Interpretation
 
 v2 increases the test observable log10 MAE from 0.533 to 2.699, while keeping state-fraction MAE low (0.00646) and radius-state MAE low (0.00184).
-This supports treating v2 as a high-fidelity residual-correction sensitivity/stress test rather than replacing v1 as the main predictive closure.
+This supports treating v2 as a reduced air-chemistry residual stress test rather than replacing v1 as the main predictive closure.
 
 ## Model-Level Test Metrics
 

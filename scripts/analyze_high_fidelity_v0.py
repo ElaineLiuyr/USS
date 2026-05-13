@@ -1,4 +1,4 @@
-"""Summarize high-fidelity v0 chemistry correction behavior."""
+"""Summarize reduced air-chemistry v0 sensitivity behavior."""
 
 from __future__ import annotations
 
@@ -90,9 +90,9 @@ def spearman(x: pd.Series, y: pd.Series) -> float:
 def write_markdown(path: Path, data: pd.DataFrame, summary: pd.DataFrame) -> None:
     overall = summary[(summary["summary_type"] == "overall") & (summary["label"] == "all")].iloc[0]
     lines = [
-        "# High-Fidelity v0 Mechanism Sensitivity",
+        "# Reduced Air-Chemistry v0 Mechanism Sensitivity",
         "",
-        "This analysis compares the reduced high-fidelity air chemistry targets against the low-fidelity thermal proxies on the representative point set. The high-fidelity v0 mechanism is a correction target generator, not a calibrated absolute yield model.",
+        "This analysis compares the reduced air-chemistry sensitivity targets against the low-fidelity thermal proxies on the representative point set. The reduced-chemistry v0 mechanism is a correction target generator, not a calibrated absolute yield model.",
         "",
         "## Overall",
         "",
@@ -104,7 +104,7 @@ def write_markdown(path: Path, data: pd.DataFrame, summary: pd.DataFrame) -> Non
         f"- Spearman low-vs-high OH: {overall['spearman_low_vs_high_OH']:.3f}.",
         f"- Spearman low-vs-high H2O2: {overall['spearman_low_vs_high_H2O2']:.3f}.",
         "",
-        "## By High-Fidelity Stratum",
+        "## By Reduced-Chemistry Stratum",
         "",
         summary[summary["summary_type"] == "stratum"].to_markdown(index=False),
         "",
@@ -115,7 +115,7 @@ def write_markdown(path: Path, data: pd.DataFrame, summary: pd.DataFrame) -> Non
         "## Interpretation",
         "",
         "- The reduced chemistry changes OH/H2O2 magnitudes by many orders of magnitude relative to the smooth low-fidelity proxies; this is expected for an uncalibrated stiff mechanism and motivates residual correction rather than direct replacement.",
-        "- High-temperature and over-hot strata produce the largest positive high-fidelity excursions, while many control/low-temperature points remain inactive.",
+        "- High-temperature and over-hot strata produce the largest positive reduced-chemistry excursions, while many control/low-temperature points remain inactive.",
         "- Solver failures are rare in this v0 run and are written to `data/single_bubble/high_fidelity_failures.csv`.",
         "- Do not use these values as absolute sonochemical yields. Use them as mechanism-sensitivity and residual-correction targets.",
         "",

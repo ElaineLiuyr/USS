@@ -1,4 +1,4 @@
-"""Train high-fidelity residual correction models."""
+"""Train reduced-chemistry residual correction models."""
 
 from __future__ import annotations
 
@@ -139,7 +139,7 @@ def write_summary(path: Path, metrics: pd.DataFrame, cfg: dict, rows: int, valid
         "",
         "`log10(q_high + eps) = log10(q_low + eps) + Delta_theta(x)`",
         "",
-        f"- Training/evaluation rows after filtering high-fidelity failures: {rows}.",
+        f"- Training/evaluation rows after filtering reduced-chemistry failures: {rows}.",
         f"- Valid target rows: {valid_rows}.",
         f"- Target clip range: [{cfg['training']['target_clip_min']}, {cfg['training']['target_clip_max']}].",
         "",

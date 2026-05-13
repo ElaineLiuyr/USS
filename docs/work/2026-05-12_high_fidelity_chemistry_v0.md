@@ -1,14 +1,14 @@
-# 2026-05-12 High-Fidelity Chemistry v0
+# 2026-05-12 Reduced Air-Chemistry Sensitivity v0
 
 ## 做了什么
 
-- 编写 high-fidelity chemistry 设计文档：`docs/high_fidelity_chemistry.md`。
+- 编写 reduced air-chemistry sensitivity 设计文档：`docs/high_fidelity_chemistry.md`。
 - 新增 reduced air chemistry solver：`src/chemistry/high_fidelity.py`。
 - 新增代表点采样配置：`configs/high_fidelity_points.yaml`。
 - 新增代表点采样脚本：`scripts/prepare_high_fidelity_points.py`。
-- 新增 high-fidelity 代表点运行脚本：`scripts/run_high_fidelity_points.py`。
-- 新增 high-vs-low 机制敏感性分析脚本：`scripts/analyze_high_fidelity_v0.py`。
-- 修正 `scripts/audit_no_hf_correction_ablation.py`，使 no-HF 审计检查 residual correction artifact，而不是任意 high-fidelity target 数据。
+- 新增 reduced-chemistry 代表点运行脚本：`scripts/run_high_fidelity_points.py`。
+- 新增 reduced-vs-low 机制敏感性分析脚本：`scripts/analyze_high_fidelity_v0.py`。
+- 修正 `scripts/audit_no_hf_correction_ablation.py`，使 no-HF 审计检查 residual correction artifact，而不是任意 reduced-chemistry target 数据。
 
 ## 结果
 
@@ -54,7 +54,7 @@ v0 reduced network 显式包含：
 运行结果：
 
 - rows: `1084`
-- high-fidelity failure: `2`
+- reduced-chemistry failure: `2`
 - failure fraction: `0.00185`
 - inactive chemistry-window fraction: `0.2435`
 - throughput: `32.8 rows/s` with 4 workers
@@ -78,7 +78,7 @@ v0 reduced network 显式包含：
 
 解释：
 
-reduced high-fidelity chemistry 与 low-fidelity smooth proxy 之间存在数量级差异，说明不能直接替换现有 low-fidelity outputs；下一步应该训练 residual correction model，并用 corrected phase maps 检查 OH/H2O2 optimum 是否偏移。
+reduced air-chemistry sensitivity 与 low-fidelity smooth proxy 之间存在数量级差异，说明不能直接替换现有 low-fidelity outputs；下一步应该训练 residual correction model，并用 corrected phase maps 检查 OH/H2O2 optimum 是否偏移。
 
 ## 后续
 

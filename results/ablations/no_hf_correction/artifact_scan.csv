@@ -1,4 +1,5 @@
 artifact_path
 configs/residual_correction_v0.yaml
 models/residual_correction/residual_correction_v0.joblib
+results/labp/v1_v2_comparison/residual_correction_shift_summary.csv
 src/models/residual_correction.py

@@ -14,7 +14,7 @@
   - 为什么最大 SL 不一定对应最大 H2O2/KI；
   - 为什么 SCL 作为 correlation-only diagnostic 更稳；
   - shielding、dynamic radius distribution、energy budget 和 threshold gate 的不同机制角色；
-  - high-fidelity residual correction 只作为 chemical-mechanism sensitivity；
+  - reduced-chemistry residual correction 只作为 chemical-mechanism sensitivity；
   - 文献检查是 model checking，不是无标定绝对验证。
 - Limitations 现在明确：
   - 声场是 idealized；

@@ -221,9 +221,9 @@ def build_claim_table(
             "status": "supports RTD/proxy flow head",
         },
         {
-            "claim": "High-fidelity residual correction can shift single-bubble optima",
+            "claim": "Reduced-chemistry residual correction can shift single-bubble optima",
             "evidence": (
-                f"HF artifact count {int(no_hf['high_fidelity_artifact_count'])}; status {no_hf['status']}. "
+                f"Residual-correction artifact count {int(no_hf['high_fidelity_artifact_count'])}; status {no_hf['status']}. "
                 f"Low-vs-corrected phase-map peaks changed in "
                 f"{no_hf_peak_lookup.loc['OH', 'changed_peak_location_fraction']:.3f} of frequency groups for OH "
                 f"and {no_hf_peak_lookup.loc['H2O2', 'changed_peak_location_fraction']:.3f} for H2O2; "
@@ -231,9 +231,9 @@ def build_claim_table(
                 f"{no_hf_peak_lookup.loc['OH', 'median_abs_peak_pressure_shift_MPa']:.3f}/"
                 f"{no_hf_peak_lookup.loc['H2O2', 'median_abs_peak_pressure_shift_MPa']:.3f} MPa."
             ),
-            "interpretation": "Reduced high-fidelity v0 corrections affect optimum regions, but this remains mechanism sensitivity rather than calibrated yield prediction.",
+            "interpretation": "Reduced air-chemistry v0 corrections affect optimum regions, but this remains mechanism sensitivity rather than calibrated yield prediction.",
             "source": "results/ablations/no_hf_correction",
-            "status": "supports high-fidelity correction work package",
+            "status": "supports reduced-chemistry sensitivity work package",
         },
         {
             "claim": "Current evidence is simulation-trained and literature-checked, not a true-population recovery",
@@ -258,7 +258,7 @@ def render_summary_markdown(
             "# Internal Validation and Ablation Evidence Summary",
             "",
             "This file consolidates the internal validation evidence used to support the LABP mechanism claims. It is generated from the existing Figure 6 v3 summary table, paired mechanism ablations, energy/threshold diagnostics, and observable-head sensitivity outputs.",
-            "It also includes P1 interpretability/applicability diagnostics for freely learned states, no-RTD flow OH, and high-fidelity correction status.",
+            "It also includes P1 interpretability/applicability diagnostics for freely learned states, no-RTD flow OH, and reduced-chemistry correction status.",
             "",
             "## Claim-Evidence Table",
             "",

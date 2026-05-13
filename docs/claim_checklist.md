@@ -10,7 +10,7 @@ Latest audit: `docs/submission_claim_audit.md`.
 - Literature data are not used for training or model selection.
 - SCL is treated as an external correlation-only diagnostic in the first manuscript.
 - `n_theta` is an interpretable latent closure, not a uniquely recovered true bubble population.
-- The current chemistry layer is low-fidelity unless explicitly described as future high-fidelity correction.
+- The current chemistry layer is low-fidelity unless explicitly described as reduced-chemistry sensitivity or residual correction.
 
 ## Phrases to Avoid
 
@@ -18,7 +18,7 @@ Latest audit: `docs/submission_claim_audit.md`.
 - "The model recovers the true bubble population."
 - "The model predicts absolute sonochemical yields without calibration."
 - "SCL is quantitatively predicted."
-- "The high-fidelity chemistry network was used" unless that module is implemented and evaluated.
+- "The chemistry module validates OH/H2O2 yields" or any phrase implying calibrated detailed chemistry.
 
 ## Preferred Phrases
 
@@ -37,7 +37,7 @@ Latest audit: `docs/submission_claim_audit.md`.
 | Single scalar ablation | complete | A single scalar activity head loses multi-observable structure in the simulated prior-world test |
 | Shielding and fixed distribution | complete | These modules affect high-pressure response and radius-frequency response |
 | Literature checks | Kanthale, RSC 2025 and Juretic v1 complete | External checks support trend/correlation/order plausibility, not absolute prediction |
-| High-fidelity chemistry | pending | Future work or planned correction, not a completed result |
+| Reduced-chemistry sensitivity | completed as stress test | Use only as mechanism-sensitivity evidence; do not present as calibrated absolute chemistry |
 
 ## Pre-submission Checks
 

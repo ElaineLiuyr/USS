@@ -76,7 +76,7 @@
 * DOI/页码/图表编号核验；
 * Keller-Miksis solver 实现；
 * low-fidelity chemistry 实现；
-* high-fidelity chemistry 方案细化；
+* reduced-chemistry sensitivity 方案细化；
 * 任何模型训练。
 
 原因：这些任务需要进一步核验文献原文或开始代码实现，不能和初始化任务混在一起。
@@ -87,4 +87,3 @@
 
 1. 提取并核验 Kanthale、RSC 2025、Juretic 三组文献数据；
 2. 开始实现 `src/single_bubble/km_solver.*` 和对应 sanity check。
-

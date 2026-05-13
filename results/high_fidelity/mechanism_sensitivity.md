@@ -1,6 +1,6 @@
-# High-Fidelity v0 Mechanism Sensitivity
+# Reduced Air-Chemistry v0 Mechanism Sensitivity
 
-This analysis compares the reduced high-fidelity air chemistry targets against the low-fidelity thermal proxies on the representative point set. The high-fidelity v0 mechanism is a correction target generator, not a calibrated absolute yield model.
+This analysis compares the reduced air-chemistry sensitivity targets against the low-fidelity thermal proxies on the representative point set. The reduced-chemistry v0 mechanism is a correction target generator, not a calibrated absolute yield model.
 
 ## Overall
 
@@ -12,7 +12,7 @@ This analysis compares the reduced high-fidelity air chemistry targets against t
 - Spearman low-vs-high OH: 0.565.
 - Spearman low-vs-high H2O2: 0.566.
 
-## By High-Fidelity Stratum
+## By Reduced-Chemistry Stratum
 
 | summary_type   | label                         |   count |   hf_failures |   hf_failure_fraction |   inactive_fraction |   median_Tmax_K |   median_hf_Tmax_window_K |   median_delta_log10_OH |   p10_delta_log10_OH |   p90_delta_log10_OH |   median_delta_log10_H2O2 |   p10_delta_log10_H2O2 |   p90_delta_log10_H2O2 |   spearman_low_vs_high_OH |   spearman_low_vs_high_H2O2 |   median_log10_NOx_high |
 |:---------------|:------------------------------|--------:|--------------:|----------------------:|--------------------:|----------------:|--------------------------:|------------------------:|---------------------:|---------------------:|--------------------------:|-----------------------:|-----------------------:|--------------------------:|----------------------------:|------------------------:|
@@ -38,6 +38,6 @@ This analysis compares the reduced high-fidelity air chemistry targets against t
 ## Interpretation
 
 - The reduced chemistry changes OH/H2O2 magnitudes by many orders of magnitude relative to the smooth low-fidelity proxies; this is expected for an uncalibrated stiff mechanism and motivates residual correction rather than direct replacement.
-- High-temperature and over-hot strata produce the largest positive high-fidelity excursions, while many control/low-temperature points remain inactive.
+- High-temperature and over-hot strata produce the largest positive reduced-chemistry excursions, while many control/low-temperature points remain inactive.
 - Solver failures are rare in this v0 run and are written to `data/single_bubble/high_fidelity_failures.csv`.
 - Do not use these values as absolute sonochemical yields. Use them as mechanism-sensitivity and residual-correction targets.

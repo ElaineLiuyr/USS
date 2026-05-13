@@ -1,2 +1,2 @@
 status,high_fidelity_artifact_count,can_measure_oh_h2o2_optimum_shift,conclusion
-ready_for_paired_ablation,3,True,Residual-correction artifacts were found; a paired low-vs-corrected optimum-shift ablation should be run.
+ready_for_paired_ablation,4,True,Residual-correction artifacts were found; a paired low-vs-corrected optimum-shift ablation should be run.

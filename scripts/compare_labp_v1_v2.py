@@ -401,7 +401,7 @@ def write_summary(
             f"({v2['state_fraction_mae_mean']:.5f}) and radius-state MAE low "
             f"({v2['radius_state_fraction_mae_mean']:.5f})."
         ),
-        "This supports treating v2 as a high-fidelity residual-correction sensitivity/stress test rather than replacing v1 as the main predictive closure.",
+        "This supports treating v2 as a reduced air-chemistry residual stress test rather than replacing v1 as the main predictive closure.",
         "",
         "## Model-Level Test Metrics",
         "",

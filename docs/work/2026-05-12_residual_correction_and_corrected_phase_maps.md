@@ -12,8 +12,8 @@ log10(q_high + eps) = log10(q_low + eps) + Delta_theta(x)
 ```
 
 - 新增 corrected phase-map 应用脚本：`scripts/apply_residual_correction_phase_maps.py`。
-- 新增 no-HF correction phase-map peak shift 分析：`scripts/analyze_no_hf_correction_phase_map_shift.py`。
-- 更新内部验证总证据表，使 high-fidelity correction 项从“不可运行审计”变为 phase-map 层面的配对检查。
+- 新增 no reduced-chemistry correction phase-map peak shift 分析：`scripts/analyze_no_hf_correction_phase_map_shift.py`。
+- 更新内部验证总证据表，使 reduced-chemistry correction 项从“不可运行审计”变为 phase-map 层面的配对检查。
 
 ## 结果
 
@@ -27,7 +27,7 @@ log10(q_high + eps) = log10(q_low + eps) + Delta_theta(x)
 
 训练数据：
 
-- high-fidelity v0 rows after filtering failures: `1082`
+- reduced-chemistry v0 rows after filtering failures: `1082`
 - target clip range: `[-80, 25]`
 
 主目标 test 指标：
@@ -57,7 +57,7 @@ OH residual model 已有可用的机制敏感性预测能力；H2O2 residual mod
 - median predicted Δlog10 H2O2: `-78.05`
 - state changed fraction after replacing OH/H2O2 proxies: `0.03`
 
-### No-HF correction phase-map peak shift
+### No reduced-chemistry correction phase-map peak shift
 
 输出：
 
@@ -73,10 +73,10 @@ OH residual model 已有可用的机制敏感性预测能力；H2O2 residual mod
 
 解释：
 
-reduced high-fidelity v0 residual correction can shift the single-bubble optimum region. This supports keeping high-fidelity correction as a mechanism-sensitivity module, but the corrected maps should not be presented as calibrated absolute yield predictions.
+reduced air-chemistry v0 residual correction can shift the single-bubble optimum region. This supports keeping reduced-chemistry correction as a mechanism-sensitivity module, but the corrected maps should not be presented as calibrated absolute yield predictions.
 
 ## 注意事项
 
-- 当前 target clipping 是必要的，因为 high-fidelity v0 与 smooth low-fidelity proxy 的差异跨越极大数量级。
+- 当前 target clipping 是必要的，因为 reduced-chemistry v0 与 smooth low-fidelity proxy 的差异跨越极大数量级。
 - Corrected phase maps 是 sensitivity visualization。
-- 如果要写进主文，应使用谨慎表述：“correction can shift predicted optimum regions”，而不是“high-fidelity model predicts true optimum”。
+- 如果要写进主文，应使用谨慎表述：“correction can shift predicted optimum regions”，而不是“reduced-chemistry model predicts true optimum”。

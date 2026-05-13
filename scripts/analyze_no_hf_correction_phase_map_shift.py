@@ -116,8 +116,8 @@ def write_summary(path: Path, peaks: pd.DataFrame, summary: pd.DataFrame) -> Non
         "",
         "## Interpretation",
         "",
-        "- A changed peak location indicates that high-fidelity residual correction can alter the predicted optimum region.",
-        "- This diagnostic is still based on reduced high-fidelity v0 targets and should be reported as mechanism sensitivity rather than calibrated optimum prediction.",
+        "- A changed peak location indicates that reduced-chemistry residual correction can alter the predicted optimum region.",
+        "- This diagnostic is still based on reduced air-chemistry v0 targets and should be reported as mechanism sensitivity rather than calibrated optimum prediction.",
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")

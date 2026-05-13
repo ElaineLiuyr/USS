@@ -1,4 +1,4 @@
-"""Select representative single-bubble points for high-fidelity chemistry."""
+"""Select representative single-bubble points for reduced-chemistry sensitivity."""
 
 from __future__ import annotations
 

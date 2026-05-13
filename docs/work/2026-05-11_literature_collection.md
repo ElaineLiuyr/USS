@@ -10,7 +10,7 @@
 * Kanthale 2008 SL/H₂O₂；
 * Juretic 2015 batch/flow OH；
 * Zhu 2025 CatBoost / dimensionless baseline；
-* Kalmár 2022 high-fidelity chemistry；
+* Kalmár 2022 chemistry mechanism sensitivity；
 * Yasui 2021/2008 bubble state and active radius；
 * Merouani / Dehane active bubble number density；
 * cluster cavitation chemical activity。
@@ -58,4 +58,3 @@
 2. 下载后把文件放入 `docs/references/pdfs/`；
 3. 更新 `literature_manifest.csv` 的 `pdf_status` 和 `local_pdf`；
 4. 下一步开始提取三组外部验证数据表。
-

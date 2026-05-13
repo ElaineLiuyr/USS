@@ -1,4 +1,4 @@
-"""Audit whether a no-high-fidelity-correction ablation can be run in v1."""
+"""Audit whether a no-reduced-chemistry-correction ablation can be run in v1."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def main() -> None:
     conclusion = (
         "Residual-correction artifacts were found; a paired low-vs-corrected optimum-shift ablation should be run."
         if has_hf_correction
-        else "No trained high-fidelity residual-correction model exists in v1. High-fidelity target data may exist, but a no-HF correction ablation requires a paired corrected surrogate/phase map."
+        else "No trained reduced-chemistry residual-correction model exists in v1. Reduced-chemistry target data may exist, but a no-HF correction ablation requires a paired corrected surrogate/phase map."
     )
     rows = [
         {
@@ -63,9 +63,9 @@ def find_hf_artifacts() -> list[str]:
 
 
 def write_summary(path: Path, row: pd.Series, artifacts: list[str]) -> None:
-    artifact_text = "\n".join(f"- `{artifact}`" for artifact in artifacts) if artifacts else "No paired high-fidelity correction artifacts found."
+    artifact_text = "\n".join(f"- `{artifact}`" for artifact in artifacts) if artifacts else "No paired reduced-chemistry correction artifacts found."
     lines = [
-        "# No High-Fidelity Correction Ablation Audit",
+        "# No Reduced-Chemistry Correction Ablation Audit",
         "",
         "This audit checks whether the planned no-HF-correction ablation can be run with the current v1 artifacts.",
         "",
@@ -80,8 +80,8 @@ def write_summary(path: Path, row: pd.Series, artifacts: list[str]) -> None:
         "## Interpretation",
         "",
         "- The current v1 internal validation chain is based on the low-fidelity Keller-Miksis/thermal-proxy dataset and the trained surrogate.",
-        "- Because no trained high-fidelity chemistry residual correction has been implemented yet, OH/H2O2 optimum shift from removing that correction cannot be measured as a paired ablation.",
-        "- This item should be reported as a v1 limitation or moved to the high-fidelity chemistry work package before manuscript claims are made about high-fidelity correction effects.",
+        "- Because no trained reduced-chemistry residual correction has been implemented yet, OH/H2O2 optimum shift from removing that correction cannot be measured as a paired ablation.",
+        "- This item should be reported as a v1 limitation or moved to the reduced-chemistry sensitivity work package before manuscript claims are made about residual-correction effects.",
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")

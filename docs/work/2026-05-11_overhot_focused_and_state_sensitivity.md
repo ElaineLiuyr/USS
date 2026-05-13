@@ -104,7 +104,7 @@ Dominant state 分布：
 2. `s4` 未出现已经不再是纯采样问题；当前 `pi_phys` 对 over-hot consuming 的定义过于保守。
 3. 不建议直接用降低温度阈值来制造 `s4` dominant，因为 gate sensitivity 显示只调温度中心/宽度仍不能解决 dominance。
 4. 更合理的下一步是重构 `s4` score：让高温 gate、red/consume proxy、OH/H2O2 净产率下降共同定义 over-hot，而不是主要依赖当前弱 red proxy。
-5. 在 high-fidelity chemistry 前，`s4` 可以先作为 soft edge state 使用，不强制要求大量 dominant 样本。
+5. 在 reduced-chemistry sensitivity 前，`s4` 可以先作为 soft edge state 使用，不强制要求大量 dominant 样本。
 
 ## 下一步建议
 

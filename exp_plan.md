@@ -403,7 +403,7 @@ low-fidelity chemistry 的任务：
 \mathrm{HO_2}, \mathrm{H_2O_2}, \mathrm{N_2}, \mathrm{NO_x}
 \]
 
-high-fidelity chemistry 的角色：
+reduced-chemistry sensitivity 的角色：
 
 * 校正 low-fidelity proxy 的关键区域；
 * 判断 OH/H₂O₂ 最优区和 over-hot consuming 区是否稳定；
@@ -412,7 +412,7 @@ high-fidelity chemistry 的角色：
 
 推荐写法：
 
-> High-fidelity chemistry is used to correct the low-fidelity sonochemical proxy in chemically sensitive regimes and to quantify mechanism-induced uncertainty.
+> Reduced-chemistry sensitivity is used to correct the low-fidelity sonochemical proxy in chemically sensitive regimes and to quantify mechanism-induced uncertainty.
 
 ### 8.4 Multi-fidelity residual correction
 
@@ -894,7 +894,7 @@ SCL 不进入主训练目标。
 | 模块 | 规模 | 用途 |
 |---|---:|---|
 | Keller-Miksis + thermal/Arrhenius proxy | 10^5 级 | 大范围相图 |
-| high-fidelity air chemistry | 10^3-10^4 | 关键区域校正 |
+| reduced air-chemistry sensitivity | 10^3-10^4 | 关键区域校正 |
 | residual correction 推断 | 10^4-10^5 | 扩展高保真校正 |
 | solver failure / unstable cases | 全部记录 | 标记不可行或极端区 |
 
@@ -977,7 +977,7 @@ LABP 学的是：
 * solver-failure classification accuracy；
 * OOD frequency / pressure performance。
 
-### Stage 2：训练 high-fidelity residual correction
+### Stage 2：训练 reduced-chemistry residual correction
 
 目标：
 
@@ -1068,7 +1068,7 @@ p(Y_m|\xi)
 验证：
 
 * S_\phi 是否复现 KM + chemistry solver；
-* low-fidelity vs high-fidelity correction 差异；
+* low-fidelity vs reduced-chemistry correction 差异；
 * 关键状态边界是否稳定；
 * solver failure 是否集中在合理的极端塌陷区。
 
@@ -1269,7 +1269,7 @@ Zhu 2025 dimensionless / CatBoost 工作不作为主要外部验证集，而作�
 | no latent states | 证明 state-resolved closure 必要 |
 | no energy constraint | 检查高功率下是否无物理增长 |
 | no shielding / attenuation | 检查 plateau 或趋势反转是否丢失 |
-| no high-fidelity correction | 检查 OH/H₂O₂ 最优区是否偏移 |
+| no reduced-chemistry correction | 检查 OH/H₂O₂ 最优区是否偏移 |
 | freely learned states | 证明 physics-defined state prior 提升可解释性和泛化 |
 | single scalar activity head | 证明多个 observable 不能被一个 activity scalar 统一解释 |
 | no RTD for flow OH | 证明 Juretic flow 数据需要 residence-time treatment |
@@ -1483,7 +1483,7 @@ n_\theta(R_0,s)
 
 * Keller-Miksis；
 * low-fidelity proxy；
-* high-fidelity correction；
+* reduced-chemistry correction；
 * q_\phi 输出；
 * solver failure 记录；
 * surrogate 训练。
@@ -1573,7 +1573,7 @@ n_\theta(R_0,s)
 * 绝对预测需要声压、nuclei distribution、光学标定和化学标定；
 * 当前版本主要针对水/空气/单频超声；
 * SCL 定量预测仍受 luminol chemistry 和图像采集不确定性影响；
-* high-fidelity chemistry 只用于代表区域校正，不能覆盖全部参数空间。
+* reduced-chemistry sensitivity 只用于代表区域校正，不能覆盖全部参数空间。
 
 ### Section 11 Conclusions
 
@@ -1659,7 +1659,7 @@ Contribution 3：
 应对：
 
 * low-fidelity proxy 用于大范围结构相图；
-* high-fidelity chemistry 用于关键区域校正；
+* reduced-chemistry sensitivity 用于关键区域校正；
 * residual correction 量化机制诱导不确定性；
 * 报告哪些结论对化学机制敏感，哪些结论稳健。
 
@@ -1740,7 +1740,7 @@ SCL 只作为：
 按优先级执行：
 
 1. 完成 Keller-Miksis + low-fidelity chemistry 单泡相图；
-2. 选 10^3-10^4 代表点做 high-fidelity chemistry correction；
+2. 选 10^3-10^4 代表点做 reduced-chemistry sensitivity correction；
 3. 训练 single-bubble surrogate S_\phi；
 4. 用单泡相图定义 s0-s4 physics-defined states；
 5. 构造 population-prior worlds，而不是单一 virtual reactor；

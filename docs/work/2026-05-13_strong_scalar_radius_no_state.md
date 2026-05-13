@@ -41,9 +41,9 @@
 
 ## 下一步
 
-按 Major Revision 顺序，下一项是 high-fidelity chemistry 表述修正：
+按 Major Revision 顺序，下一项是 reduced-chemistry 表述修正：
 
 1. 加入 residual correction 性能；
 2. 明确适用范围；
 3. 讨论 large log-shift / near-zero yield 区域；
-4. 避免把 high-fidelity correction 写成 OH/H2O2 head validation。
+4. 避免把 reduced-chemistry correction 写成 OH/H2O2 head validation。

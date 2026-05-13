@@ -82,7 +82,7 @@
 | `s2_radical_producing` | 54 |
 | `s4_over_hot_consuming` | 0 |
 
-当前 preview 参数范围和 `pi_phys` 判据下没有出现 `s4` 主导样本。后续若需要覆盖 over-hot consuming 区，应在 stress/edge sampling 中进一步增加极端塌陷代表点，或在 high-fidelity chemistry 代表点阶段专门加密。
+当前 preview 参数范围和 `pi_phys` 判据下没有出现 `s4` 主导样本。后续若需要覆盖 over-hot consuming 区，应在 stress/edge sampling 中进一步增加极端塌陷代表点，或在 reduced-chemistry sensitivity 代表点阶段专门加密。
 
 ## Failure 记录
 

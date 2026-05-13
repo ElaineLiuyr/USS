@@ -1,4 +1,4 @@
-"""Run reduced high-fidelity chemistry on representative single-bubble points."""
+"""Run reduced air-chemistry sensitivity on representative single-bubble points."""
 
 from __future__ import annotations
 

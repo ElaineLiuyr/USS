@@ -64,4 +64,4 @@ Paired observable shift `log10(v2)-log10(v1)`:
 
 ## 结论
 
-v2 的 latent prediction 质量仍然稳定，但 corrected residual model 显著扩大 OH/KI 的目标动态范围，并把 OH/H2O2/KI 整体向低数量级移动。因此 v2 不应替代 v1/radius closure 作为主预测模型；更合适的定位是 high-fidelity residual-correction sensitivity / stress test，用来说明化学机制不确定性会显著影响净氧化 observables。
+v2 的 latent prediction 质量仍然稳定，但 corrected residual model 显著扩大 OH/KI 的目标动态范围，并把 OH/H2O2/KI 整体向低数量级移动。因此 v2 不应替代 v1/radius closure 作为主预测模型；更合适的定位是 reduced air-chemistry residual stress test，用来说明化学机制不确定性会显著影响净氧化 observables。
