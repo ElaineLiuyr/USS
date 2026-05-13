@@ -24,4 +24,4 @@ The bibliography is read from `../../docs/references/references.bib`.
 
 ## Current Scope
 
-The current LaTeX draft contains the submission-style front matter, full Introduction, Methods skeleton, key Results skeleton, figure placeholders, limitations, conclusions and declaration sections. It is a formatting scaffold, not yet the final submission manuscript.
+The current LaTeX draft contains the submission-style front matter, full Introduction, expanded Methods, expanded Results, figure placeholders, limitations, conclusions and declaration sections. It is a working manuscript draft, not yet the final submission manuscript.

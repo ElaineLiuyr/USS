@@ -231,13 +231,13 @@
 |---|---|---|---|---|
 | [x] | P0 | Abstract | 写清 LABP 不是 direct ML | `manuscript/labp_manuscript_draft_v0.md` 已改为投稿版 Abstract；238 words，Highlights 为 5 条短句 |
 | [x] | P0 | Introduction | 写多指标不等价和文献动机 | 已重写为投稿版；明确多指标不等价、active-bubble 既有基础、direct ML 边界和 LABP 贡献 |
-| [~] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 主文 Methods 已重写为投稿式结构；需同步 high-fidelity residual correction 作为 sensitivity/stress-test 层 |
-| [~] | P0 | Section 3 | 写 physics-defined latent states | 主文保留 `pi_phys` 关键公式；state-score 细节已移入 `manuscript/supplementary_information_draft_v0.md` |
-| [~] | P0 | Section 4 | 写 LABP closure | 主文已保留 `n_theta/pi_theta/loss` 关键公式；实现细节已移入补充材料草稿 |
-| [~] | P0 | Section 5 | 写 observable heads | 主文保留通用 head 和 SL/OH 示例；H₂O₂/KI 细节已移入补充材料草稿 |
-| [~] | P0 | Section 6 | 写 training on prior worlds | 初稿已明确 reduced-order closure，不是真实反演；待补训练细节 |
+| [x] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 已迁入 `manuscript/elsarticle/labp_manuscript.tex`；包含 low-fidelity proxies、surrogate 和 high-fidelity residual correction sensitivity 表述 |
+| [x] | P0 | Section 3 | 写 physics-defined latent states | 已迁入 LaTeX Methods；主文保留 `pi_phys` 关键公式，state-score 细节放在 SI |
+| [x] | P0 | Section 4 | 写 LABP closure | 已迁入 LaTeX Methods；包含 population-prior worlds、threshold、smoothness、`n_theta/pi_theta` 和 radius-binned closure |
+| [x] | P0 | Section 5 | 写 observable heads | 已迁入 LaTeX Methods；包含通用 head、SL/OH 示例、H₂O₂/KI/SCL 边界 |
+| [x] | P0 | Section 6 | 写 training on prior worlds | 已迁入 LaTeX Methods；包含训练 loss、baselines、mechanism ablations 和 evaluation metrics |
 | [x] | P0 | Section 7 | 写 internal validation and ablation | 已在 `manuscript/labp_manuscript_draft_v0.md` 扩写完整结果段，覆盖 LABP/direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold |
-| [~] | P0 | Section 8 | 写 external model checking | 初稿已挂接 Kanthale/RSC/Juretic 指标；待补最终表述 |
+| [x] | P0 | Section 8 | 写 external model checking | 已迁入 LaTeX Results；包含 Kanthale、RSC 2025、Juretic 的核心指标和 no-fitting 规则 |
 | [~] | P0 | Section 9 | 写 mechanistic interpretation | 初稿已写 SL/H₂O₂/SCL/LABP interpretation；待扩写 |
 | [~] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 初稿已列出限制；待精炼为投稿版 |
 | [~] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已建立 `manuscript/figure_captions_v0.md` 和 `manuscript/supplementary_information_draft_v0.md`；internal validation/sensitivity tables 已整理到 `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` |
