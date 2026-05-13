@@ -37,7 +37,7 @@ Direct predictors, a representative single-bubble baseline, a radius-only no-sta
 File: `figures/draft/Fig6_internal_validation_submission.png`
 
 **Figure 7. External literature model checks.**
-The simulation-trained LABP closure is checked against three independent literature settings. Kanthale 2008 is used for normalized SL and H2O2 trends after an explicit reported-power to virtual-pressure mapping and nearest-frequency/nearest-pressure selection; one-point calibration is retained only as a raw-scale diagnostic. Juretic 2015 is used for OH/TA batch-flow and residence-proxy orderings. RSC 2025 is used as a summary-statistic comparison against reported Fig. 15 multi-observable correlations involving SL, SCL, KI/I3-, ROS and H2O2; all predefined SCL correlation proxies are reported in sensitivity tables. The comparisons use normalized trends, Spearman correlations, ordering checks and correlation-matrix distance because the literature data do not provide sufficient local pressure, nuclei, optical or chemical calibration information for uncalibrated absolute-yield prediction.
+The simulation-trained LABP closure is checked against three independent literature settings. Kanthale 2008 is used for normalized SL and H2O2 trends after an explicit reported-power to virtual-pressure mapping and nearest-frequency/nearest-pressure selection; one-point calibration is retained only as a raw-scale diagnostic, and a separate pressure-mapping sensitivity is reported in the Supplementary Information. Juretic 2015 is used for OH/TA batch-flow and residence-proxy orderings. RSC 2025 is used as a summary-statistic comparison against reported Fig. 15 multi-observable correlations involving SL, SCL, KI/I3-, ROS and H2O2; all predefined SCL correlation proxies are reported in sensitivity tables. The comparisons use normalized trends, Spearman correlations, ordering checks and correlation-matrix distance because the literature data do not provide sufficient local pressure, nuclei, optical or chemical calibration information for uncalibrated absolute-yield prediction.
 
 File: `figures/draft/Fig7_external_literature_checks_v1.png`
 
@@ -102,3 +102,8 @@ File: `figures/draft/threshold_constraint_diagnostic_v1.png`
 The formal 100000-row low-fidelity dataset is summarized by radius, pressure, frequency, dominant physical state and solver status. The run produced 170 solver failures, which are retained as metadata and later used for the failure-risk diagnostic instead of being silently discarded.
 
 File: `figures/draft/dataset_v1_100k_coverage.png`
+
+**Figure S13. Kanthale pressure-mapping sensitivity.**
+The normalized Kanthale SL/H2O2 model check is repeated under 28 reported-power to virtual-pressure mapping scenarios. Scenarios vary linear versus square-root power transforms, pressure endpoint perturbations and nearest versus log-frequency-interpolated virtual-world matching. SL rank metrics remain comparatively stable, whereas H2O2 is more sensitive to square-root/high-pressure mappings. This figure supports using Kanthale as a normalized trend model check but not as calibrated evidence for a unique pressure-power mapping.
+
+File: `figures/draft/kanthale_mapping_sensitivity_v1.png`

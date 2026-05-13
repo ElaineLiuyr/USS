@@ -704,6 +704,21 @@ a_m =
 
 In implementation, this scale is computed separately for each observable-frequency series from the first finite positive experimental/model pair in ascending digitized power order. It is used only to inspect raw-scale behavior and nuisance-band inclusion. The primary reported Kanthale comparison uses global and within-frequency normalized trends. The complete mapping and one-point calibration tables are stored in `results/literature/external_mapping_audit/` and `manuscript/supplementary_tables/external_check_mapping_audit_v1.*`.
 
+#### S8.1.1 Kanthale Pressure-Mapping Sensitivity
+
+Because the Kanthale study reports acoustic power rather than local pressure amplitude, a sensitivity diagnostic varies the idealized `W -> P_a` mapping used in the model check. The scenario set includes:
+
+- power transform: linear and square-root in normalized reported power;
+- pressure endpoints: baseline `0.12--0.80 MPa` plus low/high/compressed/expanded endpoint perturbations spanning `0.10--0.90 MPa`;
+- frequency matching: nearest simulated frequency and log-frequency interpolation of log10 virtual-world medians;
+- pressure selection after mapping: nearest virtual pressure-grid point.
+
+The diagnostic contains 28 scenarios. The baseline `linear_baseline_nearest` case reproduces the main-text metrics: SL global Spearman `0.963`, H2O2 global Spearman `0.898`, SL within-frequency Spearman mean `0.952` and H2O2 within-frequency Spearman mean `0.938`.
+
+Across all scenarios, SL remains rank-stable: global Spearman ranges from `0.788` to `0.963`, and mean within-frequency Spearman ranges from `0.816` to `0.952`. H2O2 is more sensitive to the pressure mapping: global Spearman ranges from `0.589` to `0.916`, and mean within-frequency Spearman ranges from `0.646` to `0.938`. The weakest H2O2 cases occur for square-root transforms with high upper-pressure endpoints. Frequency interpolation versus nearest-frequency matching has a smaller effect than the power-pressure transform and endpoint choices.
+
+This diagnostic supports using Kanthale as a broad normalized trend model check, especially for SL ranking, while explicitly limiting any claim about calibrated pressure-power mapping, absolute yields or peak-power prediction. The full sensitivity outputs are stored in `results/literature/kanthale_mapping_sensitivity/`, with compact tables in `manuscript/supplementary_tables/kanthale_mapping_sensitivity_v1.*` and the supplementary figure `figures/draft/kanthale_mapping_sensitivity_v1.png`.
+
 ### S8.2 RSC 2025 Summary-Statistic Correlation Check
 
 The RSC 2025 check uses manually transcribed reported Pearson and Spearman correlations from Fig. 15. It is therefore a summary-statistic correlation check, not a setting-level validation of the 114 experimental settings. The model-side variables are log10 virtual-world observables for SL, KI/I3-, H2O2 and total ROS. SCL is represented only by predefined correlation proxies derived from the interfacial `s1` state and radius/state information; it is not a trained quantitative head.

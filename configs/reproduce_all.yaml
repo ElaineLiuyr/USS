@@ -153,6 +153,18 @@ steps:
       - manuscript/supplementary_tables/external_check_mapping_audit_v1.md
       - manuscript/supplementary_tables/external_check_mapping_audit_v1.csv
 
+  - id: kanthale_mapping_sensitivity
+    description: Regenerate Kanthale pressure-mapping sensitivity diagnostics.
+    script: scripts/run_kanthale_mapping_sensitivity.py
+    outputs:
+      - results/literature/kanthale_mapping_sensitivity/summary.md
+      - results/literature/kanthale_mapping_sensitivity/kanthale_mapping_sensitivity_metrics.csv
+      - results/literature/kanthale_mapping_sensitivity/kanthale_mapping_sensitivity_summary.csv
+      - results/literature/kanthale_mapping_sensitivity/kanthale_mapping_sensitivity_stability.csv
+      - results/literature/kanthale_mapping_sensitivity/kanthale_mapping_sensitivity_group_summary.csv
+      - manuscript/supplementary_tables/kanthale_mapping_sensitivity_v1.md
+      - figures/draft/kanthale_mapping_sensitivity_v1.png
+
   - id: ablation_summary_tables
     description: Regenerate claim-evidence and SI ablation summary tables.
     script: scripts/build_ablation_summary.py
