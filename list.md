@@ -255,7 +255,7 @@
 | [x] | P0 | 检查所有消融是否支撑主张 | `results/ablations/summary.md` | 已生成 claim-evidence 总表；覆盖 direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold/head sensitivity |
 | [x] | P0 | 复现实验全流程 | `configs/reproduce_all.yaml`；`scripts/reproduce_all.py`；`results/reproduce_all/` | artifact-mode 复现入口已通过；12 个快速复现步骤全部 ok，冻结重计算输入作为 prerequisites 检查 |
 | [ ] | P1 | 开源代码和数据准备 | GitHub/Zenodo 草稿 | 包含 license、README、数据说明 |
-| [ ] | P1 | Ultrasonics Sonochemistry 投稿格式检查 | submission checklist | 图表、摘要、亮点、声明、参考文献格式符合要求 |
+| [~] | P1 | Ultrasonics Sonochemistry 投稿格式检查 | `manuscript/elsarticle/labp_manuscript.tex`; `manuscript/elsarticle/labp_manuscript.pdf`; submission checklist | Elsevier `elsarticle` 草稿已可编译；作者信息、最终图表拆分、声明和期刊格式细节仍待检查 |
 
 ⸻
 

@@ -1,0 +1,235 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{lineno}
+
+\emergencystretch=2em
+
+\graphicspath{{../../figures/draft/}}
+
+\journal{Ultrasonics Sonochemistry}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{A physics-constrained latent active bubble population model for multi-observable sonochemical activity}
+
+\author[inst1]{Author Name}
+\ead{author.email@example.com}
+
+\affiliation[inst1]{
+  organization={Department or Institute},
+  addressline={Institution address},
+  city={City},
+  postcode={Postcode},
+  country={Country}
+}
+
+\begin{abstract}
+Sonochemical activity is commonly inferred from sonoluminescence, sono(chemi)luminescence, radical probes, hydrogen peroxide accumulation and iodide oxidation. These signals are often treated as related cavitation-activity indicators, but they need not represent the same bubble states or reaction locations. This work proposes a simulation-trained, physics-constrained latent active bubble population (LABP) closure for explaining why multiple sonochemical observables can be correlated in some regimes and non-equivalent in others. Keller--Miksis single-bubble simulations over frequency, pressure and ambient radius define soft physical activity states, including low-activity, interfacial-ROS, radical-producing, SL-active and over-hot consuming bubbles. Population-prior virtual reactors then combine idealized uniform, standing-wave and horn near-field acoustic representations with uncertain nuclei distributions, acoustic coupling, shielding, energy-budget and threshold constraints. The LABP model learns a radius- and state-resolved latent population and maps it to SL, OH/TA, H$_2$O$_2$ and KI/I$_3^-$ observable heads; SCL is retained as a correlation-only external diagnostic. On held-out virtual worlds, the radius-binned LABP closure achieves a mean observable log$_{10}$ MAE of 0.533 and a radius-state fraction MAE of 0.00149. A single-scalar activity ablation degrades the mean observable log$_{10}$ MAE to 1.381 and the correlation-structure distance to 0.938, while fixed-distribution, no-shielding, no-energy and threshold-gate ablations isolate distinct mechanistic roles. External checks against Kanthale, RSC 2025 and Juretic data use normalized trends, reported correlations and batch-flow/residence ordering without fitting literature measurements. The results support treating sonochemical dosimetry signals as state-dependent integrals over latent bubble subpopulations rather than as interchangeable readings of one universal activity scalar.
+\end{abstract}
+
+\begin{highlights}
+\item A latent bubble-population closure explains non-equivalent dosimetry signals.
+\item Bubble states are constrained by Keller--Miksis single-bubble phase maps.
+\item LABP predicts observables and radius-state distributions in simulated reactors.
+\item Ablations reject a single scalar cavitation-activity explanation.
+\item Literature checks use trends and correlations without fitting experimental data.
+\end{highlights}
+
+\begin{keyword}
+Acoustic cavitation \sep sonochemistry \sep latent bubble population \sep Keller--Miksis \sep sonoluminescence \sep dosimetry \sep reduced-order model
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\section{Introduction}
+\label{sec:introduction}
+
+Acoustic cavitation couples processes that occur on very different length and time scales: bubble growth and collapse, gas heating, radical formation, interfacial reaction, acoustic shielding, light emission and transport of oxidants into the liquid phase. Sonochemical activity is therefore commonly monitored through several experimental signals, including sonoluminescence (SL), sono(chemi)luminescence (SCL), terephthalic-acid OH dosimetry, H$_2$O$_2$ accumulation and KI/I$_3^-$ oxidation. These observables are experimentally convenient, but they are not equivalent measurements of one physical quantity. SL is weighted toward light-emitting hot collapses, SCL depends on luminol chemistry and interfacial reaction, OH/TA probes radicals that escape into the liquid, H$_2$O$_2$ reflects formation and recombination pathways, and KI/I$_3^-$ is a net oxidation outcome that can be affected by competing reducing species.
+
+This distinction matters when frequency, pressure, power density and reactor geometry are varied. A recent multi-dosimetry study by Zhu et al. examined SL, SCL, KI dosimetry, ROS and H$_2$O$_2$ over a broad range of ultrasound conditions and found correlation patterns that do not collapse onto a universal activity ranking \citep{zhu2025rscCorrelation}. In particular, signals associated with light emission, chemiluminescence and bulk oxidation can agree in some regimes but diverge in others. Such behavior is difficult to interpret if each observable is treated only as a direct function of operating parameters. It suggests a closure problem: the measured signal is a macroscopic integral over a hidden cavitation population, and different observables may emphasize different parts of that population.
+
+The idea that active bubble populations control macroscopic sonochemical response is well established. Kanthale et al. combined multibubble sonoluminescence, H$_2$O$_2$ production and bubble-dynamics arguments to interpret frequency and power effects \citep{kanthale2008frequencyPower}. Merouani and co-workers estimated active bubble numbers and active radius ranges in sonochemical reactors \citep{merouani2015activeBubbles,merouani2013activeBubbleSize}, and Dehane et al. proposed a number-density method for acoustic cavitation bubbles \citep{dehane2022numberDensity}. These studies make clear that a single-bubble response alone is insufficient for macroscopic prediction. However, active-bubble number or density is usually treated as a scalar or weakly resolved quantity, and it is not designed to explain why SL, SCL, OH, H$_2$O$_2$ and KI can have different correlation structures.
+
+Direct data-driven models provide a complementary route. Recent work has used dimensional inputs, physically derived dimensionless groups and tree-based machine learning to predict sonochemical outputs \citep{zhu2025catboostPi,zhu2025dimensionlessRegression}. These approaches are valuable baselines for interpolation and external prediction, but they map operating descriptors directly to observables. They do not introduce an explicit intermediate representation that can be interrogated as a bubble radius distribution, activity-state distribution or state-dependent observable decomposition. As a result, high predictive accuracy alone does not explain whether two dosimetry signals differ because of optics, chemistry, reaction location, radical escape, shielding or the underlying bubble population.
+
+The present work addresses this gap by treating the active bubble population as a latent but physically constrained closure variable. The intended contribution is not to claim the first use of active bubble populations, nor to recover the unique true bubble distribution in an experiment without imaging or acoustic calibration. Instead, the model asks whether a state-resolved latent population, constrained by single-bubble physics and reactor-level priors, can provide an interpretable bridge between single-bubble chemo-dynamics and multiple non-equivalent macroscopic observables.
+
+We propose a physics-constrained latent active bubble population (LABP) closure:
+\begin{equation}
+\begin{aligned}
+&\mathrm{operating\ conditions}
+\rightarrow
+\mathrm{acoustic\ field}
+\rightarrow
+\mathrm{single\mbox{-}bubble\ response}
+\\
+&\rightarrow
+\mathrm{latent\ bubble\ population}
+\rightarrow
+\mathrm{observables}.
+\end{aligned}
+\end{equation}
+Keller--Miksis single-bubble simulations define phase maps over frequency, pressure amplitude and ambient radius. These maps are used to construct soft physical activity states rather than arbitrary learned labels: low-activity, interfacial-ROS, radical-producing, SL-active and over-hot consuming bubbles. Idealized acoustic fields and nuisance-variable priors then generate simulated reactor worlds with uncertain nuclei distributions, acoustic coupling, shielding, energy-budget limits, threshold gating, spatial weighting and fragmentation/survival behavior. The LABP model is trained only on these simulated prior worlds. Literature data are withheld from training and are used only for external model checking through normalized trends, ordering tests and reported correlation matrices.
+
+The specific contributions are: (i) a multiscale simulation workflow linking idealized acoustic fields, Keller--Miksis single-bubble response maps, reduced high-fidelity chemistry correction and population-prior virtual reactors; (ii) a physics-defined state prior over five bubble activity classes, so that latent labels remain tied to collapse severity, interfacial flux, radical generation, light emission and over-hot consumption; (iii) a state- and radius-resolved LABP closure that predicts both macroscopic SL/OH/H$_2$O$_2$/KI responses and an interpretable radius-state latent decomposition; (iv) mechanism ablations showing that single-scalar activity, fixed radius distributions, no-shielding, no-energy and threshold-gated variants affect distinct aspects of the modeled response; and (v) external model checks against Kanthale, RSC 2025 and Juretic data without fitting literature measurements, with SCL retained as a correlation-only diagnostic.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Study design}
+\label{subsec:study-design}
+
+The model was developed as a simulation-trained reduced-order closure rather than as a literature-fitted regression model. Training data were generated from single-bubble simulations and simulated population-prior worlds. Literature measurements were reserved for external model checking after training. The workflow consists of idealized acoustic fields, single-bubble chemo-dynamics, physics-defined activity states, a latent active bubble population closure and observable-specific heads.
+
+\subsection{Acoustic fields and shielding}
+\label{subsec:acoustics}
+
+Three idealized acoustic-field representations were used: a uniform pressure field, a one-dimensional standing-wave field and a semi-empirical horn near-field. Cavitation shielding was represented with a path-integrated mean-field attenuation,
+\begin{equation}
+P_a^\mathrm{eff}(x_i)=P_a^0(x_i)\exp[-\lambda_u C_u(x_i)],
+\end{equation}
+where $\lambda_u$ is an attenuation-strength nuisance variable and $C_u(x_i)$ is a normalized cumulative density proxy along the path coordinate.
+
+\subsection{Single-bubble response and physical state priors}
+\label{subsec:single-bubble}
+
+Single-bubble dynamics were computed with a Keller--Miksis-type solver over ambient radius, pressure amplitude, frequency and material parameters. The formal low-fidelity dataset contains 100000 sampled cases, with 99830 valid rows and 170 solver failures retained as metadata. The single-bubble response vector is
+\begin{equation}
+q_\phi=S_\phi(R_0,P_a^\mathrm{eff},f,\mathbf m),
+\end{equation}
+where $S_\phi$ is the trained single-bubble surrogate. Five activity states were defined from $q_\phi$: low-activity/stable, interfacial ROS, radical-producing, SL-active and over-hot consuming bubbles. Their prior probabilities are softmax-normalized physical scores,
+\begin{equation}
+\pi_s^\mathrm{phys}(q_\phi)
+=
+\frac{\exp[z_s(q_\phi)/\tau_s]}
+{\sum_{s'}\exp[z_{s'}(q_\phi)/\tau_s]}.
+\end{equation}
+
+\subsection{LABP closure}
+\label{subsec:labp}
+
+At the manuscript level, the latent active bubble population is written as
+\begin{equation}
+n_\theta(x,R_0,s|\xi,u)
+=
+n_\theta(x,R_0|\xi,u)\pi_\theta(s|x,R_0,\xi,u),
+\end{equation}
+where $\xi$ denotes operating descriptors and $u$ denotes nuisance variables. State correction is constrained by the physical prior,
+\begin{equation}
+\pi_\theta(s|\cdot)
+\propto
+\pi_s^\mathrm{phys}(q_\phi)\exp[r_{\theta,s}(\cdot)].
+\end{equation}
+
+\subsection{Observable heads}
+\label{subsec:observable-heads}
+
+The primary observable heads were SL, OH/TA, H$_2$O$_2$ and KI/I$_3^-$. Each head integrates state-weighted single-bubble contributions over the latent population,
+\begin{equation}
+\hat Y_m =
+C_m\int_\Omega\int
+n_\theta(x,R_0|\xi,u)
+\sum_s \pi_\theta(s|x,R_0,\xi,u)Q_{m,s}(q_\phi)
+\,dR_0dx.
+\end{equation}
+SCL was not treated as a quantitative fitted target; it was used only as an external correlation diagnostic.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Single-bubble phase maps define activity states}
+\label{subsec:phase-maps}
+
+Figure~\ref{fig:phase-maps} will summarize the multi-frequency single-bubble phase maps and the physical state partition.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig2_phase_maps_multifrequency_features.png}
+\caption{Multi-frequency single-bubble phase maps used to define activity-state priors.}
+\label{fig:phase-maps}
+\end{figure}
+
+\subsection{LABP predicts radius-state latent populations}
+\label{subsec:latent-population}
+
+On held-out virtual worlds, the radius-binned LABP closure achieves a mean observable log$_{10}$ MAE of 0.533 and a radius-state fraction MAE of 0.00149. Figure~\ref{fig:latent-population} shows the simulated and predicted radius-state distributions for representative conditions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig4_radius_binned_latent_population_v2.png}
+\caption{Radius-binned latent active bubble population predicted by the LABP closure on held-out virtual worlds.}
+\label{fig:latent-population}
+\end{figure}
+
+\subsection{Observable heads decompose dosimetry signals by state}
+\label{subsec:observable-decomposition}
+
+The observable-head decomposition separates light-emitting, interfacial, radical-producing and over-hot contributions. This section will be expanded from the current Figure~5 panel data.
+
+\subsection{Internal validation and ablations}
+\label{subsec:internal-validation}
+
+The single-scalar activity ablation degrades the mean observable log$_{10}$ MAE to 1.381 and the correlation-structure distance to 0.938. Fixed-distribution, no-shielding, no-energy and threshold-gate ablations isolate distinct mechanistic roles.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig6_internal_validation_ablation_v3.png}
+\caption{Internal validation and mechanism ablations for the LABP closure.}
+\label{fig:internal-validation}
+\end{figure}
+
+\subsection{External literature model checking}
+\label{subsec:literature-checks}
+
+External model checks use normalized trends, ordering tests and reported correlation matrices without fitting literature measurements. Kanthale data test SL/H$_2$O$_2$ trends, RSC 2025 data test multi-observable correlation structure, and Juretic data test OH/TA batch-flow and residence ordering.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig7_external_literature_checks_v1.png}
+\caption{External literature model checks using Kanthale, RSC 2025 and Juretic data without fitting literature measurements.}
+\label{fig:literature-checks}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The state-resolved decomposition provides a mechanism for interpreting why maximum SL need not imply maximum H$_2$O$_2$ or KI/I$_3^-$ response. Over-hot bubbles may contribute to light emission while reducing net oxidant accumulation through consumption pathways, consistent with theoretical discussions of optimal oxidant formation windows \citep{yasui2021mbslTheory,yasui2008activeRadius}. The inferred latent population should be interpreted as a physically constrained closure consistent with simulation and multi-observable constraints, not as the uniquely recovered true bubble population.
+
+\section{Limitations}
+\label{sec:limitations}
+
+The acoustic fields are idealized, and the horn near-field map is not a calibrated probe simulation. The reduced air-chemistry residual correction is used as a mechanism-sensitivity and stress-test layer rather than as a calibrated absolute-yield chemistry model. Literature validation is limited to trends, correlations and orderings because pressure amplitude, nuclei distribution, optical calibration and gas saturation are usually unavailable. SCL is not modeled as an absolute quantitative signal in this first version.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+This work supports a reduced-order closure view of sonochemical activity: macroscopic dosimetry signals are state-dependent integrals over hidden bubble subpopulations. A physics-defined, state-resolved LABP model explains why SL, OH, H$_2$O$_2$, KI and SCL cannot be reduced to one universal activity scalar. The simulation-only training and literature-only checking protocol provides a defensible framework for a first manuscript, with calibrated chemistry, acoustic measurements and targeted experiments as the main next steps.
+
+\section*{CRediT authorship contribution statement}
+
+Author Name: Conceptualization, Methodology, Software, Formal analysis, Writing -- original draft.
+
+\section*{Declaration of competing interest}
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data and code availability}
+
+Code, configuration files, generated summary tables and lightweight reproduction scripts are maintained in the project repository. Large generated datasets and model checkpoints should be archived separately for submission.
+
+\section*{Acknowledgements}
+
+Acknowledgements will be added before submission.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{../../docs/references/references}
+
+\end{document}

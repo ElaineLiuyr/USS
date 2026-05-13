@@ -69,3 +69,4 @@
 | 2026-05-13 | 闭合 RSC 2025 可复现数据并精修 Figure 4 | 已抽取 RSC ESI SL/SCL setting-level 数据；明确 KI/H₂O₂/ROS 只使用 reported correlations；Figure 4 v2 已导出，复现入口 ok=33 | [rsc_data_closure_and_fig4_v2](docs/work/2026-05-13_rsc_data_closure_and_fig4_v2.md) |
 | 2026-05-13 | 压缩投稿版 Abstract 和 Highlights | Abstract 已改为 238 words；Highlights 压缩为 5 条短句，突出 LABP closure、物理状态、消融和文献 model-checking | [abstract_highlights_submission](docs/work/2026-05-13_abstract_highlights_submission.md) |
 | 2026-05-13 | 重写投稿版 Introduction 并修正 Evidence Map | Introduction 已改为约 785 words 的投稿版；Evidence Map 和限制部分已去掉 high-fidelity chemistry pending 过时表述 | [introduction_submission](docs/work/2026-05-13_introduction_submission.md) |
+| 2026-05-13 | 建立 Elsevier `elsarticle` LaTeX 草稿 | 已生成 `labp_manuscript.tex` 和 12 页 PDF；引用和图像路径可解析，后续可继续迁移 Methods/Results | [elsarticle_latex_draft](docs/work/2026-05-13_elsarticle_latex_draft.md) |

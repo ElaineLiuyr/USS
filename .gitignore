@@ -30,3 +30,23 @@ data/virtual_worlds/*.parquet
 *.pkl
 *.joblib
 /runs/
+
+# LaTeX build products and bundled template examples.
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.spl
+*.synctex.gz
+/manuscript/elsarticle/doc/
+/manuscript/elsarticle/README
+/manuscript/elsarticle/changelog.txt
+/manuscript/elsarticle/manifest.txt
+/manuscript/elsarticle/elsarticle.dtx
+/manuscript/elsarticle/elsarticle.ins
+/manuscript/elsarticle/elsarticle-template-*.tex
+/manuscript/elsarticle/elsarticle-harv.bst
+/manuscript/elsarticle/elsarticle-num-names.bst
