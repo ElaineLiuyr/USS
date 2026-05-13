@@ -1,0 +1,9 @@
+correlation_type,variable_x,variable_y,reported_value,model_proxy_min,model_proxy_max,included,proxy_envelope_width,proxy_variants
+Pearson_r,SL_intensity,SCL_intensity,0.71,-0.0560910839402418,0.9343390853652884,True,0.9904301693055302,7
+Spearman_rho,SL_intensity,SCL_intensity,0.77,-0.2416899130565371,0.9675515107730244,True,1.2092414238295615,7
+Pearson_r,SCL_intensity,I3_yield,0.75,0.0713385435864264,0.6181630441076564,False,0.54682450052123,7
+Spearman_rho,SCL_intensity,I3_yield,0.46,-0.0516274693738185,0.6877255586905424,True,0.7393530280643609,7
+Pearson_r,SCL_intensity,H2O2_yield,0.51,0.2270511824676777,0.9716494653709464,True,0.7445982829032687,7
+Spearman_rho,SCL_intensity,H2O2_yield,0.41,-0.1806216300979661,0.9984712972494586,True,1.1790929273474247,7
+Pearson_r,SCL_intensity,total_ROS_yield,0.72,0.1451619497072762,0.999408934117862,True,0.8542469844105858,7
+Spearman_rho,SCL_intensity,total_ROS_yield,0.48,-0.1815113200541523,0.9991451591865388,True,1.180656479240691,7

@@ -1,8 +1,8 @@
-# Supplementary Information Draft v0
+# Supplementary Information Draft v1
 
 Working title: Supplementary Information for "A physics-constrained latent active bubble population model for multi-observable sonochemical activity"
 
-This draft collects implementation-level equations, parameter choices and reproducibility notes that are too detailed for the main Methods section.
+This draft collects implementation-level equations, parameter choices, sensitivity checks and reproducibility notes that are too detailed for the main Methods section. The same terminology as the manuscript is used throughout: the latent bubble population is a reduced-order closure over simulated prior worlds, not a direct reconstruction of a unique experimental bubble population.
 
 ## S1. Reproducibility Map
 
@@ -17,6 +17,7 @@ This draft collects implementation-level equations, parameter choices and reprod
 | threshold constraint diagnostic | `configs/population_prior_v1_threshold.yaml`, `scripts/analyze_threshold_constraint.py` | `results/ablations/threshold_constraint/` |
 | internal validation evidence summary | `scripts/build_ablation_summary.py` | `results/ablations/summary.md`, `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` |
 | literature checks | `scripts/run_literature_model_checks.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_v1.png` |
+| uncertainty / ordering diagnostics | `scripts/summarize_uncertainty_coverage.py` | `results/literature/uncertainty_coverage.md`, `results/literature/uncertainty_coverage.csv` |
 
 ## S2. Acoustic Fields and Shielding
 
@@ -428,19 +429,91 @@ It contains:
 
 The corresponding machine-readable tables are stored in `manuscript/supplementary_tables/*.csv`.
 
-## S9. Supplementary Figure Captions
+## S9. External Uncertainty-Band and Ordering Diagnostics
 
-**Figure S1. Juretic 2015 flow-rate and OH/TA RTD-head check.**
+The manuscript does not report calibrated experimental prediction intervals. The literature sources generally do not provide enough information on local pressure amplitude, nuclei distribution, acoustic coupling, optical collection, probe chemistry and digitization uncertainty to support calibrated absolute-yield coverage. Instead, the external checks use three narrower diagnostics:
+
+1. `nuisance-prior band inclusion`: whether digitized Kanthale SL/H2O2 points fall inside the 10th-90th percentile virtual-world band after the same normalization or one-point scaling used in the trend check;
+2. `proxy-envelope inclusion`: whether reported RSC 2025 SCL-involving correlations fall inside the envelope produced by predefined SCL correlation-only proxy variants;
+3. `ordering consistency`: whether Juretic OH/TA digitizations obey the expected batch/flow or residence-time ordering.
+
+The complete output is stored in `results/literature/uncertainty_coverage.md` and `results/literature/uncertainty_coverage.csv`.
+
+| Diagnostic | Scope | Items | Included | Fraction | Interpretation |
+|---|---:|---:|---:|---:|---|
+| Kanthale nuisance-prior band inclusion | global normalized H2O2 | 22 | 8 | 0.364 | global normalized bands are narrow and should not be read as calibrated prediction intervals |
+| Kanthale nuisance-prior band inclusion | global normalized SL | 22 | 7 | 0.318 | global normalized bands are narrow and mainly test trend location |
+| Kanthale nuisance-prior band inclusion | within-frequency H2O2 | 22 | 22 | 1.000 | within-series normalization gives broad nuisance bands |
+| Kanthale nuisance-prior band inclusion | within-frequency SL | 22 | 20 | 0.909 | within-series normalization gives broad nuisance bands |
+| Kanthale one-point calibrated raw-band inclusion | H2O2 | 22 | 15 | 0.682 | raw q10-q90 model band after one-point scaling |
+| Kanthale one-point calibrated raw-band inclusion | SL | 22 | 15 | 0.682 | raw q10-q90 model band after one-point scaling |
+| RSC 2025 SCL proxy-envelope inclusion | Pearson r | 4 | 3 | 0.750 | only SCL-involving reported pairs receive proxy envelopes |
+| RSC 2025 SCL proxy-envelope inclusion | Spearman rho | 4 | 4 | 1.000 | selected-proxy Spearman pair MAE is 0.183 |
+| Juretic batch-flow ordering | same energy-density bins | 4 | 4 | 1.000 | batch OH/TA exceeds continuous-flow OH/TA in all matched bins |
+| Juretic residence-time ordering | same-amplitude flow pairs | 24 | 24 | 1.000 | lower flow rate / longer residence proxy gives higher OH/TA |
+
+The population-prior ensemble contains 2160 worlds and 144 operating conditions, with 15 nuisance samples per condition. The median 10th-90th percentile nuisance-band widths are 5.34, 3.42, 3.15 and 2.89 log10 units for SL, OH, H2O2 and KI, respectively. For state fractions, the corresponding median band widths are 0.179 for `s0`, 0.0558 for `s1`, 0.0671 for `s2`, 0.0684 for `s3` and 0.00044 for `s4`.
+
+These diagnostics should be cited as model-check inclusion or ordering diagnostics. They should not be described as calibrated uncertainty coverage unless future experiments provide calibrated uncertainty models for pressure, nuclei, optics and chemistry.
+
+## S10. Supplementary Figure Captions
+
+**Figure S1. High-fidelity residual-corrected OH and H2O2 phase maps.**
+Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived from the reduced air-chemistry representative set. The corrected maps are used as a mechanism-sensitivity stress test rather than as absolute chemical yield predictions. Peak locations shift in most frequency groups, supporting the decision to treat chemical mechanism sensitivity explicitly.
+
+File: `figures/draft/Fig2_phase_maps_corrected.png`
+
+**Figure S2. High-fidelity chemistry sensitivity.**
+The high-fidelity representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, over-hot and boundary regimes. The large residual range motivates a residual-correction model and cautions against interpreting the low-fidelity chemical proxies as quantitative yields.
+
+File: `figures/draft/high_fidelity_v0_sensitivity.png`
+
+**Figure S3. Observable-head weight sensitivity.**
+The observable-head weights were perturbed within pre-specified sign-preserving ranges. SL and OH dominant-state assignments remain stable across the perturbation set, while magnitude shifts are reported separately. This check supports the use of fixed-sign head weights without treating each observable head as an unconstrained fitted model.
+
+File: `figures/draft/head_weight_sensitivity_v1.png`
+
+**Figure S4. Physics-defined states versus freely learned states.**
+Freely learned state components are compared with the physics-defined state prior. The diagnostic evaluates component stability and alignment with physical state profiles, supporting the decision to define latent states from single-bubble response features instead of allowing arbitrary labels.
+
+File: `figures/draft/free_states_ablation_v1.png`
+
+**Figure S5. No-RTD ablation for OH/TA flow response.**
+The reduced-order residence-time-distribution head is compared with an amplitude-only no-RTD response using digitized Juretic 2015 flow-rate data. The RTD head preserves same-amplitude flow-rate ordering, whereas the no-RTD response loses the residence-time trend.
+
+File: `figures/draft/no_rtd_flow_oh_ablation_v1.png`
+
+**Figure S6. Shielding sanity check.**
+Matched full and no-shielding virtual worlds are compared over attenuation and pressure subsets. No-shielding systematically increases predicted SL, OH, H2O2 and KI responses in high-attenuation/high-pressure settings, supporting the role of shielding as a limiting mechanism in the virtual-world ensemble.
+
+File: `figures/draft/shielding_sanity_v1.png`
+
+**Figure S7. Mean-field attenuation sensitivity.**
+The attenuation-strength nuisance variable is swept over a bounded range and paired with no-shielding worlds. The strongest attenuation bins show the largest no-shielding shifts, confirming that the attenuation parameter behaves as a sensitivity proxy rather than as a calibrated absorption coefficient.
+
+File: `figures/draft/attenuation_sensitivity_v1.png`
+
+**Figure S8. Spatial smoothness diagnostic.**
+The graph finite-difference smoothness penalty is evaluated for uniform, standing-wave and horn near-field density profiles. The penalty is zero for constant fields, moderate for standing waves and lower-weighted for horn near-fields so that intended near-field localization is not over-penalized.
+
+File: `figures/draft/spatial_smoothness_v1.png`
+
+**Figure S9. Juretic 2015 flow-rate and OH/TA RTD-head check.**
 Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with a residence-time-distribution head than with an amplitude-only no-RTD head. The reduced-order head uses a mean residence proxy derived from inverse flow rate and integrates the cumulative unit-rate OH/TA response over a normalized RTD. It gives a monotonic ordering consistent with all same-amplitude flow-rate pairings in the digitized set. This is a proxy validation of the flow head, not a calibrated RTD reconstruction of the Juretic reactor.
 
 File: `figures/draft/oh_flow_rtd_head_juretic_v1.png`
 
-**Figure S2. Energy-budget diagnostic and no-energy ablation.**
+**Figure S10. Energy-budget diagnostic and no-energy ablation.**
 The energy-budget and no-energy virtual worlds use matched sampled worlds and acoustic fields. The diagnostic shows the uncapped absorbed-energy ratio, the pressure dependence of budget activation, and observable shifts when the energy cap is removed. Because the v1 cap scales the whole population uniformly, it constrains observable magnitudes but leaves state-fraction and radius-state-fraction decompositions essentially unchanged.
 
 File: `figures/draft/no_energy_budget_ablation_v1.png`
 
-**Figure S3. Cavitation-threshold constraint diagnostic.**
+**Figure S11. Cavitation-threshold constraint diagnostic.**
 The threshold and no-threshold virtual worlds use matched sampled worlds, acoustic fields and nuclei priors. The diagnostic shows the weighted `P_a^\mathrm{eff}/P_\mathrm{th}` distribution, pressure dependence of strong-state suppression, threshold-active observable shifts, and global state-composition changes. Unlike the v1 energy budget, the threshold gate selectively suppresses `s2/s3/s4` and changes latent composition.
 
 File: `figures/draft/threshold_constraint_diagnostic_v1.png`
+
+**Figure S12. Single-bubble dataset coverage and solver-failure scan.**
+The formal 100000-row low-fidelity dataset is summarized by radius, pressure, frequency, dominant physical state and solver status. The run produced 170 solver failures, which are retained as metadata and later used for the failure-risk diagnostic instead of being silently discarded.
+
+File: `figures/draft/dataset_v1_100k_coverage.png`

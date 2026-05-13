@@ -1,0 +1,11 @@
+diagnostic,scope,items,included,fraction,median_band_width,notes
+Kanthale nuisance-prior band inclusion,global_normalized:H2O2,22,8,0.36363636363636365,0.015081973436627809,q10-q90 model band after the same normalization used in the trend check.
+Kanthale nuisance-prior band inclusion,global_normalized:SL,22,7,0.3181818181818182,0.00026967001319115104,q10-q90 model band after the same normalization used in the trend check.
+Kanthale nuisance-prior band inclusion,within_frequency_normalized:H2O2,22,22,1.0,5.852834921844318,q10-q90 model band after the same normalization used in the trend check.
+Kanthale nuisance-prior band inclusion,within_frequency_normalized:SL,22,20,0.9090909090909091,7.258177879551985,q10-q90 model band after the same normalization used in the trend check.
+Kanthale one-point calibrated raw-band inclusion,H2O2,22,15,0.6818181818181818,832.5493244017862,Raw q10-q90 model band after the one-point scale diagnostic; not an absolute-yield fit.
+Kanthale one-point calibrated raw-band inclusion,SL,22,15,0.6818181818181818,8275.536770788076,Raw q10-q90 model band after the one-point scale diagnostic; not an absolute-yield fit.
+RSC 2025 SCL proxy-envelope inclusion,Pearson_r,4,3,0.75,0.7994226336569272,"Only SCL-involving reported correlations have a proxy envelope; selected-proxy pair MAE=0.240, Frobenius distance=1.238."
+RSC 2025 SCL proxy-envelope inclusion,Spearman_rho,4,4,1.0,1.179874703294058,"Only SCL-involving reported correlations have a proxy envelope; selected-proxy pair MAE=0.183, Frobenius distance=0.962."
+Juretic batch-flow ordering,same_energy_bins,4,4,1.0,,Ordering check: batch OH/TA exceeds continuous-flow OH/TA in matched energy-density bins.
+Juretic residence-time ordering,same_amplitude_flow_pairs,24,24,1.0,,Ordering check: lower flow rate / longer residence proxy gives higher OH/TA within same-amplitude pairs.

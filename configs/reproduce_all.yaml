@@ -120,6 +120,15 @@ steps:
       - results/literature/rsc_2025/correlation_metrics.csv
       - results/literature/juretic/juretic_model_check_metrics.csv
 
+  - id: literature_uncertainty_coverage
+    description: Regenerate literature uncertainty-band and ordering diagnostics.
+    script: scripts/summarize_uncertainty_coverage.py
+    outputs:
+      - results/literature/uncertainty_coverage.md
+      - results/literature/uncertainty_coverage.csv
+      - results/literature/kanthale/kanthale_uncertainty_band_coverage.csv
+      - results/literature/rsc_2025/correlation_proxy_envelope.csv
+
   - id: ablation_summary_tables
     description: Regenerate claim-evidence and SI ablation summary tables.
     script: scripts/build_ablation_summary.py
@@ -180,5 +189,6 @@ expected_artifacts:
   - figures/draft/Fig7_external_literature_checks_v1.png
   - results/ablations/summary.md
   - results/literature/summary.md
+  - results/literature/uncertainty_coverage.md
   - manuscript/labp_manuscript_draft_v0.md
   - manuscript/supplementary_information_draft_v0.md

@@ -205,7 +205,7 @@
 | [x] | P0 | Kanthale SL/H₂O₂ 外部检查 | `results/literature/kanthale/` | 已输出 normalized trends、peak power 和 metric 表；SL Spearman 0.963，H₂O₂ Spearman 0.898 |
 | [x] | P0 | RSC 2025 多指标相关性检查 | `results/literature/rsc_2025/` | 已输出 reported vs model correlation matrix 和 SCL proxy sensitivity；selected `population_fraction_v2` 的 Spearman distance 为 0.962 |
 | [x] | P0 | Juretic batch/flow OH 检查 | `results/literature/juretic/` | Fig. 9 ordering/trend check 已完成；Fig. 6 residence proxy vs OH Spearman = 0.916；低流量高 OH 配对 24/24 |
-| [ ] | P1 | 汇总 uncertainty coverage | `results/literature/uncertainty_coverage.md` | 文献点落入 uncertainty band 的比例有报告 |
+| [x] | P1 | 汇总 uncertainty coverage | `results/literature/uncertainty_coverage.md` | 已生成 literature uncertainty/order diagnostics；明确为 nuisance-prior band inclusion、SCL proxy-envelope inclusion 和 ordering consistency，不作为 calibrated coverage |
 | [x] | P0 | 绘制外部验证图 | `figures/draft/Fig7_external_literature_checks_v1.*` | 已包含 Kanthale、Juretic 与 RSC 2025；另生成 Juretic Fig. 6 flow-rate/residence proxy 图 |
 
 ⸻
@@ -221,7 +221,7 @@
 | [x] | P0 | Figure 5 | Observable decomposition | 已生成 `figures/draft/Fig5_observable_decomposition_v1.png` 和 PDF，显示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
 | [x] | P0 | Figure 6 | Internal validation + ablation | 已更新 `figures/draft/Fig6_internal_validation_ablation_v3.png` 和 PDF；threshold gate 已加入内部验证总表和 D/G/H panels |
 | [x] | P0 | Figure 7 | External literature checks | 已生成 Kanthale + Juretic + RSC 2025 草图 |
-| [~] | P1 | Supplementary figures | 参数敏感性、solver failure、uncertainty | 已加入 Juretic Fig. 6 residence-proxy 补图 caption；参数敏感性和 solver failure 补图待整理 |
+| [x] | P1 | Supplementary figures | 参数敏感性、solver failure、uncertainty | 已整理 S1-S12 补充图 caption，覆盖 high-fidelity correction、head sensitivity、free states、no-RTD、shielding/attenuation/smoothness、energy/threshold 和 solver failure |
 
 ⸻
 
@@ -240,7 +240,7 @@
 | [x] | P0 | Section 8 | 写 external model checking | 已迁入 LaTeX Results；包含 Kanthale、RSC 2025、Juretic 的核心指标和 no-fitting 规则 |
 | [x] | P0 | Section 9 | 写 mechanistic interpretation | 已在 `manuscript/elsarticle/labp_manuscript.tex` 扩写投稿版 Discussion；覆盖多指标不等价、SCL、机制消融、high-fidelity sensitivity 和外部检查边界 |
 | [x] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 已在 LaTeX 草稿扩写投稿版 Limitations；明确声场、latent identifiability、化学、文献检查、SCL 和 OOD 边界 |
-| [~] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已建立 `manuscript/figure_captions_v0.md` 和 `manuscript/supplementary_information_draft_v0.md`；internal validation/sensitivity tables 已整理到 `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` |
+| [x] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已更新为投稿式 captions v1 和 SI draft v1；新增 uncertainty/order diagnostics、S1-S12 补充图 caption 和 reproduce map |
 
 ⸻
 
@@ -284,7 +284,7 @@
 21. `[x]` 把 threshold diagnostic 汇入内部验证总表和 Figure 6 v3。
 22. `[x]` 整理 internal validation / ablation / sensitivity 总证据表。
 23. `[x]` 完成投稿前 claim audit。
-24. `[~]` 完成剩余论文初稿和补充图整理；Fig1-Fig7 主图链条已有，下一步建议开始全文投稿版压缩。
+24. `[x]` 完成 SI + figure captions + uncertainty coverage；下一步建议做作者信息/声明/格式检查和开源代码数据准备。
 
 ⸻
 
