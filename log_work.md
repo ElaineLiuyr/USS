@@ -71,3 +71,4 @@
 | 2026-05-13 | 重写投稿版 Introduction 并修正 Evidence Map | Introduction 已改为约 785 words 的投稿版；Evidence Map 和限制部分已去掉 high-fidelity chemistry pending 过时表述 | [introduction_submission](docs/work/2026-05-13_introduction_submission.md) |
 | 2026-05-13 | 建立 Elsevier `elsarticle` LaTeX 草稿 | 已生成 `labp_manuscript.tex` 和 12 页 PDF；引用和图像路径可解析，后续可继续迁移 Methods/Results | [elsarticle_latex_draft](docs/work/2026-05-13_elsarticle_latex_draft.md) |
 | 2026-05-13 | 迁移 Methods 和 Results 到 Elsevier LaTeX 草稿 | Methods 2.1-2.7 与 Results 3.1-3.5 已迁入；PDF 更新为 18 页，引用和图像路径可解析 | [elsarticle_methods_results_migration](docs/work/2026-05-13_elsarticle_methods_results_migration.md) |
+| 2026-05-13 | 扩写 LaTeX 投稿版 Discussion、Limitations 和 Conclusions | 三节已扩写；PDF 更新为 21 页，编译无 unresolved citation/reference/missing figure | [elsarticle_discussion_limitations_conclusions](docs/work/2026-05-13_elsarticle_discussion_limitations_conclusions.md) |

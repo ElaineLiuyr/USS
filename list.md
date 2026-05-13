@@ -238,8 +238,8 @@
 | [x] | P0 | Section 6 | 写 training on prior worlds | 已迁入 LaTeX Methods；包含训练 loss、baselines、mechanism ablations 和 evaluation metrics |
 | [x] | P0 | Section 7 | 写 internal validation and ablation | 已在 `manuscript/labp_manuscript_draft_v0.md` 扩写完整结果段，覆盖 LABP/direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold |
 | [x] | P0 | Section 8 | 写 external model checking | 已迁入 LaTeX Results；包含 Kanthale、RSC 2025、Juretic 的核心指标和 no-fitting 规则 |
-| [~] | P0 | Section 9 | 写 mechanistic interpretation | 初稿已写 SL/H₂O₂/SCL/LABP interpretation；待扩写 |
-| [~] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 初稿已列出限制；待精炼为投稿版 |
+| [x] | P0 | Section 9 | 写 mechanistic interpretation | 已在 `manuscript/elsarticle/labp_manuscript.tex` 扩写投稿版 Discussion；覆盖多指标不等价、SCL、机制消融、high-fidelity sensitivity 和外部检查边界 |
+| [x] | P0 | Limitations | 写不能恢复真实气泡群、不能无标定绝对预测 | 已在 LaTeX 草稿扩写投稿版 Limitations；明确声场、latent identifiability、化学、文献检查、SCL 和 OOD 边界 |
 | [~] | P1 | Figure captions and Supplementary Information | 写主图 caption、额外公式、参数、敏感性 | 已建立 `manuscript/figure_captions_v0.md` 和 `manuscript/supplementary_information_draft_v0.md`；internal validation/sensitivity tables 已整理到 `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` |
 
 ⸻
