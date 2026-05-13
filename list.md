@@ -254,8 +254,8 @@
 | [x] | P0 | 检查 uncertainty band 来源 | `docs/submission_claim_audit.md` | 已确认当前只能写 virtual-world/nuisance-prior spread；不能声称 calibrated uncertainty coverage |
 | [x] | P0 | 检查所有消融是否支撑主张 | `results/ablations/summary.md` | 已生成 claim-evidence 总表；覆盖 direct/tree/single-bubble/single-scalar/no-shielding/fixed-distribution/no-energy/threshold/head sensitivity |
 | [x] | P0 | 复现实验全流程 | `configs/reproduce_all.yaml`；`scripts/reproduce_all.py`；`results/reproduce_all/` | artifact-mode 复现入口已通过；12 个快速复现步骤全部 ok，冻结重计算输入作为 prerequisites 检查 |
-| [~] | P1 | 开源代码和数据准备 | `docs/data_code_availability.md` | 已完成代码/数据开放说明草稿和 archive layout；license、repository URL、Zenodo/OSF DOI 待作者最终确认 |
-| [~] | P1 | Ultrasonics Sonochemistry 投稿格式检查 | `manuscript/elsarticle/labp_manuscript.tex`; `manuscript/elsarticle/labp_manuscript.pdf`; submission checklist | 已替换作者/单位、加入 Fig.1、检查声明段并重新编译；通讯邮箱、基金信息、repository DOI 和最终 submission checklist 仍待最终确认 |
+| [~] | P1 | 开源代码和数据准备 | `docs/data_code_availability.md` | 已加入 GitHub repository URL；代码/数据 license 和 Zenodo/OSF DOI 待作者最终确认 |
+| [~] | P1 | Ultrasonics Sonochemistry 投稿格式检查 | `manuscript/elsarticle/labp_manuscript.tex`; `manuscript/elsarticle/labp_manuscript.pdf`; submission checklist | 已替换作者/单位、加入 Fig.1、检查声明段并加入 GitHub 地址；通讯邮箱、基金信息、archive DOI 和最终 submission checklist 仍待最终确认 |
 
 ⸻
 

@@ -76,13 +76,13 @@ labp-release/
 
 ## Proposed Manuscript Statement
 
-Code, configuration files, extracted literature tables, generated summary tables and lightweight reproduction scripts will be made available in a public repository and archived with a permanent DOI before final submission. Large generated simulation datasets and model checkpoints are excluded from the git repository and will be deposited as accompanying data archives where permitted. Downloaded copyrighted publisher PDFs are not redistributed.
+Code, configuration files, extracted literature tables, generated summary tables and lightweight reproduction scripts are available at <https://github.com/ElaineLiuyr/USS.git>. A permanent archive DOI will be added before final submission. Large generated simulation datasets and model checkpoints are excluded from the git repository and will be deposited as accompanying data archives where permitted. Downloaded copyrighted publisher PDFs are not redistributed.
 
 ## License and DOI Placeholders
 
 - Code license: pending author confirmation. Common choices are MIT or BSD-3-Clause for academic computational code.
 - Data license: pending author confirmation. Common choices are CC BY 4.0 for generated data and extracted tables where permitted.
-- Repository URL: `TBD`.
+- Repository URL: <https://github.com/ElaineLiuyr/USS.git>.
 - Data archive DOI: `TBD`.
 
 ## Pre-Release Checklist
@@ -92,6 +92,6 @@ Code, configuration files, extracted literature tables, generated summary tables
 - [ ] Confirm that large generated datasets are in the archive, not git history.
 - [ ] Add final code license.
 - [ ] Add final data license.
-- [ ] Add final repository URL and archive DOI to the manuscript.
+- [~] Add final repository URL and archive DOI to the manuscript. Repository URL is set; archive DOI remains pending.
 - [ ] Run `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml` after a clean checkout plus archive restore.
-- [ ] Update `Data and code availability` in `manuscript/elsarticle/labp_manuscript.tex`.
+- [x] Update `Data and code availability` in `manuscript/elsarticle/labp_manuscript.tex`.
