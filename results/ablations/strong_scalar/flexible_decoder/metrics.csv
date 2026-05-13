@@ -1,0 +1,4 @@
+split,rows,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean,state_fraction_mae_mean,state_fraction_rmse_mean,state_kl_mean,radius_state_fraction_mae_mean,radius_state_kl_mean,radius_fraction_mae_mean,radius_kl_mean
+train,1512,0.9494054947782553,1.2804258608762846,0.920516442586897,,,,,,,
+val,324,1.241119343772315,1.8022235191134324,0.8246435821320948,,,,,,,
+test,324,1.3807121454130808,1.9943120817440327,0.8031172624023606,,,,,,,

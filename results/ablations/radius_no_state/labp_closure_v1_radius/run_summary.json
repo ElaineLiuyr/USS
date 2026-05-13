@@ -1,0 +1,9 @@
+{
+  "run_name": "labp_closure_v1_radius_no_state",
+  "model_mode": "radius_no_state",
+  "device": "cpu",
+  "best_epoch": 521,
+  "best_val_loss": 0.11762382356840888,
+  "checkpoint": "models/labp_closure/labp_closure_v1_radius_no_state.pt",
+  "figure": "figures/draft/labp_closure_v1_radius_no_state_predictions.png"
+}

@@ -88,6 +88,41 @@ class SingleScalarActivityClosureMLP(nn.Module):
         return self.observable_head(activity), activity
 
 
+class SingleScalarFlexibleDecoderClosureMLP(nn.Module):
+    """Single scalar bottleneck with a flexible nonlinear observable decoder."""
+
+    def __init__(self, arch: LABPClosureArchitecture, decoder_hidden_dims: tuple[int, ...] = (32, 32)):
+        super().__init__()
+        self.trunk = _make_trunk(arch.input_dim, arch.hidden_dims, arch.dropout)
+        trunk_dim = arch.hidden_dims[-1] if arch.hidden_dims else arch.input_dim
+        self.activity_head = nn.Linear(trunk_dim, 1)
+        self.observable_decoder = _make_trunk(1, decoder_hidden_dims, arch.dropout)
+        decoder_dim = decoder_hidden_dims[-1] if decoder_hidden_dims else 1
+        self.observable_head = nn.Linear(decoder_dim, arch.observable_dim)
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        activity = self.activity_head(self.trunk(x))
+        decoded = self.observable_decoder(activity)
+        return self.observable_head(decoded), activity
+
+
+class RadiusNoStateClosureMLP(nn.Module):
+    """Capacity-matched no-state baseline with a radius-bin population head."""
+
+    def __init__(self, arch: LABPClosureArchitecture, radius_dim: int):
+        super().__init__()
+        if radius_dim <= 0:
+            raise ValueError("radius_dim must be positive for RadiusNoStateClosureMLP")
+        self.trunk = _make_trunk(arch.input_dim, arch.hidden_dims, arch.dropout)
+        trunk_dim = arch.hidden_dims[-1] if arch.hidden_dims else arch.input_dim
+        self.observable_head = nn.Linear(trunk_dim, arch.observable_dim)
+        self.radius_head = nn.Linear(trunk_dim, radius_dim)
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        z = self.trunk(x)
+        return self.observable_head(z), self.radius_head(z)
+
+
 def _make_trunk(
     input_dim: int,
     hidden_dims: tuple[int, ...],

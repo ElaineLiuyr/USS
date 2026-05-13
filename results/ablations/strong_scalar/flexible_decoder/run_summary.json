@@ -1,0 +1,9 @@
+{
+  "run_name": "labp_closure_v1_single_scalar_flexible",
+  "model_mode": "single_scalar_flexible",
+  "device": "cpu",
+  "best_epoch": 173,
+  "best_val_loss": 0.16423424940418313,
+  "checkpoint": "models/labp_closure/labp_closure_v1_single_scalar_flexible.pt",
+  "figure": "figures/draft/labp_closure_v1_single_scalar_flexible_predictions.png"
+}

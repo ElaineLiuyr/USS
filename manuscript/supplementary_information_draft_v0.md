@@ -645,6 +645,25 @@ It contains:
 
 The corresponding machine-readable tables are stored in `manuscript/supplementary_tables/*.csv`.
 
+The Major Revision baseline table is stored in `manuscript/supplementary_tables/major_revision_baselines_v1.md`. It adds:
+
+- a stronger single-scalar activity baseline with a nonlinear observable decoder;
+- an oracle PCA scalar bottleneck that reconstructs observables from a one-dimensional scalar computed from the true observable vector;
+- a capacity-matched radius-resolved no-state baseline that predicts 12 radius-bin fractions while collapsing the activity-state dimension.
+
+The key test-split results are:
+
+| model | observable log10 MAE | correlation distance | latent metric |
+|---|---:|---:|---:|
+| LABP radius-state | 0.533 | 0.149 | radius-state MAE 0.00149 |
+| direct MLP no-states | 0.648 | 0.101 | none |
+| scalar linear decoder | 1.381 | 0.938 | none |
+| scalar flexible decoder | 1.381 | 0.351 | none |
+| oracle PCA scalar | 1.244 | 0.938 | none |
+| radius no-state | 0.614 | 0.122 | radius MAE 0.00541 |
+
+These controls support a narrower conclusion: radius information is useful even without states, and direct ML can interpolate observables, but a single scalar bottleneck is not sufficient and a state-resolved latent decomposition remains the more interpretable closure.
+
 ## S10. External Uncertainty-Band and Ordering Diagnostics
 
 The manuscript does not report calibrated experimental prediction intervals. The literature sources generally do not provide enough information on local pressure amplitude, nuclei distribution, acoustic coupling, optical collection, probe chemistry and digitization uncertainty to support calibrated absolute-yield coverage. Instead, the external checks use three narrower diagnostics:

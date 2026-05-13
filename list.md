@@ -267,8 +267,8 @@
 | [x] | P0 | formal integral model 与 v1 direct heads 不完全一致 | 增加 latent-to-observable consistency diagnostic：用 predicted radius-state distribution 经 fixed observable heads 重算 `Y_from_pred_latent` | `results/labp/latent_head_consistency/`；`manuscript/supplementary_tables/latent_head_consistency_v1.*` | 已说明当前 v1 是 joint amortized closure；oracle fixed-head substitution 的 test latent-recomputed mean log10 MAE = 0.102 |
 | [x] | P0 | state definitions 对主张过于核心但主文不足 | 主文增加 compact state-definition table，并说明 `s4` 是 rare stress state | `manuscript/elsarticle/labp_manuscript.tex` | 已加入 Table `state-definitions`；包含物理变量、score logic、主要 observable、soft/mixed 属性和 `s4` rare stress-state 说明 |
 | [x] | P0 | single-bubble/proxy 方法可复现性不足 | 主文或 SI 增加 KM 方程、thermal/gas model、cycles/tolerances、failure handling、proxy equations、per-target surrogate errors | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md`；`manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.*` | 已补 KM 方程、polytropic gas/thermal assumptions、正式 solver 协议、failure handling、proxy equations 和 per-target surrogate errors |
-| [ ] | P0 | scalar activity baseline 可能过弱 | 增加强 scalar baseline：learned scalar + flexible observable decoders；PCA/supervised scalar reconstruction 可选 | `results/ablations/strong_scalar/` | 若仍明显弱于 LABP，则支撑“非单一 activity scalar”主张 |
-| [ ] | P0 | no-state control 不够 capacity-matched | 增加 radius-resolved no-state population baseline，保留 radius/shielding/energy/threshold 但去掉 state `s` | `results/ablations/radius_no_state/` | 回答 radius-resolved but state-collapsed population 是否足够 |
+| [x] | P0 | scalar activity baseline 可能过弱 | 增加强 scalar baseline：learned scalar + flexible observable decoders；PCA/supervised scalar reconstruction 可选 | `results/ablations/strong_scalar/`；`manuscript/supplementary_tables/major_revision_baselines_v1.*` | flexible scalar test log10 MAE 1.381；oracle PCA scalar test log10 MAE 1.244，仍弱于 LABP，支撑“非单一 activity scalar”主张 |
+| [x] | P0 | no-state control 不够 capacity-matched | 增加 radius-resolved no-state population baseline，保留 radius/shielding/energy/threshold 但去掉 state `s` | `results/ablations/radius_no_state/`；`manuscript/supplementary_tables/major_revision_baselines_v1.*` | radius no-state test log10 MAE 0.614、radius MAE 0.00541；半径有用但 state-resolved LABP 仍更强且可解释 |
 | [ ] | P1 | high-fidelity chemistry 表述可能被误解为验证 | 在主文加入 residual correction 性能、适用范围和 large log-shift 限制 | `manuscript/elsarticle/labp_manuscript.tex` | 明确 high-fidelity correction 只是 mechanism-sensitivity stress test |
 | [ ] | P1 | external checks mapping 不透明 | 明确 Kanthale power-pressure mapping、one-point calibration、global/within-frequency metrics；RSC 改称 summary-statistic correlation check 并报告所有 SCL proxy sensitivity | `manuscript/elsarticle/labp_manuscript.tex`；`results/literature/` | 所有外部检查规则可审计，不使用 validation 过强措辞 |
 | [ ] | P1 | figures 太密 | 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI | `figures/draft/*_submission.*` | PDF 中主要轴、色标和 panel label 可读 |
@@ -308,7 +308,8 @@
 27. `[x]` 完成 latent-to-observable consistency diagnostic，明确 v1 computational graph 与 formal integral model 的差距。
 28. `[x]` 主文增加 compact state-definition table，并说明 `s4` rare stress-state。
 29. `[x]` 补充 single-bubble/proxy 方法可复现性，包括 KM 方程、solver 协议、failure handling 和 proxy equations。
-30. `[ ]` 下一步：增强 scalar activity baseline 和 capacity-matched radius-resolved no-state population baseline。
+30. `[x]` 增强 scalar activity baseline 和 capacity-matched radius-resolved no-state population baseline。
+31. `[ ]` 下一步：修正 high-fidelity chemistry 表述，加入 residual correction 性能、适用范围和 large log-shift 限制。
 
 ⸻
 

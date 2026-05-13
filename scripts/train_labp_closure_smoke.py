@@ -31,7 +31,9 @@ from src.models.labp_closure import (
     LABPClosureRadiusMLP,
     LABPClosureMLP,
     ObservableOnlyClosureMLP,
+    RadiusNoStateClosureMLP,
     SingleScalarActivityClosureMLP,
+    SingleScalarFlexibleDecoderClosureMLP,
 )
 from src.models.labp_states import StateCorrectionConfig, corrected_state_probabilities
 
@@ -74,6 +76,14 @@ def main() -> None:
         model = ObservableOnlyClosureMLP(arch).to(device)
     elif model_mode == "single_scalar_activity":
         model = SingleScalarActivityClosureMLP(arch).to(device)
+    elif model_mode == "single_scalar_flexible":
+        decoder_dims = tuple(int(x) for x in cfg["model"].get("scalar_decoder_hidden_dims", [32, 32]))
+        model = SingleScalarFlexibleDecoderClosureMLP(arch, decoder_hidden_dims=decoder_dims).to(device)
+    elif model_mode == "radius_no_state":
+        if len(radius_state_targets) <= 0:
+            raise ValueError("radius_no_state mode requires radius_state_targets from radius_state_csv")
+        radius_dim = _radius_bin_count(radius_state_targets)
+        model = RadiusNoStateClosureMLP(arch, radius_dim=radius_dim).to(device)
     else:
         raise ValueError(f"Unsupported LABP closure model mode: {model_mode}")
     optimizer = torch.optim.AdamW(
@@ -361,6 +371,12 @@ def _forward_model(
     if model_mode == "single_scalar_activity":
         obs_pred, _activity = model(x)
         return obs_pred, None, None
+    if model_mode == "single_scalar_flexible":
+        obs_pred, _activity = model(x)
+        return obs_pred, None, None
+    if model_mode == "radius_no_state":
+        obs_pred, radius_logits = model(x)
+        return obs_pred, None, radius_logits
     raise ValueError(f"Unsupported LABP closure model mode: {model_mode}")
 
 
@@ -418,11 +434,12 @@ def _closure_loss(
             )
             total = _total
     if radius_state_logits is not None and y_radius_state.shape[1] > 0:
-        radius_state_loss = state_fraction_kl(radius_state_logits, y_radius_state)
+        radius_target = _radius_target_for_logits(y_radius_state, radius_state_logits)
+        radius_state_loss = state_fraction_kl(radius_state_logits, radius_target)
         if radius_state_reverse_kl_weight > 0.0:
             radius_state_loss = radius_state_loss + float(radius_state_reverse_kl_weight) * state_fraction_reverse_kl(
                 radius_state_logits,
-                y_radius_state,
+                radius_target,
             )
         total = total + float(radius_state_loss_weight) * radius_state_loss
     return total, obs_loss, state_loss
@@ -483,16 +500,33 @@ def _metrics(
     }
     if radius_state_logits is not None and data.get("y_radius_state", np.empty((0, 0))).shape[1] > 0:
         radius_pred = _softmax_np(radius_state_logits)
-        radius_true = data["y_radius_state"].astype(float)
-        radius_error = radius_pred - radius_true
-        radius_kl = _kl_np(radius_true, radius_pred)
-        metric_row["radius_state_fraction_mae_mean"] = float(np.mean(np.abs(radius_error)))
-        metric_row["radius_state_kl_mean"] = float(np.mean(radius_kl))
+        radius_state_true = data["y_radius_state"].astype(float)
+        if radius_pred.shape[1] == radius_state_true.shape[1]:
+            radius_true = radius_state_true
+            radius_kind = "radius_state"
+            radius_error = radius_pred - radius_true
+            radius_kl = _kl_np(radius_true, radius_pred)
+            metric_row["radius_state_fraction_mae_mean"] = float(np.mean(np.abs(radius_error)))
+            metric_row["radius_state_kl_mean"] = float(np.mean(radius_kl))
+            metric_row["radius_fraction_mae_mean"] = np.nan
+            metric_row["radius_kl_mean"] = np.nan
+        else:
+            radius_true = _collapse_radius_state_np(radius_state_true, len(state_targets))
+            radius_kind = "radius"
+            radius_error = radius_pred - radius_true
+            radius_kl = _kl_np(radius_true, radius_pred)
+            metric_row["radius_state_fraction_mae_mean"] = np.nan
+            metric_row["radius_state_kl_mean"] = np.nan
+            metric_row["radius_fraction_mae_mean"] = float(np.mean(np.abs(radius_error)))
+            metric_row["radius_kl_mean"] = float(np.mean(radius_kl))
     else:
         radius_pred = None
         radius_true = None
+        radius_kind = ""
         metric_row["radius_state_fraction_mae_mean"] = np.nan
         metric_row["radius_state_kl_mean"] = np.nan
+        metric_row["radius_fraction_mae_mean"] = np.nan
+        metric_row["radius_kl_mean"] = np.nan
     observable_rows = [
         {
             "split": split,
@@ -528,9 +562,15 @@ def _metrics(
         pred_cols[f"{state}_pred_fraction"] = state_pred[:, idx]
         pred_cols[f"{state}_prior_fraction"] = state_prior[:, idx]
     if radius_pred is not None and radius_true is not None:
-        for idx, target in enumerate(radius_state_targets):
-            pred_cols[f"{target}_true_fraction"] = radius_true[:, idx]
-            pred_cols[f"{target}_pred_fraction"] = radius_pred[:, idx]
+        if radius_kind == "radius_state":
+            for idx, target in enumerate(radius_state_targets):
+                pred_cols[f"{target}_true_fraction"] = radius_true[:, idx]
+                pred_cols[f"{target}_pred_fraction"] = radius_pred[:, idx]
+        elif radius_kind == "radius":
+            for idx in range(radius_pred.shape[1]):
+                target = f"bin{idx:02d}_radius_population"
+                pred_cols[f"{target}_true_fraction"] = radius_true[:, idx]
+                pred_cols[f"{target}_pred_fraction"] = radius_pred[:, idx]
     pred_frame = pd.DataFrame(pred_cols)
     return metric_row, observable_rows, state_rows, pred_frame
 
@@ -631,6 +671,44 @@ def _loader(data: dict[str, np.ndarray], batch_size: int, shuffle: bool, num_wor
         torch.from_numpy(y_radius_state).float(),
     )
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, num_workers=num_workers)
+
+
+def _radius_bin_count(radius_state_targets: list[str]) -> int:
+    bin_ids = set()
+    for target in radius_state_targets:
+        if target.startswith("bin"):
+            bin_ids.add(int(target[3:5]))
+    if not bin_ids:
+        raise ValueError("Could not infer radius bins from radius_state_targets")
+    return max(bin_ids) + 1
+
+
+def _radius_target_for_logits(y_radius_state: torch.Tensor, logits: torch.Tensor) -> torch.Tensor:
+    if logits.shape[1] == y_radius_state.shape[1]:
+        return y_radius_state
+    return _collapse_radius_state_torch(y_radius_state, logits.shape[1])
+
+
+def _collapse_radius_state_torch(y_radius_state: torch.Tensor, radius_dim: int) -> torch.Tensor:
+    if y_radius_state.shape[1] % radius_dim != 0:
+        raise ValueError(
+            f"Cannot collapse radius-state target with width {y_radius_state.shape[1]} "
+            f"to {radius_dim} radius bins"
+        )
+    state_dim = y_radius_state.shape[1] // radius_dim
+    collapsed = y_radius_state.reshape(y_radius_state.shape[0], radius_dim, state_dim).sum(dim=-1)
+    return collapsed / torch.clamp(collapsed.sum(dim=-1, keepdim=True), min=1.0e-30)
+
+
+def _collapse_radius_state_np(y_radius_state: np.ndarray, state_dim: int) -> np.ndarray:
+    if y_radius_state.shape[1] % state_dim != 0:
+        raise ValueError(
+            f"Cannot collapse radius-state target with width {y_radius_state.shape[1]} "
+            f"using state_dim={state_dim}"
+        )
+    radius_dim = y_radius_state.shape[1] // state_dim
+    collapsed = y_radius_state.reshape(y_radius_state.shape[0], radius_dim, state_dim).sum(axis=-1)
+    return collapsed / np.clip(collapsed.sum(axis=-1, keepdims=True), 1.0e-30, None)
 
 
 def _load_npz(path: Path) -> dict[str, np.ndarray]:
