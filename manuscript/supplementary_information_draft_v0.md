@@ -18,8 +18,224 @@ This draft collects implementation-level equations, parameter choices, sensitivi
 | internal validation evidence summary | `scripts/build_ablation_summary.py` | `results/ablations/summary.md`, `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md` |
 | literature checks | `scripts/run_literature_model_checks.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_v1.png` |
 | uncertainty / ordering diagnostics | `scripts/summarize_uncertainty_coverage.py` | `results/literature/uncertainty_coverage.md`, `results/literature/uncertainty_coverage.csv` |
+| single-bubble reproducibility tables | `scripts/build_single_bubble_repro_tables.py` | `manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.md` |
 
-## S2. Acoustic Fields and Shielding
+## S2. Single-Bubble Solver, Proxy Chemistry and Surrogate Errors
+
+### S2.1 Keller--Miksis Equation
+
+The reference low-fidelity single-bubble solver is implemented in `src/single_bubble/km_solver.py`. It solves
+
+```math
+\left(1-\frac{\dot R}{c}\right)R\ddot R
++
+\frac{3}{2}
+\left(1-\frac{\dot R}{3c}\right)\dot R^2
+=
+\frac{1}{\rho}
+\left(1+\frac{\dot R}{c}\right)F
++
+\frac{R}{\rho c}\frac{dF}{dt},
+```
+
+with
+
+```math
+F=
+p_B
+-
+p_\infty(t)
+-
+\frac{2\sigma}{R}
+-
+\frac{4\mu\dot R}{R},
+```
+
+and
+
+```math
+p_\infty(t)=p_0-P_a\sin(2\pi ft).
+```
+
+The code evaluates `dF/dt` explicitly except for the viscous acceleration term `-4 mu Rddot/R`; this term is moved to the left-hand side through the effective acceleration coefficient
+
+```math
+\left(1-\frac{\dot R}{c}\right)R+\frac{4\mu}{\rho c}.
+```
+
+### S2.2 Gas, Thermal and Vapor Assumptions
+
+The low-fidelity solver uses a compact polytropic air/vapor model:
+
+```math
+p_B(R)=p_v+
+\left(p_0+\frac{2\sigma}{R_0}-p_v\right)
+\left(\frac{R_0}{R}\right)^{3\gamma},
+```
+
+with `gamma=1.4` for air. The low-fidelity gas temperature proxy is
+
+```math
+T_g(R)=
+T_0
+\left(\frac{R_0}{R}\right)^{3(\gamma-1)}.
+```
+
+Vapor pressure is held constant in the low-fidelity model (`p_v=2338 Pa` for the default water property set). No explicit evaporation/condensation, vapor transport, non-equilibrium heat transfer or gas diffusion is included in this layer. Those effects are part of the high-fidelity chemistry sensitivity path, not the 100k low-fidelity map.
+
+Default liquid properties in the solver are `rho=998.2 kg m^-3`, `c=1481 m s^-1`, `mu=1e-3 Pa s`, `sigma=0.072 N m^-1`, `p0=101325 Pa`, and `T0=293.15 K`; the formal dataset samples temperature, viscosity and surface tension around the water baseline according to `configs/single_bubble_dataset_v1_100k.yaml`.
+
+### S2.3 Numerical Protocol and Failure Handling
+
+The formal `dataset_v1_100k` run uses:
+
+| item | value |
+|---|---:|
+| ODE backend | SciPy `solve_ivp` |
+| method | `DOP853` |
+| cycles simulated | 4 |
+| cycles analyzed | last 3 |
+| points per cycle | 60 |
+| relative tolerance | `1e-6` |
+| absolute tolerance | `1e-9` |
+| maximum step | period / 30 |
+| CPU workers | 12 |
+
+The solver marks a row as failed if any of the following occurs:
+
+- the ODE integration fails;
+- the solution is empty;
+- any radius or wall-velocity trace is non-finite;
+- `R <= 0.02 R0`;
+- `|Rdot| >= 0.8 c`;
+- the parallel runner catches a solver exception, e.g. an overflow in an extreme-collapse row.
+
+The formal 100000-row dataset contains 99830 valid rows and 170 failures. Failure rows are retained in metadata and in failure-risk training files, but are excluded from the single-bubble surrogate regression loss because their response vectors may contain non-finite proxy values. Event-terminated rows are retained when the traces remain finite and do not trigger the failure criteria.
+
+The regression split summary is archived in `manuscript/supplementary_tables/single_bubble_surrogate_split_summary_v1.csv`.
+
+### S2.4 Low-Fidelity Proxy Equations
+
+The proxy chemistry layer is implemented in `src/chemistry/low_fidelity.py`. These quantities are smooth regime indicators, not calibrated chemical yields. For a trajectory segment in the analyzed cycles, define
+
+```math
+A(t)=4\pi R(t)^2,\quad
+V(t)=\frac{4}{3}\pi R(t)^3,
+```
+
+```math
+h_K(T)=\exp[-K/T],
+```
+
+and the collapse gate
+
+```math
+G_c(t)=
+\sigma\left(\frac{T_g(t)-T_c}{T_c/8}\right)
+\sigma\left(
+\frac{\max[-\dot R(t),0]-u_c}{u_c}
+\right),
+```
+
+with multiplication between the two sigmoid factors, `T_c=1200 K`, and `u_c=1 m s^-1`. Expansion and compression gates are
+
+```math
+G_e(t)=\max\left[\frac{R(t)}{R_0}-1,0\right],
+\quad
+G_p(t)=\max\left[1-\frac{R(t)}{R_0},0\right].
+```
+
+The integrated proxies are
+
+```math
+\Phi_\mathrm{OH}^{low}
+=
+\int A(t)G_c(t)\exp[-12000/T_g(t)]\,dt,
+```
+
+```math
+\Phi_{\mathrm{H_2O_2,bubble}}^{low}
+=
+\int A(t)G_c(t)\exp[-9000/T_g(t)]\,dt,
+```
+
+```math
+\Phi_{\mathrm{H_2O_2,recomb}}^{low}
+=
+\int
+\left[
+A(t)G_c(t)\exp[-12000/T_g(t)]
+\right]^2 dt,
+```
+
+```math
+\Phi_{\mathrm{H_2O_2}}^{low}
+=
+\Phi_{\mathrm{H_2O_2,bubble}}^{low}
++
+\Phi_{\mathrm{H_2O_2,recomb}}^{low},
+```
+
+```math
+\Phi_\mathrm{SL}^{low}
+=
+\int
+V(t)G_c(t)G_p(t)\exp[-22000/T_g(t)]\,dt,
+```
+
+```math
+\Phi_\mathrm{interface}^{low}
+=
+\int
+A(t)[1+G_e(t)]\exp[-6000/T_g(t)]\,dt,
+```
+
+```math
+\Phi_\mathrm{red}^{low}
+=
+\Phi_\mathrm{consume}^{low}
+=
+\int
+V(t)
+\sigma\left(\frac{T_g(t)-9000}{1200}\right)
+[1+G_p(t)]\,dt,
+```
+
+and
+
+```math
+\Phi_\mathrm{collapse\,work}^{low}
+=
+\int |\dot R(t)|G_p(t)\,dt.
+```
+
+All integrals are evaluated by trapezoidal integration over the last analyzed cycles after clipping negative rates to zero.
+
+### S2.5 Single-Bubble Surrogate Per-Target Errors
+
+The v1 balanced surrogate is a mixture-of-experts MLP trained on standardized log10-transformed valid rows. Its test mean log10 MAE is 1.184 and its mean log-space R2 is 0.919. The per-target test errors are:
+
+| target | log10 MAE | log10 RMSE | R2 log10 |
+|---|---:|---:|---:|
+| Rmax_over_R0 | 0.0338 | 0.0958 | 0.9757 |
+| Rmin_over_R0 | 0.0580 | 0.0998 | 0.8237 |
+| Tmax_K | 0.0696 | 0.1198 | 0.8238 |
+| max_wall_velocity_m_s | 0.1705 | 0.2460 | 0.9366 |
+| collapse_severity | 0.3485 | 0.5020 | 0.9221 |
+| E_abs_proxy_J | 0.1365 | 0.3208 | 0.9770 |
+| Phi_OH_low | 1.1890 | 1.9626 | 0.9140 |
+| Phi_H2O2_low | 0.9159 | 1.5030 | 0.9191 |
+| Phi_H2O2_bubble_low | 0.9133 | 1.5034 | 0.9191 |
+| Phi_H2O2_recomb_low | 2.4446 | 4.0261 | 0.9131 |
+| Phi_SL_low | 3.9687 | 7.1081 | 0.8880 |
+| Phi_interface_low | 0.3856 | 0.6414 | 0.9529 |
+| Phi_red_low | 0.1290 | 0.2801 | 0.9859 |
+| Phi_consume_low | 0.1271 | 0.2795 | 0.9859 |
+| Phi_collapse_work_low | 6.8752 | 14.5581 | 0.8437 |
+
+The full validation/test/OOD table is archived in `manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.md` and `single_bubble_surrogate_errors_v1.csv`.
+
+## S3. Acoustic Fields and Shielding
 
 The unattenuated field is
 
@@ -78,7 +294,7 @@ With graph edges `e=(i,j)`, the diagnostic/regularization term is
 
 The default weights are `lambda_r=0.1` for uniform fields, `1.0` for standing-wave fields and `0.25` for horn near-fields. The lower horn weight prevents the diagnostic from penalizing the intended near-field localization too strongly.
 
-## S3. Population-Prior Worlds
+## S4. Population-Prior Worlds
 
 The Minnaert radius proxy is
 
@@ -221,7 +437,7 @@ and then all five state probabilities are renormalized. The no-threshold paired 
 
 This constraint is intended to formalize the assumption that strong collapse/radical/SL states should be improbable below a radius- and frequency-dependent cavitation threshold. It is not a calibrated threshold law for a specific transducer or reactor.
 
-## S4. Physics-Defined Activity States
+## S5. Physics-Defined Activity States
 
 States are defined as:
 
@@ -297,7 +513,7 @@ z_4 =
 
 `F` is the solver-failure flag or risk signal.
 
-## S5. LABP Closure Loss
+## S6. LABP Closure Loss
 
 The manuscript-level closure is
 
@@ -336,7 +552,7 @@ The training loss is
 
 For `labp_closure_v1_radius`, the current weights are `lambda_s=0.4`, `lambda_sr=0.2`, `lambda_r=0.6` and `lambda_rr=0.1`.
 
-## S6. Observable Heads
+## S7. Observable Heads
 
 For quadrature cell `i`, the damped population weight is
 
@@ -390,7 +606,7 @@ Y_\mathrm{KI}=
 
 SCL is represented only through pre-specified external correlation proxies. The default display proxy in Figure 7 is `population_fraction_v2`.
 
-## S7. External Literature Checks
+## S8. External Literature Checks
 
 Literature data are not used for training. The external checks are:
 
@@ -418,7 +634,7 @@ D_\mathrm{corr}=
 
 Digitized literature values are approximate and used for trend, correlation and ordering checks, not absolute calibration.
 
-## S8. Internal Validation and Sensitivity Tables
+## S9. Internal Validation and Sensitivity Tables
 
 The internal validation evidence package is provided in `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`.
 It contains:
@@ -429,7 +645,7 @@ It contains:
 
 The corresponding machine-readable tables are stored in `manuscript/supplementary_tables/*.csv`.
 
-## S9. External Uncertainty-Band and Ordering Diagnostics
+## S10. External Uncertainty-Band and Ordering Diagnostics
 
 The manuscript does not report calibrated experimental prediction intervals. The literature sources generally do not provide enough information on local pressure amplitude, nuclei distribution, acoustic coupling, optical collection, probe chemistry and digitization uncertainty to support calibrated absolute-yield coverage. Instead, the external checks use three narrower diagnostics:
 
@@ -456,7 +672,7 @@ The population-prior ensemble contains 2160 worlds and 144 operating conditions,
 
 These diagnostics should be cited as model-check inclusion or ordering diagnostics. They should not be described as calibrated uncertainty coverage unless future experiments provide calibrated uncertainty models for pressure, nuclei, optics and chemistry.
 
-## S10. Supplementary Figure Captions
+## S11. Supplementary Figure Captions
 
 **Figure S1. High-fidelity residual-corrected OH and H2O2 phase maps.**
 Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived from the reduced air-chemistry representative set. The corrected maps are used as a mechanism-sensitivity stress test rather than as absolute chemical yield predictions. Peak locations shift in most frequency groups, supporting the decision to treat chemical mechanism sensitivity explicitly.

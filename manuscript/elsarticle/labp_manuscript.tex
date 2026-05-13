@@ -111,13 +111,37 @@ where $\lambda_u$ is the attenuation-strength nuisance variable and $C_u(x_i)$ i
 \subsection{Single-bubble response and physical state priors}
 \label{subsec:single-bubble}
 
-Single-bubble dynamics were computed with a Keller--Miksis-type solver over ambient radius, pressure amplitude, frequency and material parameters. The formal low-fidelity dataset contains 100000 sampled cases, with 99830 valid rows and 170 solver failures. Failures were retained as explicit metadata. The current chemical layer uses low-fidelity smooth proxies for OH, H$_2$O$_2$, SL, interfacial ROS and reducing/consuming channels. These proxies are not claimed to be quantitative chemical yields; they define phase-map structure, activity-state priors and surrogate targets.
+Single-bubble dynamics were computed with a Keller--Miksis-type solver over ambient radius, pressure amplitude, frequency and material parameters. The implemented equation uses
+\begin{align}
+\left(1-\frac{\dot R}{c}\right)R\ddot R
+&+
+\frac{3}{2}\left(1-\frac{\dot R}{3c}\right)\dot R^2
+\nonumber\\
+&=
+\frac{1}{\rho}\left(1+\frac{\dot R}{c}\right)F
++\frac{R}{\rho c}\frac{dF}{dt},
+\end{align}
+where
+\begin{equation}
+F=p_B-p_\infty(t)-\frac{2\sigma}{R}-\frac{4\mu\dot R}{R},
+\quad
+p_\infty(t)=p_0-P_a\sin(2\pi ft).
+\end{equation}
+The gas pressure was represented by a polytropic air/vapor model,
+\begin{equation}
+p_B(R)=p_v+
+\left(p_0+\frac{2\sigma}{R_0}-p_v\right)
+\left(\frac{R_0}{R}\right)^{3\gamma},
+\quad
+T_g(R)=T_0\left(\frac{R_0}{R}\right)^{3(\gamma-1)}.
+\end{equation}
+The formal low-fidelity dataset used the adaptive SciPy DOP853 solver for four acoustic cycles, analyzed the last three cycles, and used relative and absolute tolerances of $10^{-6}$ and $10^{-9}$ with a maximum step of one thirtieth of the period. The dataset contains 100000 sampled cases, with 99830 valid rows and 170 solver failures. Failures were retained as explicit metadata and excluded from surrogate regression; they include solver exceptions, integration failure, non-finite traces, $R\le0.02R_0$ and wall velocities above $0.8c$. The current chemical layer uses low-fidelity smooth proxies for OH, H$_2$O$_2$, SL, interfacial ROS and reducing/consuming channels. These proxies are not claimed to be quantitative chemical yields; they define phase-map structure, activity-state priors and surrogate targets.
 
 The single-bubble response vector is
 \begin{equation}
 q_\phi=S_\phi(R_0,P_a^\mathrm{eff},f,\mathbf m),
 \end{equation}
-where $S_\phi$ is the trained surrogate. The current strongest balanced surrogate is a mixture-of-experts MLP with test mean log$_{10}$ MAE 1.184 and mean $R^2_{\log_{10}}$ of 0.919 on the low-fidelity outputs.
+where $S_\phi$ is the trained surrogate. The current strongest balanced surrogate is a mixture-of-experts MLP with test mean log$_{10}$ MAE 1.184 and mean $R^2_{\log_{10}}$ of 0.919 on the low-fidelity outputs. Per-target surrogate errors and split-level failure counts are reported in the Supplementary Information. The most accurate targets are geometric and thermodynamic features such as $R_\mathrm{max}/R_0$, $T_\mathrm{max}$ and $E_\mathrm{abs}$, whereas sparse proxies such as SL and collapse-work have larger log-space errors and are interpreted only as regime-structure indicators.
 
 A reduced air-chemistry residual-correction layer was trained on 1084 representative high-fidelity chemistry points. It is used to test chemical-mechanism sensitivity and to generate corrected OH/H$_2$O$_2$ phase maps, not as a calibrated absolute-yield chemistry model.
 
