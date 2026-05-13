@@ -229,7 +229,7 @@
 
 | 状态 | 优先级 | 章节 | 任务 | 完成标准 |
 |---|---|---|---|---|
-| [~] | P0 | Abstract | 写清 LABP 不是 direct ML | `manuscript/labp_manuscript_draft_v0.md` 已有 abstract v0；待压缩成投稿版 |
+| [x] | P0 | Abstract | 写清 LABP 不是 direct ML | `manuscript/labp_manuscript_draft_v0.md` 已改为投稿版 Abstract；238 words，Highlights 为 5 条短句 |
 | [~] | P0 | Introduction | 写多指标不等价和文献动机 | 初稿已区分 RSC 2025、Kanthale、Zhu 2025 边界；待扩写和补引用 |
 | [~] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 主文 Methods 已重写为投稿式结构；high-fidelity chemistry 标为 pending |
 | [~] | P0 | Section 3 | 写 physics-defined latent states | 主文保留 `pi_phys` 关键公式；state-score 细节已移入 `manuscript/supplementary_information_draft_v0.md` |

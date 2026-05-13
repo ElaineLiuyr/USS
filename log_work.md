@@ -67,3 +67,4 @@
 | 2026-05-12 | 建立 reproduce_all artifact 复现入口 | 已新增 `configs/reproduce_all.yaml` 和 `scripts/reproduce_all.py`；默认复现主图/诊断/汇总表，12 个快速步骤全部通过 | [reproduce_all](docs/work/2026-05-12_reproduce_all.md) |
 | 2026-05-12 | 生成中文阶段性结果讨论文档 | 已将当前实验链条、关键数值、消融、外部文献检查、限制和专家讨论问题整理到 `result.md` | [result](result.md) |
 | 2026-05-13 | 闭合 RSC 2025 可复现数据并精修 Figure 4 | 已抽取 RSC ESI SL/SCL setting-level 数据；明确 KI/H₂O₂/ROS 只使用 reported correlations；Figure 4 v2 已导出，复现入口 ok=33 | [rsc_data_closure_and_fig4_v2](docs/work/2026-05-13_rsc_data_closure_and_fig4_v2.md) |
+| 2026-05-13 | 压缩投稿版 Abstract 和 Highlights | Abstract 已改为 238 words；Highlights 压缩为 5 条短句，突出 LABP closure、物理状态、消融和文献 model-checking | [abstract_highlights_submission](docs/work/2026-05-13_abstract_highlights_submission.md) |
