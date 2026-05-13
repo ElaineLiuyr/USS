@@ -230,8 +230,8 @@
 | 状态 | 优先级 | 章节 | 任务 | 完成标准 |
 |---|---|---|---|---|
 | [x] | P0 | Abstract | 写清 LABP 不是 direct ML | `manuscript/labp_manuscript_draft_v0.md` 已改为投稿版 Abstract；238 words，Highlights 为 5 条短句 |
-| [~] | P0 | Introduction | 写多指标不等价和文献动机 | 初稿已区分 RSC 2025、Kanthale、Zhu 2025 边界；待扩写和补引用 |
-| [~] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 主文 Methods 已重写为投稿式结构；high-fidelity chemistry 标为 pending |
+| [x] | P0 | Introduction | 写多指标不等价和文献动机 | 已重写为投稿版；明确多指标不等价、active-bubble 既有基础、direct ML 边界和 LABP 贡献 |
+| [~] | P0 | Section 2 | 写 single-bubble chemo-dynamics | 主文 Methods 已重写为投稿式结构；需同步 high-fidelity residual correction 作为 sensitivity/stress-test 层 |
 | [~] | P0 | Section 3 | 写 physics-defined latent states | 主文保留 `pi_phys` 关键公式；state-score 细节已移入 `manuscript/supplementary_information_draft_v0.md` |
 | [~] | P0 | Section 4 | 写 LABP closure | 主文已保留 `n_theta/pi_theta/loss` 关键公式；实现细节已移入补充材料草稿 |
 | [~] | P0 | Section 5 | 写 observable heads | 主文保留通用 head 和 SL/OH 示例；H₂O₂/KI 细节已移入补充材料草稿 |
