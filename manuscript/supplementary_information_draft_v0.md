@@ -9,6 +9,8 @@ This draft collects implementation-level equations, parameter choices, sensitivi
 | Component | Config / script | Main outputs |
 |---|---|---|
 | single-bubble 100k dataset | `configs/single_bubble_dataset_v1_100k.yaml`, `scripts/run_dataset_v1_cpu_parallel.py` | `data/single_bubble/dataset_v1_100k_low_fidelity.csv` |
+| high-fidelity chemistry sensitivity | `configs/high_fidelity_points.yaml`, `scripts/run_high_fidelity_points.py`, `scripts/analyze_high_fidelity_v0.py` | `results/high_fidelity/mechanism_sensitivity.md` |
+| residual correction sensitivity | `configs/residual_correction_v0.yaml`, `scripts/train_residual_correction.py`, `scripts/apply_residual_correction_phase_maps.py` | `results/high_fidelity/residual_correction_v0/`, `results/high_fidelity/corrected_phase_maps_summary.md` |
 | surrogate training | `configs/single_bubble_surrogate_v1.yaml`, `scripts/train_single_bubble_surrogate.py` | `models/single_bubble_surrogate/`, `results/surrogate/` |
 | population-prior worlds | `configs/population_prior_v1_2k.yaml`, `scripts/run_population_prior_smoke.py` | `data/virtual_worlds/population_prior_v1_2k/` |
 | LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml` | `results/labp/labp_closure_v1*/` |
@@ -211,7 +213,35 @@ and
 
 All integrals are evaluated by trapezoidal integration over the last analyzed cycles after clipping negative rates to zero.
 
-### S2.5 Single-Bubble Surrogate Per-Target Errors
+### S2.5 High-Fidelity Residual-Correction Sensitivity
+
+The high-fidelity chemistry path is a sensitivity stress test, not an experimental calibration of the OH/H2O2 observable heads. The v0 representative set contains 1084 points selected from over-hot, high-temperature, radical-producing, SL-active, threshold-mixed, high-pressure and control strata. Two high-fidelity runs failed through KM re-integration overflow and are retained in `data/single_bubble/high_fidelity_failures.csv`. The residual-correction model therefore uses 1082 valid rows.
+
+The reduced chemistry target is the clipped log-space residual
+
+```math
+\Delta_\psi=
+\log_{10}(q_\mathrm{high}+\epsilon)
+-
+\log_{10}(q_\mathrm{low}+\epsilon),
+\quad
+\Delta_\psi\in[-80,25].
+```
+
+The clipping is not a cosmetic detail: the reduced chemistry and the smooth low-fidelity proxies differ by very large factors. On the representative set, the median high-minus-low residuals are -21.86 log10 units for OH and -42.32 log10 units for H2O2. The corresponding low-versus-high Spearman correlations are 0.565 and 0.566.
+
+Residual-correction test performance is:
+
+| target | test delta MAE | test delta RMSE | test delta R2 | interpretation |
+|---|---:|---:|---:|---|
+| OH residual | 13.18 | 18.21 | 0.641 | usable for coarse mechanism-sensitivity mapping |
+| H2O2 residual | 17.30 | 23.08 | 0.323 | weak; only suitable for stress-test visualization |
+| reducing-channel residual | 13.21 | 18.26 | 0.639 | coarse sensitivity signal |
+| consumption residual | 19.15 | 26.83 | -0.007 | not reliable as a quantitative correction |
+
+Applying this model to the five-frequency phase-map grid gives median predicted shifts of -78.26 log10 units for OH and -78.05 log10 units for H2O2. Peak locations change in four of five frequency groups for both OH and H2O2, with median absolute pressure shift 0.167 MPa. These corrected maps should therefore be read as evidence that chemical mechanism choice can move inferred optimum regions. They should not be used as calibrated absolute yields, nor as proof that the OH/H2O2 heads are chemically validated.
+
+### S2.6 Single-Bubble Surrogate Per-Target Errors
 
 The v1 balanced surrogate is a mixture-of-experts MLP trained on standardized log10-transformed valid rows. Its test mean log10 MAE is 1.184 and its mean log-space R2 is 0.919. The per-target test errors are:
 
@@ -694,12 +724,12 @@ These diagnostics should be cited as model-check inclusion or ordering diagnosti
 ## S11. Supplementary Figure Captions
 
 **Figure S1. High-fidelity residual-corrected OH and H2O2 phase maps.**
-Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived from the reduced air-chemistry representative set. The corrected maps are used as a mechanism-sensitivity stress test rather than as absolute chemical yield predictions. Peak locations shift in most frequency groups, supporting the decision to treat chemical mechanism sensitivity explicitly.
+Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived from the reduced air-chemistry representative set. The residual model has large clipped log-space errors and is used as a mechanism-sensitivity stress test rather than as absolute chemical yield prediction or OH/H2O2-head validation. Peak locations shift in most frequency groups, supporting the decision to treat chemical mechanism sensitivity explicitly.
 
 File: `figures/draft/Fig2_phase_maps_corrected.png`
 
 **Figure S2. High-fidelity chemistry sensitivity.**
-The high-fidelity representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, over-hot and boundary regimes. The large residual range motivates a residual-correction model and cautions against interpreting the low-fidelity chemical proxies as quantitative yields.
+The high-fidelity representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, over-hot and boundary regimes. The residual range spans many log units and motivates a clipped residual-correction model; the figure should be read as chemical-mechanism sensitivity, not calibrated yield validation.
 
 File: `figures/draft/high_fidelity_v0_sensitivity.png`
 

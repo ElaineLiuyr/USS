@@ -44,12 +44,12 @@ File: `figures/draft/Fig7_external_literature_checks_v1.png`
 ## Supplementary Figures
 
 **Figure S1. High-fidelity residual-corrected OH and H2O2 phase maps.**
-Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived from the reduced air-chemistry representative set. The corrected maps are used as a mechanism-sensitivity stress test rather than as absolute chemical yield predictions. Peak locations shift in most frequency groups, supporting the need to treat chemical mechanism sensitivity explicitly.
+Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived from the reduced air-chemistry representative set. The residual model has large clipped log-space errors and is used as a mechanism-sensitivity stress test rather than as absolute chemical yield prediction or OH/H2O2-head validation. Peak locations shift in most frequency groups, supporting the need to treat chemical mechanism sensitivity explicitly.
 
 File: `figures/draft/Fig2_phase_maps_corrected.png`
 
 **Figure S2. High-fidelity chemistry sensitivity.**
-The high-fidelity representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, over-hot and boundary regimes. The residual range motivates the residual-correction model and cautions against interpreting low-fidelity chemical proxies as quantitative yields.
+The high-fidelity representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, over-hot and boundary regimes. The residual range spans many log units and motivates a clipped residual-correction model; the figure should be read as chemical-mechanism sensitivity, not calibrated yield validation.
 
 File: `figures/draft/high_fidelity_v0_sensitivity.png`
 
