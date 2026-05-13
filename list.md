@@ -271,9 +271,20 @@
 | [x] | P0 | no-state control 不够 capacity-matched | 增加 radius-resolved no-state population baseline，保留 radius/shielding/energy/threshold 但去掉 state `s` | `results/ablations/radius_no_state/`；`manuscript/supplementary_tables/major_revision_baselines_v1.*` | radius no-state test log10 MAE 0.614、radius MAE 0.00541；半径有用但 state-resolved LABP 仍更强且可解释 |
 | [x] | P1 | high-fidelity chemistry 表述可能被误解为验证 | 在主文加入 residual correction 性能、适用范围和 large log-shift 限制 | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md` | 已报告 residual correction test ΔMAE/R²、representative-set residual、corrected phase-map large shifts；明确不作为 OH/H₂O₂ head validation |
 | [x] | P1 | external checks mapping 不透明 | 明确 Kanthale power-pressure mapping、one-point calibration、global/within-frequency metrics；RSC 改称 summary-statistic correlation check 并报告所有 SCL proxy sensitivity | `manuscript/elsarticle/labp_manuscript.tex`；`results/literature/external_mapping_audit/`；`manuscript/supplementary_tables/external_check_mapping_audit_v1.*` | 已明确 Kanthale 映射公式、压力/频率匹配、one-point calibration 规则；RSC 改为 Fig.15 summary-statistic correlation check，并报告 7 个 SCL proxies |
-| [ ] | P1 | figures 太密 | 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI | `figures/draft/*_submission.*` | PDF 中主要轴、色标和 panel label 可读 |
+| [ ] | P0 | v1 仍是 joint amortized closure，而非训练时强制 latent integration | 补一个 integrated-head LABP prototype：模型只预测 radius-state distribution，再由 fixed observable heads 计算 `Y_hat` 并参与训练；若性能较弱也作为 mechanistic-consistency model 报告 | `configs/labp_integrated_head_v1.yaml`；`scripts/train_labp_integrated_head.py`；`results/labp/labp_integrated_head_v1/`；SI 表 | 与 joint v1、latent-to-observable consistency audit 对照；明确 integrated-head 模型是否能在可接受误差下保持可解释闭合 |
+| [ ] | P0 | block-split validation 虽已完成，但主文呈现不足 | 将 leave-frequency-out、leave-reactor-out、leave-nuisance-family-out 从补充诊断提升到主文/图表摘要，并明确不是 random split | `manuscript/elsarticle/labp_manuscript.tex`；`figures/draft/Fig6*_submission.*`；`manuscript/supplementary_tables/grouped_validation_v1.*` | 读者无需查脚本即可看到 grouped split 设计、fold 数、关键误差和它比 random split 更难 |
+| [ ] | P0 | Kanthale `W -> P_a` 线性映射仍有人为性 | 增加 pressure mapping sensitivity：linear vs sqrt mapping、`P_min/P_max` 扰动、nearest-frequency vs interpolation/weighted-nearest 对趋势指标的影响 | `results/literature/kanthale_mapping_sensitivity/`；`manuscript/supplementary_tables/kanthale_mapping_sensitivity_v1.*`；主文/SI 简述 | Spearman、trend sign、peak-order 指标在合理 mapping 扰动下稳定；若不稳定则明确降级结论 |
+| [ ] | P0 | `s4` over-hot consuming 统计支持偏弱 | 做 `s4` sensitivity：去掉 `s4` 并入 `s3`、改变 over-hot threshold、比较 SL/H₂O₂/KI decomposition 与核心消融结论 | `results/states/s4_merge_sensitivity/`；`figures/draft/s4_sensitivity.*`；SI 表 | 明确 `s4` 是 rare stress-state；证明核心多指标不等价结论不依赖 14 个 dominant `s4` cases |
+| [ ] | P0 | “high-fidelity chemistry” 术语仍可能过强 | 全文将主要表述改为 `reduced-chemistry sensitivity module` 或 `reduced air-chemistry residual stress test`，只在历史文件/数据名中保留 high-fidelity | `manuscript/elsarticle/labp_manuscript.tex`；SI；`result.md`；claim audit | 不暗示完整热传导、蒸发冷凝、气液传质和 detailed chemistry calibration；OH/H₂O₂ 仍只作机制敏感性 |
+| [ ] | P0 | 代码/数据可用性仍不够具体 | 准备匿名 review artifact 或最小复现包：`reproduce_all.py`、配置、摘要结果、文献抽取表、轻量图表数据和 README | `release/review_artifact/` 或 `docs/review_artifact_manifest.md`；`docs/data_code_availability.md` | 不依赖大模型权重即可复现实验摘要表和主图；包含 license、环境、入口命令和 DOI/URL 占位 |
+| [ ] | P1 | scalar baseline 结果很强但摘要/结论强调不足 | 修改 Abstract/Conclusions：强调 strengthened scalar bottlenecks 仍失败，限制来自 information bottleneck 而非 decoder 过弱 | `manuscript/elsarticle/labp_manuscript.tex` | 摘要避免过度“predicts”，改为 jointly predicts + latent consistency audit；结论突出 nonlinear scalar 和 PCA scalar 仍失败 |
+| [ ] | P1 | radius no-state baseline 需要更醒目 | 重排 Figure 6 或补充图：分成 direct predictors、population without states、state-resolved LABP 三组展示 | `figures/draft/Fig6_internal_validation_submission.*`；caption | 读者能直接看到 radius-only no-state 与 state-resolved LABP 的公平对照 |
+| [ ] | P1 | figures 太密 | 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；优先把 Fig.6 拆成 prediction/baseline 与 mechanism ablation，把 Fig.7 拆成 external checks 与 RSC proxy sensitivity | `figures/draft/*_submission.*` | PDF 中主要轴、色标和 panel label 可读；caption 标清 virtual-world vs literature-check 数据来源 |
+| [ ] | P1 | cycle 数可能影响单泡 regime classification | 做 4 vs 8 vs 12 acoustic cycles 小规模 convergence check，比较 `Tmax/Rmax/proxy/state` 分类稳定性 | `results/single_bubble/cycle_convergence/`；SI 表/图 | 说明当前 4-cycle 设置足以支撑 low-fidelity state prior；若差异大，则限定适用范围 |
+| [ ] | P1 | polytropic low-fidelity 限制需要前置 | 在 Methods 末尾提前说明 polytropic air/vapor model 服务于 low-fidelity state prior，不是定量产率模型 | `manuscript/elsarticle/labp_manuscript.tex` | 限制不只出现在 Limitations，Methods 中读者可直接看到物理近似边界 |
 | [ ] | P1 | terminology dense | 增加 nomenclature / symbol table | `manuscript/elsarticle/labp_manuscript.tex` 或 SI | 覆盖 `xi,u,q_phi,S_phi,n_u,n_theta,pi,Q,C` 等符号 |
-| [ ] | P1 | artifact 不够具体 | 准备匿名 review artifact / release checklist | `docs/data_code_availability.md`；release archive | 明确 repo、archive、license 和 DOI 占位替换计划 |
+| [ ] | P1 | 术语和命名可能混淆 | 全文术语 pass：外部文献部分统一用 `model checking`，避免 `validation`；`Pi-like/tree` 改为 `dimensionless-group tree baseline` | `manuscript/elsarticle/labp_manuscript.tex`；SI；captions | 外部文献不暗示严格 validation；`\pi_theta` 与 dimensionless groups 不混淆 |
+| [ ] | P1 | references 偏少 | 补充 Keller-Miksis、active bubble population、SL/SCL、KI、OH/TA、shielding、dosimetry 基础文献 | `docs/references/references.bib`；LaTeX citations | 主文参考文献数量和覆盖面足以支撑 Ultrasonics Sonochemistry 读者评估 |
 
 ⸻
 
@@ -311,7 +322,15 @@
 30. `[x]` 增强 scalar activity baseline 和 capacity-matched radius-resolved no-state population baseline。
 31. `[x]` 修正 high-fidelity chemistry 表述，加入 residual correction 性能、适用范围和 large log-shift 限制。
 32. `[x]` 修正 external checks mapping，明确 Kanthale pressure-power mapping、one-point calibration、RSC summary-statistic correlation check 和 SCL proxy sensitivity。
-33. `[ ]` 下一步：改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
+33. `[ ]` 下一步：实现 integrated-head LABP prototype，使训练图中 `Y_hat` 由预测 radius-state distribution 经 fixed heads 积分得到。
+34. `[ ]` 把 grouped / out-of-prior validation 提升到主文和 Figure 6 submission 版，而不是只作为补充诊断。
+35. `[ ]` 做 Kanthale pressure mapping sensitivity：linear/sqrt、`P_min/P_max` 扰动、nearest/interpolated frequency mapping。
+36. `[ ]` 做 `s4` merge/threshold sensitivity，证明 over-hot rare stress-state 不支配主结论。
+37. `[ ]` 全文术语降级：`high-fidelity chemistry` 改为 reduced-chemistry sensitivity/stress test；外部文献统一写 model checking。
+38. `[ ]` 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
+39. `[ ]` 做 4 vs 8 vs 12 cycles 的单泡 cycle-convergence check。
+40. `[ ]` 增加 nomenclature、补基础参考文献、前置 polytropic model 限制。
+41. `[ ]` 准备匿名 review artifact / 最小复现包。
 
 ⸻
 
