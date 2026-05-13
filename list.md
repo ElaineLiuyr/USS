@@ -34,7 +34,7 @@
 | [x] | P0 | 锁定三组外部验证集 | `docs/literature_validation_protocol.md` | 明确 Kanthale、RSC 2025、Juretic 各自验证什么 |
 | [x] | P0 | 制定文献数据不参与训练规则 | 协议文档中的 “No literature fitting” 小节 | 明确 one-point calibration、normalized trend、correlation matrix 规则 |
 | [x] | P0 | 提取 Kanthale 2008 数据 | `data/literature/kanthale_2008.csv` | 包含频率、功率、SL、H₂O₂、单位和数据来源 |
-| [~] | P0 | 提取 RSC 2025 多指标数据 | `data/literature/rsc_2025.csv` | 包含 SL、SCL、KI/I₃⁻、ROS、H₂O₂、频率、功率、体积 |
+| [x] | P0 | 闭合 RSC 2025 多指标验证数据 | `data/literature/rsc_2025.csv`；`data/literature/extracted/rsc_2025_reported_correlations.csv`；`docs/literature_rsc_2025_data_closure.md` | ESI Tables S3-S6 的 setting-level SL/SCL 已完整抽取；KI/I₃⁻、ROS、H₂O₂ 使用 Fig. 15 reported correlations，不声称 ESI 提供逐设置原始 dosimetry 数据 |
 | [x] | P0 | 提取 Juretic 2015 OH/TA 数据 | `data/literature/juretic_2015.csv` | Fig. 9 batch/flow energy-density 与 Fig. 6 flow-rate vs 2-HTA 已近似数字化；exact RTD 未报道 |
 | [x] | P1 | 记录每个文献数据的不确定性 | `docs/literature_uncertainty.md` | 明确缺失声压、nuclei distribution、标定方式等限制 |
 | [x] | P1 | 建立 Zhu 2025 baseline 信息 | `docs/baseline_zhu_2025.md` | 明确 CatBoost/Π-groups baseline 的输入、输出和对照方式 |
@@ -217,7 +217,7 @@
 | [x] | P0 | Figure 1 | Framework | 已生成 `figures/draft/Fig1_framework_v1.png` 和 PDF，显示声场、单泡、物理状态、LABP、observable heads、文献只验证 |
 | [x] | P0 | Figure 2 | Single-bubble phase maps | 已生成 `figures/draft/Fig2_phase_maps_multifrequency_features.png`，显示多频 `Tmax`, OH, H₂O₂, SL |
 | [x] | P0 | Figure 3 | Physics-defined state partition | 已生成 `figures/draft/Fig3_state_partition_multifrequency.png`，显示 s0-s4 来自单泡物理相图 |
-| [~] | P0 | Figure 4 | Latent population predictions | 草图已生成 `figures/draft/Fig4_radius_binned_latent_population_v1.png`；主文版式待精修 |
+| [x] | P0 | Figure 4 | Latent population predictions | 已生成主文版 `figures/draft/Fig4_radius_binned_latent_population_v2.png` 和 PDF；包含 simulation、LABP prediction、absolute error、panel 数据与 caption notes |
 | [x] | P0 | Figure 5 | Observable decomposition | 已生成 `figures/draft/Fig5_observable_decomposition_v1.png` 和 PDF，显示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
 | [x] | P0 | Figure 6 | Internal validation + ablation | 已更新 `figures/draft/Fig6_internal_validation_ablation_v3.png` 和 PDF；threshold gate 已加入内部验证总表和 D/G/H panels |
 | [x] | P0 | Figure 7 | External literature checks | 已生成 Kanthale + Juretic + RSC 2025 草图 |
@@ -261,12 +261,12 @@
 
 ## 16. 当前最优执行顺序
 
-1. `[~]` 锁定文献验证协议和三个数据表。
+1. `[x]` 锁定文献验证协议和三个数据表。
 2. `[x]` 实现 Keller-Miksis 单泡 solver。
 3. `[x]` 实现 low-fidelity OH/H₂O₂/SL/interface/reducing proxies。
 4. `[x]` 生成 10^5 级 low-fidelity 单泡数据。
 5. `[x]` 用相图定义 s0-s4 和 `pi_phys`。
-6. `[~]` 训练 single-bubble surrogate。
+6. `[x]` 训练 single-bubble surrogate。
 7. `[x]` 构造 population-prior worlds smoke test。
 8. `[x]` 实现 LABP closure smoke test。
 9. `[x]` 扩展 virtual worlds 后训练 LABP reduced-order closure v1。
@@ -284,7 +284,7 @@
 21. `[x]` 把 threshold diagnostic 汇入内部验证总表和 Figure 6 v3。
 22. `[x]` 整理 internal validation / ablation / sensitivity 总证据表。
 23. `[x]` 完成投稿前 claim audit。
-24. `[~]` 完成剩余主图和论文初稿；Fig1-Fig7 草图已有，下一步建议开始全文投稿版压缩。
+24. `[~]` 完成剩余论文初稿和补充图整理；Fig1-Fig7 主图链条已有，下一步建议开始全文投稿版压缩。
 
 ⸻
 

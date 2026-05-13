@@ -1,0 +1,10 @@
+metric,value,notes
+setting_rows,120.0,3 volumes x 4 powers x 10 frequencies from ESI SL/SCL tables.
+sl_scl_complete_rows,120.0,Rows with setting-level SL and SCL ASA values.
+dosimetry_setting_level_rows,0.0,KI/H2O2/ROS raw setting-level data are not published in ESI; Fig.12 is graphical only.
+reported_correlation_rows,20.0,Pearson and Spearman values transcribed in data/literature/extracted/rsc_2025_reported_correlations.csv.
+middle_frequency_peak_support,48.0,Rows in RSC middle-frequency band 200-760 kHz.
+SL_raw_max,160905.0,Maximum SL_raw in extracted ESI setting-level table.
+SCL_raw_max,256041.0,Maximum SCL_raw in extracted ESI setting-level table.
+SL_Peff_pct_mean_max,134.21,Maximum SL_Peff_pct_mean in extracted ESI setting-level table.
+SCL_Peff_pct_mean_max,198.57,Maximum SCL_Peff_pct_mean in extracted ESI setting-level table.

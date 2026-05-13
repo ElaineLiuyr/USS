@@ -60,9 +60,16 @@ data/literature/kanthale_2008.csv
 
 ```text
 data/literature/rsc_2025.csv
+data/literature/extracted/rsc_2025_reported_correlations.csv
 ```
 
-必要字段：
+当前使用规则：
+
+* `data/literature/rsc_2025.csv` 只承载 ESI Tables S3-S6 可复现抽取的 setting-level SL/SCL ASA 与 Peff 数据；
+* `data/literature/extracted/rsc_2025_reported_correlations.csv` 承载 Fig. 15 reported Pearson/Spearman correlations；
+* KI/I₃⁻、ROS、H₂O₂ 没有在 ESI 中提供逐设置原始表，不能写成完整 setting-level raw dosimetry extraction。
+
+`rsc_2025.csv` 必要字段：
 
 * `source_id`
 * `setting_id`
@@ -74,7 +81,7 @@ data/literature/rsc_2025.csv
 * `KI_I3_raw`
 * `ROS_raw`
 * `H2O2_raw`
-* `figure_or_table`
+* `source_figure`
 * `notes`
 
 ## 验证集 C：Juretic 2015
@@ -143,4 +150,3 @@ D_\mathrm{corr} =
 * 是否存在补充数据；
 * 是否需要图像数字化；
 * 是否报告真实声压、calorimetric power、nuclei distribution 或脱气条件。
-

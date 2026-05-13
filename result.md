@@ -46,7 +46,8 @@ single-bubble Keller-Miksis simulation
 - population-prior virtual worlds。
 - LABP v1 radius-binned closure。
 - LABP v2 corrected/formal closure。
-- Figure 1-7 草图和内部验证总表。
+- RSC 2025 setting-level SL/SCL ESI 数据表和 reported correlation matrix。
+- Figure 1-7 主图草图，其中 Figure 4 已升级为主文版 v2。
 
 复现命令：
 
@@ -57,7 +58,7 @@ conda run -n SNN python scripts/reproduce_all.py
 最近一次 artifact-mode 复现结果：
 
 - 12/12 个快速复现步骤通过。
-- 32 个 prerequisites / steps / expected artifacts 全部 ok。
+- 33 个 prerequisites / steps / expected artifacts 全部 ok。
 - 没有 missing 或 failed artifact。
 
 ---
@@ -315,7 +316,13 @@ Juretic Fig. 6 检查：
 
 ### 8.2 RSC 2025：多指标相关性结构
 
-当前使用 RSC 2025 reported correlations，而不是完整 114 条设置的全数据训练。
+当前 RSC 2025 数据闭合方式更严格：ESI Tables S3-S6 提供了 setting-level SL/SCL ASA 和 Peff 数据；KI/I3-、H2O2 和 total ROS 没有在 ESI 中提供逐设置原始表，因此只使用文章 Fig. 15 reported correlations 做多指标相关性检查。
+
+当前已生成：
+
+- `data/literature/rsc_2025.csv`：120 行 SL/SCL setting-level ESI 数据，覆盖 3 个体积、4 个功率和 10 个频率。
+- `data/literature/extracted/rsc_2025_reported_correlations.csv`：20 行 Pearson/Spearman reported correlations。
+- `docs/literature_rsc_2025_data_closure.md`：数据闭合和限制说明。
 
 selected SCL proxy：`population_fraction_v2`。
 
@@ -356,7 +363,7 @@ SCL proxy sensitivity 显示：
 | Figure 1 | framework：声场 -> 单泡 -> states -> LABP -> heads -> literature check | 已生成 |
 | Figure 2 | multi-frequency single-bubble phase maps + corrected maps | 已生成 |
 | Figure 3 | physics-defined state partition | 已生成 |
-| Figure 4 | latent radius-state population prediction | 已生成草图，主文版式仍可精修 |
+| Figure 4 | latent radius-state population prediction | 已生成主文版 v2，包含 simulation、LABP prediction 和 absolute error，并导出 PNG/PDF/panel 数据 |
 | Figure 5 | observable decomposition | 已生成 |
 | Figure 6 | internal validation + ablation | 已生成 v3，内部验证链条已闭合 |
 | Figure 7 | external literature checks | 已生成 |
@@ -415,11 +422,11 @@ SCL proxy sensitivity 显示：
    - 不建议写“high-fidelity chemistry predicts true OH/H2O2 yields”。
 
 4. RSC 2025 model-checking 是否足够？
-   - 目前主要使用 reported correlation matrix。
-   - 如果能进一步提取 114 个设置的完整数据，将显著增强外部验证说服力。
+   - 目前使用 ESI 的 setting-level SL/SCL 表和 Fig. 15 reported correlation matrix。
+   - KI/I3-、H2O2、total ROS 的逐设置原始数据没有在 ESI 中公开，因此不能声称已提取完整多指标 setting-level 数据。
 
 5. Figure 4 是否需要升级为空间分辨图？
-   - 当前是 radius-binned `n(R0,s)`。
+   - 当前主文版是 radius-binned `n(R0,s)` true/pred/error。
    - 如果专家认为“spatio-temporal distribution”对 Ultrasonics Sonochemistry 更重要，可以加一张 supplement 展示 `N(x)` 或 `state fraction(x)`。
 
 6. 是否需要小规模自有实验？

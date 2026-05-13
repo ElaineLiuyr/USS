@@ -42,15 +42,15 @@
 
 已知可用信息：
 
-* 114 个设置；
+* ESI Tables S3-S6 给出 120 个 SL/SCL setting-level 表格值；
 * 频率：22-2000 kHz；
 * loading power：10-40 W；
 * 体积：200-400 mL；
-* 已从正文提取部分相关性系数。
+* 已从正文 Fig. 15 提取 reported Pearson/Spearman 相关性系数。
 
 主要不确定性：
 
-* 图中曲线需要数字化才能得到每个 setting 的完整数据；
+* KI/I3-/ROS/H2O2 的逐设置原始表没有在 ESI 中公开，当前只能使用 reported correlation matrix；
 * SCL 与图像处理、阈值、曝光和 luminol 条件相关；
 * loading power 不等于局部声压；
 * KI/I3- 是 net oxidation outcome，不是绝对 ROS。
@@ -58,10 +58,11 @@
 当前状态：
 
 * PDF 已下载；
+* 官方 ESI PDF 已下载；
 * 全页图像已导出；
-* `data/literature/rsc_2025.csv` 已建立表头；
+* `data/literature/rsc_2025.csv` 已抽取 120 行 SL/SCL setting-level ESI 数据；
 * `data/literature/extracted/rsc_2025_reported_correlations.csv` 已记录正文报告的相关性系数；
-* 完整 114-setting 数据待图像数字化或补充数据获取。
+* `docs/literature_rsc_2025_data_closure.md` 已记录数据闭合范围和不可过度声称的部分。
 
 ## Juretic 2015
 
@@ -93,4 +94,3 @@
 * `data/literature/juretic_2015.csv` 已建立表头；
 * `data/literature/extracted/juretic_2015_table1_gas_sparging_rates.csv` 已提取 Table 1；
 * batch/flow validation 曲线待图像数字化。
-

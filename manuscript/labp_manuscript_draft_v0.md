@@ -27,7 +27,7 @@ Acoustic cavitation; sonochemistry; latent bubble population; Keller-Miksis; son
 | Claim | Current evidence | Figure / file | Status |
 |---|---|---|---|
 | Single-bubble physics defines activity regimes | 100k low-fidelity dataset; multi-frequency phase maps; s0-s4 prior | `figures/draft/Fig2_phase_maps_multifrequency_features.png`, `figures/draft/Fig3_state_partition_multifrequency.png` | draft-ready |
-| LABP predicts latent state and observable response in simulated prior worlds | 2160 virtual worlds; LABP v1 test observable log10 MAE 0.634; state-fraction MAE 0.0107 | `results/ablations/labp_closure_v1_summary/summary.md`, `figures/draft/Fig4_radius_binned_latent_population_v1.png` | draft-ready |
+| LABP predicts latent state and observable response in simulated prior worlds | 2160 virtual worlds; LABP v1 test observable log10 MAE 0.634; state-fraction MAE 0.0107 | `results/ablations/labp_closure_v1_summary/summary.md`, `figures/draft/Fig4_radius_binned_latent_population_v2.png` | draft-ready |
 | A single scalar activity is insufficient | single-scalar ablation mean log10 MAE 1.381 and correlation distance 0.938 | `figures/draft/Fig6_internal_validation_ablation_v3.png` | draft-ready |
 | Dynamic radius distribution matters | fixed distribution changes radius-frequency slope from -0.519 to 0.010 | `results/ablations/mechanism_v1/summary.md` | draft-ready |
 | Shielding is mechanistically active | no-shielding shifts high attenuation/high pressure observables upward | `results/ablations/mechanism_v1/summary.md` | draft-ready |

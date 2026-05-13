@@ -49,6 +49,10 @@ prerequisites:
     path: data/literature/extracted/rsc_2025_reported_correlations.csv
     description: Extracted RSC 2025 reported correlation data.
     expensive_to_regenerate: false
+  - id: literature_rsc_setting_level_sl_scl
+    path: data/literature/rsc_2025.csv
+    description: RSC 2025 setting-level SL/SCL ESI table data.
+    expensive_to_regenerate: false
   - id: literature_juretic
     path: data/literature/juretic_2015.csv
     description: Extracted Juretic 2015 model-checking data.
@@ -81,7 +85,11 @@ steps:
     script: scripts/plot_labp_radius_state_predictions.py
     outputs:
       - figures/draft/Fig4_radius_binned_latent_population_v1.png
+      - figures/draft/Fig4_radius_binned_latent_population_v2.png
+      - figures/draft/Fig4_radius_binned_latent_population_v2.pdf
       - results/labp/labp_closure_v1_radius/radius_state_condition_summary.csv
+      - results/figures/fig4_radius_binned_latent_population_v2/condition_metrics.csv
+      - results/figures/fig4_radius_binned_latent_population_v2/caption_and_notes.md
 
   - id: fig5_observable_decomposition
     description: Regenerate observable-head decomposition figure.
@@ -167,7 +175,7 @@ steps:
 expected_artifacts:
   - figures/draft/Fig2_phase_maps_multifrequency_features.png
   - figures/draft/Fig3_state_partition_multifrequency.png
-  - figures/draft/Fig4_radius_binned_latent_population_v1.png
+  - figures/draft/Fig4_radius_binned_latent_population_v2.png
   - figures/draft/Fig6_internal_validation_ablation_v3.png
   - figures/draft/Fig7_external_literature_checks_v1.png
   - results/ablations/summary.md
