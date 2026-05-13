@@ -1,0 +1,9 @@
+{
+  "run_name": "labp_integrated_head_v1",
+  "device": "cuda",
+  "best_epoch": 938,
+  "best_val_loss": 0.0005604914158496106,
+  "checkpoint": "models/labp_closure/labp_integrated_head_v1.pt",
+  "figure": "figures/draft/labp_integrated_head_v1.png",
+  "training_graph": "radius_state_logits -> softmax -> fixed radius-state observable coefficients -> log10 observables"
+}

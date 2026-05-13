@@ -73,6 +73,29 @@ class LABPClosureRadiusMLP(nn.Module):
         return self.observable_head(z), self.state_head(z), self.radius_state_head(z)
 
 
+class IntegratedHeadRadiusMLP(nn.Module):
+    """Radius-state LABP prototype without a direct observable head.
+
+    The model predicts logits for a discretized radius-state population
+    distribution. Observable predictions are computed outside the module by
+    passing the resulting fractions through fixed observable-head coefficients.
+    This intentionally separates the mechanistic integrated-head prototype from
+    the v1 joint amortized closure, which predicts observables and latents in
+    parallel.
+    """
+
+    def __init__(self, arch: LABPClosureArchitecture):
+        super().__init__()
+        if arch.radius_state_dim <= 0:
+            raise ValueError("radius_state_dim must be positive for IntegratedHeadRadiusMLP")
+        self.trunk = _make_trunk(arch.input_dim, arch.hidden_dims, arch.dropout)
+        trunk_dim = arch.hidden_dims[-1] if arch.hidden_dims else arch.input_dim
+        self.radius_state_head = nn.Linear(trunk_dim, arch.radius_state_dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.radius_state_head(self.trunk(x))
+
+
 class SingleScalarActivityClosureMLP(nn.Module):
     """A single-activity bottleneck ablation for non-equivalent observables."""
 

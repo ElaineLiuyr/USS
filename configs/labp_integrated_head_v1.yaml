@@ -1,0 +1,35 @@
+run:
+  name: labp_integrated_head_v1
+  seed: 20260513
+
+inputs:
+  dataset_dir: data/virtual_worlds/labp_closure_v1_radius
+  macro_csv: data/virtual_worlds/population_prior_v1_2k/macro_observables.csv
+  radius_state_observable_csv: data/virtual_worlds/population_prior_v1_2k/radius_state_observable_decomposition.csv
+  joint_v1_results_dir: results/labp/labp_closure_v1_radius
+  latent_consistency_dir: results/labp/latent_head_consistency
+
+outputs:
+  results_dir: results/labp/labp_integrated_head_v1
+  model_dir: models/labp_closure
+  figure: figures/draft/labp_integrated_head_v1.png
+  si_md: manuscript/supplementary_tables/labp_integrated_head_v1.md
+  si_csv: manuscript/supplementary_tables/labp_integrated_head_v1.csv
+
+model:
+  hidden_dims: [224, 224, 112]
+  dropout: 0.05
+
+training:
+  device: auto
+  epochs: 1000
+  batch_size: 128
+  learning_rate: 8.0e-4
+  weight_decay: 1.0e-4
+  patience: 160
+  num_workers: 0
+  observable_loss_weight: 1.0
+  state_loss_weight: 0.05
+  radius_state_loss_weight: 0.15
+  reverse_kl_weight: 0.05
+  gradient_clip_norm: 5.0

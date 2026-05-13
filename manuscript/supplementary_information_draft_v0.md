@@ -13,7 +13,7 @@ This draft collects implementation-level equations, parameter choices, sensitivi
 | residual correction sensitivity | `configs/residual_correction_v0.yaml`, `scripts/train_residual_correction.py`, `scripts/apply_residual_correction_phase_maps.py` | `results/high_fidelity/residual_correction_v0/`, `results/high_fidelity/corrected_phase_maps_summary.md` |
 | surrogate training | `configs/single_bubble_surrogate_v1.yaml`, `scripts/train_single_bubble_surrogate.py` | `models/single_bubble_surrogate/`, `results/surrogate/` |
 | population-prior worlds | `configs/population_prior_v1_2k.yaml`, `scripts/run_population_prior_smoke.py` | `data/virtual_worlds/population_prior_v1_2k/` |
-| LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml` | `results/labp/labp_closure_v1*/` |
+| LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml`, `configs/labp_integrated_head_v1.yaml` | `results/labp/labp_closure_v1*/`, `results/labp/labp_integrated_head_v1/` |
 | mechanism ablations | `configs/population_prior_v1_no_shielding.yaml`, `configs/population_prior_v1_fixed_distribution.yaml` | `results/ablations/mechanism_v1/` |
 | energy-budget ablation | `configs/population_prior_v1_energy_budget.yaml`, `configs/population_prior_v1_no_energy.yaml`, `scripts/analyze_energy_budget_ablation.py` | `results/ablations/no_energy/` |
 | threshold constraint diagnostic | `configs/population_prior_v1_threshold.yaml`, `scripts/analyze_threshold_constraint.py` | `results/ablations/threshold_constraint/` |
@@ -581,6 +581,38 @@ The training loss is
 ```
 
 For `labp_closure_v1_radius`, the current weights are `lambda_s=0.4`, `lambda_sr=0.2`, `lambda_r=0.6` and `lambda_rr=0.1`.
+
+### S6.1 Integrated-Head Prototype
+
+To distinguish the v1 joint amortized closure from a training-time latent-integrated graph, an additional prototype was trained with no direct observable head. The model predicts only the discretized radius-state distribution:
+
+```math
+\hat{\mathbf g}_{b,s}=\operatorname{softmax}(\ell_{\theta,b,s}).
+```
+
+For each virtual world, the population-prior generator exports fixed radius-state observable-head coefficients
+
+```math
+A_{b,s,m}=\frac{Y_{b,s,m}}{g_{b,s}},
+```
+
+with zero coefficients where `g_{b,s}` is numerically zero. The observable prediction used in the training loss is then
+
+```math
+\hat Y_m=\sum_{b,s}\hat g_{b,s}A_{b,s,m}.
+```
+
+The loss combines standardized log-observable MSE with weak state and radius-state KL regularization:
+
+```math
+\mathcal L_\mathrm{int}=
+\operatorname{MSE}(\log_{10}\hat{\mathbf Y},\log_{10}\mathbf Y)
++0.05D_\mathrm{KL}(\mathbf f\|\hat{\mathbf f})
++0.15D_\mathrm{KL}(\mathbf g\|\hat{\mathbf g})
++0.0075D_\mathrm{KL}(\hat{\mathbf g}\|\mathbf g).
+```
+
+The prototype uses float64 training because SL and OH floors can fall below the stable float32 range. On the v1 radius split, the integrated-head prototype gives test mean log10 MAE 0.017, state-fraction MAE 0.00425, radius-state MAE 0.000731 and observable-correlation distance 0.000719. The full table is archived in `manuscript/supplementary_tables/labp_integrated_head_v1.md` and `results/labp/labp_integrated_head_v1/`.
 
 ## S7. Observable Heads
 

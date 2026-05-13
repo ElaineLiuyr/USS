@@ -1,0 +1,4 @@
+split,method,observable_corr_distance
+train,integrated_head,0.0012749420201407498
+val,integrated_head,0.000861697225313587
+test,integrated_head,0.0007188420154077338
