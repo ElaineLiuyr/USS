@@ -1,6 +1,6 @@
 # Supplementary Information Draft v1
 
-Working title: Supplementary Information for "A physics-constrained latent active bubble population model for multi-observable sonochemical activity"
+Working title: Supplementary Information for "A simulation-trained latent active bubble population closure for interpreting non-equivalent sonochemical proxy observables"
 
 This draft collects implementation-level equations, parameter choices, sensitivity checks and reproducibility notes that are too detailed for the main Methods section. The same terminology as the manuscript is used throughout: the latent bubble population is a reduced-order closure over simulated prior worlds, not a direct reconstruction of a unique experimental bubble population.
 
@@ -689,13 +689,21 @@ SCL is represented only through pre-specified external correlation proxies. The 
 
 ## S8. External Literature Checks
 
-Literature data are not used for training. The external checks are:
+Literature data are not used for training. The external checks are qualitative consistency checks:
 
 - Kanthale 2008: normalized SL and H2O2 trend checks.
-- RSC 2025: reported vs model-derived correlation matrix.
+- Zhu et al. 2025: reported vs model-derived correlation matrix.
 - Juretic 2015: batch-flow OH/TA ordering and flow-rate/residence proxy ordering.
 
-### S8.1 Kanthale Power--Pressure Mapping and One-Point Calibration
+### S8.1 Setting-Level Data Audit
+
+The current core literature corpus was audited for strict external setting-level validation data. The audit checks whether the same source provides frequency, pressure or power, reactor descriptors, calibrated local pressure or enough metadata to derive it, nuclei or gas-condition information, and raw SL/OH/H2O2/KI/SCL outputs at the same experimental setting level.
+
+No complete independent setting-level multi-dosimetry dataset is available in the current corpus. Kanthale 2008 provides partial point-level SL and H2O2 digitizations; Juretic 2015 provides partial point-level OH/TA batch-flow and flow-rate data; Zhu et al. 2025 provides complete setting-level SL/SCL tables but not setting-level KI/I3, total ROS or H2O2 raw values. The compact audit table is stored in `manuscript/supplementary_tables/setting_level_external_audit_v1.csv`.
+
+This is why the manuscript describes these comparisons as qualitative external consistency checks rather than complete setting-level external validation.
+
+### S8.2 Kanthale Power--Pressure Mapping and One-Point Calibration
 
 Kanthale 2008 reports acoustic power, not local pressure amplitude. The current check therefore uses an explicit idealized mapping to the standing-wave virtual-reactor pressure grid:
 
@@ -723,7 +731,7 @@ a_m =
 
 In implementation, this scale is computed separately for each observable-frequency series from the first finite positive experimental/model pair in ascending digitized power order. It is used only to inspect raw-scale behavior and nuisance-band inclusion. The primary reported Kanthale comparison uses global and within-frequency normalized trends. The complete mapping and one-point calibration tables are stored in `results/literature/external_mapping_audit/` and `manuscript/supplementary_tables/external_check_mapping_audit_v1.*`.
 
-#### S8.1.1 Kanthale Pressure-Mapping Sensitivity
+#### S8.2.1 Kanthale Pressure-Mapping Sensitivity
 
 Because the Kanthale study reports acoustic power rather than local pressure amplitude, a sensitivity diagnostic varies the idealized `W -> P_a` mapping used in the model check. The scenario set includes:
 
@@ -738,15 +746,15 @@ Across all scenarios, SL remains rank-stable: global Spearman ranges from `0.788
 
 This diagnostic supports using Kanthale as a broad normalized trend model check, especially for SL ranking, while explicitly limiting any claim about calibrated pressure-power mapping, absolute yields or peak-power prediction. The full sensitivity outputs are stored in `results/literature/kanthale_mapping_sensitivity/`, with compact tables in `manuscript/supplementary_tables/kanthale_mapping_sensitivity_v1.*` and the supplementary figure `figures/draft/kanthale_mapping_sensitivity_v1.png`.
 
-### S8.2 RSC 2025 Summary-Statistic Correlation Check
+### S8.3 Zhu et al. 2025 Summary-Statistic Correlation Check
 
-The RSC 2025 check uses manually transcribed reported Pearson and Spearman correlations from Fig. 15. It is therefore a summary-statistic correlation check, not a setting-level validation of the 114 experimental settings. The model-side variables are log10 virtual-world observables for SL, KI/I3-, H2O2 and total ROS. SCL is represented only by predefined correlation proxies derived from the interfacial `s1` state and radius/state information; it is not a trained quantitative head.
+The Zhu et al. 2025 check uses manually transcribed reported Pearson and Spearman correlations from Fig. 15. It is therefore a summary-statistic correlation check, not a setting-level validation of the experimental settings. The model-side variables are log10 virtual-world observables for SL, KI/I3-, H2O2 and total ROS. SCL is represented only by predefined correlation proxies derived from the interfacial `s1` state and radius/state information; it is not a trained quantitative head.
 
 The default display proxy is `population_fraction_v2`, the relative `s1_interfacial_ros` population fraction. All predefined proxy variants are reported in the sensitivity table, including `flux_v1`, `surface_window_v2`, `surface_saturating_v2`, `population_fraction_v2`, `surface_fraction_v2`, `interface_contrast_v2` and `inverse_radius_v2`. For the selected display proxy, Spearman pair MAE is 0.183 and the matrix Frobenius distance is 0.962. Across all seven proxy variants, Spearman pair MAE ranges from 0.183 to 0.400, and the reported SCL-involving Spearman correlations fall within the proxy envelope for 4/4 pairs. Pearson pair MAE ranges from 0.215 to 0.353, with proxy-envelope inclusion for 3/4 SCL-involving Pearson pairs.
 
-The complete RSC proxy-sensitivity table is stored in `results/literature/rsc_2025/scl_proxy_sensitivity.csv` and summarized in `manuscript/supplementary_tables/external_check_mapping_audit_v1.md`.
+The complete Zhu et al. proxy-sensitivity table is stored in `results/literature/rsc_2025/scl_proxy_sensitivity.csv` and summarized in `manuscript/supplementary_tables/external_check_mapping_audit_v1.md`.
 
-### S8.3 Correlation and Ordering Metrics
+### S8.4 Correlation and Ordering Metrics
 
 Correlation-matrix distance is
 
@@ -795,7 +803,7 @@ These controls support a narrower conclusion: radius information is useful even 
 The manuscript does not report calibrated experimental prediction intervals. The literature sources generally do not provide enough information on local pressure amplitude, nuclei distribution, acoustic coupling, optical collection, probe chemistry and digitization uncertainty to support calibrated absolute-yield coverage. Instead, the external checks use three narrower diagnostics:
 
 1. `nuisance-prior band inclusion`: whether digitized Kanthale SL/H2O2 points fall inside the 10th-90th percentile virtual-world band after the same normalization or one-point scaling used in the trend check;
-2. `proxy-envelope inclusion`: whether reported RSC 2025 SCL-involving correlations fall inside the envelope produced by predefined SCL correlation-only proxy variants;
+2. `proxy-envelope inclusion`: whether reported Zhu et al. 2025 SCL-involving correlations fall inside the envelope produced by predefined SCL correlation-only proxy variants;
 3. `ordering consistency`: whether Juretic OH/TA digitizations obey the expected batch/flow or residence-time ordering.
 
 The complete output is stored in `results/literature/uncertainty_coverage.md` and `results/literature/uncertainty_coverage.csv`.
@@ -808,8 +816,8 @@ The complete output is stored in `results/literature/uncertainty_coverage.md` an
 | Kanthale nuisance-prior band inclusion | within-frequency SL | 22 | 20 | 0.909 | within-series normalization gives broad nuisance bands |
 | Kanthale one-point calibrated raw-band inclusion | H2O2 | 22 | 15 | 0.682 | raw q10-q90 model band after one-point scaling |
 | Kanthale one-point calibrated raw-band inclusion | SL | 22 | 15 | 0.682 | raw q10-q90 model band after one-point scaling |
-| RSC 2025 SCL proxy-envelope inclusion | Pearson r | 4 | 3 | 0.750 | only SCL-involving reported pairs receive proxy envelopes |
-| RSC 2025 SCL proxy-envelope inclusion | Spearman rho | 4 | 4 | 1.000 | selected-proxy Spearman pair MAE is 0.183 |
+| Zhu et al. 2025 SCL proxy-envelope inclusion | Pearson r | 4 | 3 | 0.750 | only SCL-involving reported pairs receive proxy envelopes |
+| Zhu et al. 2025 SCL proxy-envelope inclusion | Spearman rho | 4 | 4 | 1.000 | selected-proxy Spearman pair MAE is 0.183 |
 | Juretic batch-flow ordering | same energy-density bins | 4 | 4 | 1.000 | batch OH/TA exceeds continuous-flow OH/TA in all matched bins |
 | Juretic residence-time ordering | same-amplitude flow pairs | 24 | 24 | 1.000 | lower flow rate / longer residence proxy gives higher OH/TA |
 
@@ -860,7 +868,7 @@ The graph finite-difference smoothness penalty is evaluated for uniform, standin
 File: `figures/draft/spatial_smoothness_v1.png`
 
 **Figure S9. Juretic 2015 flow-rate and OH/TA RTD-head check.**
-Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with a residence-time-distribution head than with an amplitude-only no-RTD head. The reduced-order head uses a mean residence proxy derived from inverse flow rate and integrates the cumulative unit-rate OH/TA response over a normalized RTD. It gives a monotonic ordering consistent with all same-amplitude flow-rate pairings in the digitized set. This is a proxy validation of the flow head, not a calibrated RTD reconstruction of the Juretic reactor.
+Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with a residence-time-distribution head than with an amplitude-only no-RTD head. The reduced-order head uses a mean residence proxy derived from inverse flow rate and integrates the cumulative unit-rate OH/TA response over a normalized RTD. It gives a monotonic ordering consistent with all same-amplitude flow-rate pairings in the digitized set. This is a proxy consistency check of the flow head, not a calibrated RTD reconstruction of the Juretic reactor.
 
 File: `figures/draft/oh_flow_rtd_head_juretic_v1.png`
 

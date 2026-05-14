@@ -84,7 +84,7 @@ The graph finite-difference smoothness penalty is evaluated for uniform, standin
 File: `figures/draft/spatial_smoothness_v1.png`
 
 **Figure S9. Juretic 2015 flow-rate and OH/TA RTD-head check.**
-Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with a residence-time-distribution head than with an amplitude-only no-RTD head. The reduced-order head uses a mean residence proxy derived from inverse flow rate and integrates the cumulative unit-rate OH/TA response over a normalized RTD. It gives a monotonic ordering consistent with all same-amplitude flow-rate pairings in the digitized set. This is a proxy validation of the flow head, not a calibrated RTD reconstruction of the Juretic reactor.
+Digitized Juretic 2015 flow-rate data are used to test whether the OH/TA response is more consistent with a residence-time-distribution head than with an amplitude-only no-RTD head. The reduced-order head uses a mean residence proxy derived from inverse flow rate and integrates the cumulative unit-rate OH/TA response over a normalized RTD. It gives a monotonic ordering consistent with all same-amplitude flow-rate pairings in the digitized set. This is a proxy consistency check of the flow head, not a calibrated RTD reconstruction of the Juretic reactor.
 
 File: `figures/draft/oh_flow_rtd_head_juretic_v1.png`
 
