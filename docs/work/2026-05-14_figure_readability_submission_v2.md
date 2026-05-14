@@ -23,6 +23,7 @@
 
 ## Remaining related items
 
-- Compile the LaTeX manuscript after the figure switch.
-- Regenerate the local review release artifact after the figure switch.
+- LaTeX manuscript compiled after the figure switch.
+- Local review release artifact was regenerated after the figure switch.
+- Local clean-clone artifact-mode `reproduce_all --check-only` passed from commit `2faaf10` with all 17 steps.
 - If final page count becomes too high, consider moving one additional external-check panel to supplementary material.
