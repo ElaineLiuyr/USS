@@ -34,6 +34,8 @@ For reviewer-facing instructions and the required frozen artifact list, see:
 ```text
 README.md
 docs/review_artifact_manifest.md
+docs/release_artifacts/upload_strategy.md
+docs/release_artifacts/large_artifact_manifest.csv
 ```
 
 ## Data Categories
@@ -96,6 +98,8 @@ All code and data supporting this study, including source code, configuration fi
 
 - [x] Add root README with quick-start reproduction commands.
 - [x] Add review artifact manifest with required frozen data/checkpoints.
+- [x] Configure GitHub remote.
+- [x] Add large-artifact upload strategy and packaging script.
 - [ ] Remove private or machine-specific paths from configs and logs.
 - [ ] Confirm that no downloaded copyrighted PDFs are included.
 - [ ] Confirm that generated datasets and model checkpoints are available in the GitHub repository with the expected relative paths.

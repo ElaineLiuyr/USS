@@ -1,0 +1,19 @@
+artifact_group,path_or_pattern,local_size,release_target,required_for,include_in_git,notes
+single_bubble_core,data/single_bubble/dataset_v1_100k_low_fidelity.csv,68715934 bytes,GitHub Release asset,formal low-fidelity single-bubble dataset,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+single_bubble_phase_maps,data/single_bubble/phase_maps_multifrequency.csv,240866 bytes,GitHub Release asset,phase maps and state partition,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+reduced_chemistry_points,data/single_bubble/high_fidelity_v0.csv,1746674 bytes,GitHub Release asset,reduced-chemistry sensitivity,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+single_bubble_support,data/single_bubble/,181 MB,GitHub Release asset,full artifact-mode reproduction,no,Package full directory to avoid hidden input omissions in figure/diagnostic scripts.
+virtual_worlds_core,data/virtual_worlds/population_prior_v1_2k/macro_observables.csv,1202400 bytes,GitHub Release asset,baseline population-prior worlds,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+virtual_worlds_corrected,data/virtual_worlds/population_prior_v2_corrected/macro_observables.csv,1364784 bytes,GitHub Release asset,reduced-chemistry corrected prior worlds,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+virtual_worlds_support,data/virtual_worlds/,280 MB,GitHub Release asset,LABP train/test splits and grouped validation,no,Package full directory to avoid hidden input omissions in figure/diagnostic scripts.
+model_residual,models/residual_correction/residual_correction_v0.joblib,7493628 bytes,GitHub Release asset,residual stress-test model,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+model_labp_radius,models/labp_closure/labp_closure_v1_radius.pt,366890 bytes,GitHub Release asset,radius-binned LABP figure/diagnostics,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+model_labp_v2,models/labp_closure/labp_closure_v2_formal.pt,367658 bytes,GitHub Release asset,formal corrected LABP comparison,no,Required frozen prerequisite checked by configs/reproduce_all.yaml.
+models_all,models/,19 MB,GitHub Release asset,all frozen checkpoints,no,Package full directory for review convenience.
+results_all,results/,138 MB,GitHub Release asset,summary tables and panel data,partial,Many results are tracked; release asset provides complete local result tree.
+figures_all,figures/draft/,22 MB,GitHub Release asset,manuscript and supplement figures,partial,Most draft figures are tracked; release asset provides complete figure tree.
+literature_tables,data/literature/*.csv and data/literature/extracted/*.csv,<1 MB,Git repository,external consistency checks,yes,Derived tables only; no publisher PDFs.
+manuscript_tables,manuscript/supplementary_tables/,192 KB,Git repository,SI tables,yes,Small enough to keep under version control.
+publisher_pdfs,docs/references/pdfs/ and PDF/,not released,Do not upload,not required,no,Do not redistribute copyrighted publisher PDFs.
+reference_page_images,docs/references/figures/ and data/literature/digitization_crops/,not released by default,Do not upload by default,not required,no,Derived crops/page images may be copyright-sensitive; keep local unless permissions are clear.
+review_archive,release_artifacts/uss_review_artifacts_v1.tar.gz,to be generated,GitHub Release asset,restore large frozen artifacts,no,Created by scripts/package_review_artifacts.sh.

@@ -30,6 +30,9 @@ data/virtual_worlds/*.parquet
 *.pkl
 *.joblib
 /runs/
+/release_artifacts/*.tar.gz
+/release_artifacts/*.sha256
+/release_artifacts/review_artifact_file_manifest.csv
 
 # Expensive grouped-validation fold outputs are reproducible from configs and
 # scripts. Keep only aggregate summary tables/figures under version control.

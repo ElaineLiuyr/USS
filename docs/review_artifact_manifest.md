@@ -6,6 +6,8 @@ Repository URL planned for review/public release:
 
 <https://github.com/ElaineLiuyr/USS.git>
 
+The local Git remote `origin` is configured to this URL.
+
 This document identifies the minimum code, data and generated artifacts needed for a reviewer to reproduce the manuscript-facing results without rerunning the expensive ODE sweeps and neural-network training jobs.
 
 ## Artifact Modes
@@ -102,6 +104,19 @@ pdflatex -interaction=nonstopmode labp_manuscript.tex
 pdflatex -interaction=nonstopmode labp_manuscript.tex
 ```
 
+To package the large frozen artifacts for upload as a GitHub Release asset:
+
+```bash
+bash scripts/package_review_artifacts.sh
+```
+
+The packaging and upload strategy is documented in:
+
+```text
+docs/release_artifacts/upload_strategy.md
+docs/release_artifacts/large_artifact_manifest.csv
+```
+
 ## Current Verification Status
 
 The latest check-only run stored in `results/reproduce_all/summary.md` completed with `ok=41` and no failed or missing artifacts. A full artifact-mode run can be launched with the same script after the frozen artifacts are restored in a clean clone.
@@ -115,7 +130,7 @@ This verification is intentionally not a proof of experimental validation. It ch
 - [x] Reproduce-all script and YAML config.
 - [x] Small extracted literature tables tracked.
 - [x] Manifest of required frozen large artifacts.
-- [ ] Public GitHub remote configured.
+- [x] Public GitHub remote configured.
 - [ ] Large generated datasets restored in GitHub release assets or Git LFS.
 - [ ] Model checkpoints restored in GitHub release assets or Git LFS.
 - [ ] Final code license selected by author.

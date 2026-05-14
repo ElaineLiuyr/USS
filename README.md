@@ -81,6 +81,13 @@ See:
 
 ```text
 docs/review_artifact_manifest.md
+docs/release_artifacts/upload_strategy.md
+```
+
+To create the large artifact archive locally:
+
+```bash
+bash scripts/package_review_artifacts.sh
 ```
 
 ## Manuscript Build
