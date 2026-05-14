@@ -133,6 +133,22 @@ steps:
       - results/literature/rsc_2025/correlation_metrics.csv
       - results/literature/juretic/juretic_model_check_metrics.csv
 
+  - id: submission_readability_figures
+    description: Regenerate simplified submission-readability versions of Figures 2, 3, 6 and 7 plus SI split figures.
+    script: scripts/plot_submission_readability_figures.py
+    outputs:
+      - figures/draft/Fig2_phase_maps_submission_v2.png
+      - figures/draft/Fig2_phase_maps_submission_v2.pdf
+      - figures/draft/Fig3_state_partition_submission_v2.png
+      - figures/draft/Fig3_state_partition_submission_v2.pdf
+      - figures/draft/Fig6_internal_validation_submission_v2.png
+      - figures/draft/Fig6_internal_validation_submission_v2.pdf
+      - figures/draft/Fig7_external_literature_checks_submission_v2.png
+      - figures/draft/Fig7_external_literature_checks_submission_v2.pdf
+      - figures/draft/FigS_mechanism_ablation_submission_v2.png
+      - figures/draft/FigS_rsc_scl_proxy_sensitivity_submission_v2.png
+      - results/figures/submission_readability_v2/caption_and_notes.md
+
   - id: literature_uncertainty_coverage
     description: Regenerate literature uncertainty-band and ordering diagnostics.
     script: scripts/summarize_uncertainty_coverage.py
@@ -229,11 +245,11 @@ steps:
       - figures/draft/spatial_smoothness_v1.pdf
 
 expected_artifacts:
-  - figures/draft/Fig2_phase_maps_multifrequency_features.png
-  - figures/draft/Fig3_state_partition_multifrequency.png
+  - figures/draft/Fig2_phase_maps_submission_v2.png
+  - figures/draft/Fig3_state_partition_submission_v2.png
   - figures/draft/Fig4_radius_binned_latent_population_v2.png
-  - figures/draft/Fig6_internal_validation_submission.png
-  - figures/draft/Fig7_external_literature_checks_v1.png
+  - figures/draft/Fig6_internal_validation_submission_v2.png
+  - figures/draft/Fig7_external_literature_checks_submission_v2.png
   - results/ablations/summary.md
   - results/literature/summary.md
   - results/literature/uncertainty_coverage.md

@@ -2,12 +2,12 @@
 
 - Run name: `reproduce_all_artifact_v1`.
 - Mode: `check_only`.
-- Started UTC: `2026-05-14T02:55:02+00:00`.
-- Finished UTC: `2026-05-14T02:55:02+00:00`.
+- Started UTC: `2026-05-14T03:23:58+00:00`.
+- Finished UTC: `2026-05-14T03:23:58+00:00`.
 - Python: `/home/worker1/.conda/envs/SNN/bin/python`.
-- Git commit: `5c02986`.
+- Git commit: `84a6675`.
 - Git dirty at start: `True`.
-- Status counts: ok=41.
+- Status counts: ok=42.
 
 ## Step Status
 
@@ -19,6 +19,7 @@
 | `fig5_observable_decomposition` | ok |  | check_only |
 | `fig6_internal_validation` | ok |  | check_only |
 | `fig7_literature_checks` | ok |  | check_only |
+| `submission_readability_figures` | ok |  | check_only |
 | `literature_uncertainty_coverage` | ok |  | check_only |
 | `external_mapping_audit` | ok |  | check_only |
 | `kanthale_mapping_sensitivity` | ok |  | check_only |

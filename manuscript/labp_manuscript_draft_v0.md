@@ -26,13 +26,13 @@ Acoustic cavitation; sonochemistry; latent bubble population; Keller-Miksis; son
 
 | Claim | Current evidence | Figure / file | Status |
 |---|---|---|---|
-| Single-bubble physics defines activity regimes | 100k low-fidelity dataset; multi-frequency phase maps; s0-s4 prior | `figures/draft/Fig2_phase_maps_multifrequency_features.png`, `figures/draft/Fig3_state_partition_multifrequency.png` | draft-ready |
+| Single-bubble physics defines activity regimes | 100k low-fidelity dataset; multi-frequency phase maps; s0-s4 prior | `figures/draft/Fig2_phase_maps_submission_v2.png`, `figures/draft/Fig3_state_partition_submission_v2.png` | submission-readable |
 | LABP predicts latent state and observable response in simulated prior worlds | 2160 virtual worlds; LABP v1 test observable log10 MAE 0.634; state-fraction MAE 0.0107 | `results/ablations/labp_closure_v1_summary/summary.md`, `figures/draft/Fig4_radius_binned_latent_population_v2.png` | draft-ready |
-| A single scalar activity is insufficient | single-scalar ablation mean log10 MAE 1.381 and correlation distance 0.938 | `figures/draft/Fig6_internal_validation_ablation_v3.png` | draft-ready |
+| A single scalar activity is insufficient | single-scalar ablation mean log10 MAE 1.381 and correlation distance 0.938 | `figures/draft/Fig6_internal_validation_submission_v2.png` | submission-readable |
 | Dynamic radius distribution matters | fixed distribution changes radius-frequency slope from -0.519 to 0.010 | `results/ablations/mechanism_v1/summary.md` | draft-ready |
 | Shielding is mechanistically active | no-shielding shifts high attenuation/high pressure observables upward | `results/ablations/mechanism_v1/summary.md` | draft-ready |
 | Energy and threshold constraints affect different model aspects | no-energy cap active in 19.17% of virtual worlds; budget-active SL/OH/H2O2 median log10 shifts 0.623/0.623/0.549; threshold gate state-fraction MAE 0.049 | `results/ablations/no_energy/summary.md`, `results/ablations/threshold_constraint/summary.md`, `figures/draft/Fig6_internal_validation_ablation_v3.png` | draft-ready |
-| Literature checks support trend and correlation plausibility | Kanthale, RSC 2025 and Juretic checks without fitting | `figures/draft/Fig7_external_literature_checks_v1.png`, `results/literature/summary.md` | draft-ready with caveats |
+| Literature checks support trend and correlation plausibility | Kanthale, Zhu et al. 2025 and Juretic qualitative checks without fitting | `figures/draft/Fig7_external_literature_checks_submission_v2.png`, `results/literature/summary.md` | submission-readable with caveats |
 | Reduced-chemistry sensitivity tests chemical-mechanism sensitivity | 1084 reduced air-chemistry points; residual correction shifts OH/H2O2 peak locations in 80% of frequency groups | `docs/work/2026-05-12_high_fidelity_chemistry_v0.md`, `figures/draft/Fig2_phase_maps_corrected.png` | draft-ready as sensitivity/stress test |
 
 ## 1. Introduction

@@ -215,12 +215,12 @@
 | 状态 | 优先级 | 图 | 内容 | 完成标准 |
 |---|---|---|---|---|
 | [x] | P0 | Figure 1 | Framework | 已生成 `figures/draft/Fig1_framework_v1.png` 和 PDF，显示声场、单泡、物理状态、LABP、observable heads、文献只验证 |
-| [x] | P0 | Figure 2 | Single-bubble phase maps | 已生成 `figures/draft/Fig2_phase_maps_multifrequency_features.png`，显示多频 `Tmax`, OH, H₂O₂, SL |
-| [x] | P0 | Figure 3 | Physics-defined state partition | 已生成 `figures/draft/Fig3_state_partition_multifrequency.png`，显示 s0-s4 来自单泡物理相图 |
+| [x] | P0 | Figure 2 | Single-bubble phase maps | 已生成 submission-readable `figures/draft/Fig2_phase_maps_submission_v2.png`；主图保留 `Tmax`, OH proxy, SL proxy，H₂O₂ 相图留在完整/补充输出 |
+| [x] | P0 | Figure 3 | Physics-defined state partition | 已生成 submission-readable `figures/draft/Fig3_state_partition_submission_v2.png`，显示 s0-s4 来自单泡物理相图和频率状态占比 |
 | [x] | P0 | Figure 4 | Latent population predictions | 已生成主文版 `figures/draft/Fig4_radius_binned_latent_population_v2.png` 和 PDF；包含 simulation、LABP prediction、absolute error、panel 数据与 caption notes |
 | [x] | P0 | Figure 5 | Observable decomposition | 已生成 `figures/draft/Fig5_observable_decomposition_v1.png` 和 PDF，显示 SL/OH/H₂O₂/KI/SCL* 的状态贡献 |
-| [x] | P0 | Figure 6 | Internal validation + grouped holdouts + ablation | 已生成 `figures/draft/Fig6_internal_validation_submission.png` 和 PDF；包含 model family、latent error、scalar controls、grouped holdouts 和 mechanism ablations |
-| [x] | P0 | Figure 7 | External literature checks | 已生成 Kanthale + Juretic + RSC 2025 草图 |
+| [x] | P0 | Figure 6 | Internal validation + grouped holdouts + ablation | 已生成 submission-readable `figures/draft/Fig6_internal_validation_submission_v2.png`；主图聚焦 baselines、scalar controls、grouped holdouts，mechanism ablation 拆到 `FigS_mechanism_ablation_submission_v2` |
+| [x] | P0 | Figure 7 | External literature checks | 已生成 submission-readable `figures/draft/Fig7_external_literature_checks_submission_v2.png`；主图聚焦 Kanthale mapping sensitivity、Juretic residence ordering 和 Zhu correlation matrices，SCL proxy sensitivity 拆到补充图 |
 | [x] | P1 | Supplementary figures | 参数敏感性、solver failure、uncertainty | 已整理 S1-S12 补充图 caption，覆盖 reduced-chemistry correction、head sensitivity、free states、no-RTD、shielding/attenuation/smoothness、energy/threshold 和 solver failure |
 
 ⸻
@@ -345,7 +345,7 @@
 40. `[x]` 在摘要/结论上移 grouped holdout 尤其 leave-reactor 结果，避免只呈现 random split 乐观性能。
 41. `[x]` 审计是否存在可用 setting-level 外部数据；当前核心文献包没有完整 setting-level multi-dosimetry 数据，主文/SI 已明确 mechanistic closure framework 定位。
 42. `[~]` 准备 GitHub review-ready release：README、artifact manifest、GitHub remote、大文件清单、打包脚本、本地 release archive 和本地 clean-clone artifact check 已完成；push 因无 GitHub HTTPS 凭据未完成，剩余 license、认证后 push、release asset 上传和 downloaded-asset clean-clone run。
-43. `[ ]` 改善 Fig.2/Fig.3/Fig.4/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
+43. `[x]` 改善 Fig.2/Fig.3/Fig.4/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；已生成 submission-readable Fig.2/Fig.3/Fig.6/Fig.7，机制消融和 SCL proxy sensitivity 已拆成补充图，主文 LaTeX 已切换到 v2 图。
 44. `[ ]` 做 4 vs 8 vs 12 cycles 的单泡 cycle-convergence check。
 45. `[ ]` 增加 identifiability analysis、多维 latent bottleneck baseline、acoustic field spec、nomenclature 和基础参考文献。
 

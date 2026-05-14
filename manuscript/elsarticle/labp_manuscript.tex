@@ -300,15 +300,15 @@ The reduced-chemistry sensitivity path was evaluated separately from the main ob
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{Fig2_phase_maps_multifrequency_features.png}
-\caption{Multi-frequency low-fidelity single-bubble phase maps used to define activity-state priors. The plotted features are proxy variables for state assignment and surrogate training, not calibrated macroscopic sonochemical yields.}
+\includegraphics[width=0.96\textwidth]{Fig2_phase_maps_submission_v2.png}
+\caption{Submission-readability version of the multi-frequency low-fidelity single-bubble phase maps used to define activity-state priors. The plotted features are proxy variables for state assignment and surrogate training, not calibrated macroscopic sonochemical yields. H$_2$O$_2$ proxy maps are retained in the full phase-map and reduced-chemistry sensitivity outputs.}
 \label{fig:phase-maps}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{Fig3_state_partition_multifrequency.png}
-\caption{Physics-defined activity-state partition derived from single-bubble response maps.}
+\includegraphics[width=\textwidth]{Fig3_state_partition_submission_v2.png}
+\caption{Submission-readability version of the physics-defined activity-state partition derived from single-bubble response maps. Dominant states are assigned from physical score functions and remain soft/mixed in the LABP closure.}
 \label{fig:state-partition}
 \end{figure}
 
@@ -363,8 +363,8 @@ Taken together, these internal tests support a specific interpretation of LABP. 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{Fig6_internal_validation_submission.png}
-\caption{Submission-oriented internal validation, grouped holdout and ablation summary. (A) Direct predictors, a representative single-bubble baseline, a radius-only no-state population baseline and state-resolved LABP variants are compared on simulated prior-world held-out data. (B) Latent decomposition errors for radius-only, state-resolved and integrated-head variants. (C) Strengthened scalar bottleneck controls. (D,E) Leave-frequency, leave-reactor and leave-nuclei block splits, with individual folds shown as points and the random-split radius-binned LABP shown as a dashed reference in panel D. (F) Mechanism-ablation summary for shielding, fixed radius distribution, energy-budget scaling and threshold gating. All panels use simulated prior-world outputs; literature measurements are not used in these internal tests.}
+\includegraphics[width=\textwidth]{Fig6_internal_validation_submission_v2.png}
+\caption{Submission-readability internal synthetic checks and out-of-prior diagnostics. (A) Direct predictors, a representative single-bubble baseline, a radius-only no-state population baseline and the state-resolved LABP are compared on simulated prior-world held-out data. (B) Strengthened scalar bottleneck controls test whether a single activity scalar can reconstruct the multi-proxy response. (C,D) Leave-frequency, leave-reactor and leave-nuclei block splits are shown separately from the random split to identify out-of-prior fragility. Mechanism ablations and the integrated-head oracle-consistency prototype are reported separately so that internal consistency tests are not confused with experimental prediction.}
 \label{fig:internal-validation}
 \end{figure}
 
@@ -381,8 +381,8 @@ For Juretic 2015, Fig. 9 digitization shows batch 2-HTA/OH exceeds continuous fl
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{Fig7_external_literature_checks_v1.png}
-\caption{Qualitative external literature consistency checks using Kanthale, Zhu et al. 2025 and Juretic data without training on literature measurements. These checks use normalized trends, reported correlation summaries and ordering tests; they do not constitute setting-level validation of absolute experimental yields.}
+\includegraphics[width=\textwidth]{Fig7_external_literature_checks_submission_v2.png}
+\caption{Submission-readability qualitative external literature consistency checks using Kanthale, Zhu et al. 2025 and Juretic data without training on literature measurements. Kanthale is summarized as mapping-sensitivity ranges, Juretic as residence-ordering behavior, and Zhu et al. as reported versus LABP-proxy Spearman matrices. These checks use normalized trends, reported correlation summaries and ordering tests; they do not constitute setting-level validation of absolute experimental yields.}
 \label{fig:literature-checks}
 \end{figure}
 

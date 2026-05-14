@@ -17,8 +17,8 @@ This draft collects implementation-level equations, parameter choices, sensitivi
 | mechanism ablations | `configs/population_prior_v1_no_shielding.yaml`, `configs/population_prior_v1_fixed_distribution.yaml` | `results/ablations/mechanism_v1/` |
 | energy-budget ablation | `configs/population_prior_v1_energy_budget.yaml`, `configs/population_prior_v1_no_energy.yaml`, `scripts/analyze_energy_budget_ablation.py` | `results/ablations/no_energy/` |
 | threshold constraint diagnostic | `configs/population_prior_v1_threshold.yaml`, `scripts/analyze_threshold_constraint.py` | `results/ablations/threshold_constraint/` |
-| internal validation evidence summary and Fig. 6 | `scripts/build_ablation_summary.py`, `scripts/plot_fig6_submission.py` | `results/ablations/summary.md`, `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`, `results/figures/fig6_internal_validation_submission/` |
-| literature checks | `scripts/run_literature_model_checks.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_v1.png` |
+| internal validation evidence summary and Fig. 6 | `scripts/build_ablation_summary.py`, `scripts/plot_fig6_submission.py`, `scripts/plot_submission_readability_figures.py` | `results/ablations/summary.md`, `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`, `results/figures/fig6_internal_validation_submission/`, `figures/draft/Fig6_internal_validation_submission_v2.png` |
+| literature checks | `scripts/run_literature_model_checks.py`, `scripts/plot_submission_readability_figures.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_submission_v2.png` |
 | uncertainty / ordering diagnostics | `scripts/summarize_uncertainty_coverage.py` | `results/literature/uncertainty_coverage.md`, `results/literature/uncertainty_coverage.csv` |
 | single-bubble reproducibility tables | `scripts/build_single_bubble_repro_tables.py` | `manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.md` |
 
