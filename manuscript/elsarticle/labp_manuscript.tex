@@ -182,6 +182,26 @@ $s_4$ oxidant-consuming & Rare extreme-collapse stress state & Very high $T_\mat
 \subsection{LABP closure}
 \label{subsec:labp}
 
+The acoustic field in each virtual world is an idealized pressure-amplitude map, not a calibrated solution for a specific reactor. The nominal drive-pressure amplitude $P_\mathrm{drive}$ is first scaled by a sampled coupling factor $\eta_u\in[0.20,0.90]$ and by a normalized reactor shape function $h_r(x)$,
+\begin{equation}
+P_a^0(x_i;\xi,u)=\eta_uP_\mathrm{drive}h_r(x_i),
+\quad
+\max_i h_r(x_i)=1 .
+\end{equation}
+Three shapes are used: a uniform field $h_r=1$, a one-dimensional standing-wave field $h_r(x)\propto0.15+0.85|\sin(\pi x)|$, and an idealized horn near-field
+\begin{equation}
+h_r(r,z)\propto
+\exp(-z/l_z)\exp[-r^2/(2l_r^2)] .
+\end{equation}
+The v1/v2 virtual worlds use 24 spatial quadrature points, a 0.06 m height, a 0.025 m radius and horn length scales $l_z=0.018$ m and $l_r=0.010$ m. Mean-field shielding is represented by a bounded path-integrated attenuation,
+\begin{equation}
+P_a^\mathrm{eff}(x_i)=
+P_a^0(x_i)\exp[-\lambda_uC_u(x_i)],
+\quad
+0\le\lambda_u\le1.5,
+\end{equation}
+where $C_u(x_i)$ is the normalized cumulative density proxy along the reactor path. The parameter $\lambda_u$ is dimensionless in this reduced-order model and is treated as a nuisance/sensitivity variable rather than as a calibrated acoustic absorption coefficient. The energy-budget proxy similarly uses an idealized available acoustic energy proportional to $(\eta_uP_\mathrm{drive})^2A_t/(2\rho c)$ and should not be interpreted as a reactor-specific power balance. Full field definitions, quadrature weights and parameter ranges are provided in the Supplementary Information and in \texttt{docs/acoustic\_field\_spec.md}.
+
 Population-prior worlds were sampled from a family of physically plausible nuisance settings. The radius prior is a mixture of lognormal components centered around multiples of the Minnaert radius,
 \begin{equation}
 p_R(R_0|f,u)=

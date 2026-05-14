@@ -12,6 +12,7 @@ This draft collects implementation-level equations, parameter choices, sensitivi
 | reduced-chemistry sensitivity | `configs/high_fidelity_points.yaml`, `scripts/run_high_fidelity_points.py`, `scripts/analyze_high_fidelity_v0.py` | `results/high_fidelity/mechanism_sensitivity.md` |
 | residual correction sensitivity | `configs/residual_correction_v0.yaml`, `scripts/train_residual_correction.py`, `scripts/apply_residual_correction_phase_maps.py` | `results/high_fidelity/residual_correction_v0/`, `results/high_fidelity/corrected_phase_maps_summary.md` |
 | cycle-convergence diagnostic | `configs/cycle_convergence_v1.yaml`, `scripts/analyze_cycle_convergence.py` | `results/single_bubble/cycle_convergence_v1/`, `figures/draft/cycle_convergence_v1.png` |
+| acoustic field specification | `docs/acoustic_field_spec.md`, `src/acoustics/fields.py` | exact field formulas, quadrature weights, shielding and energy-proxy definitions |
 | surrogate training | `configs/single_bubble_surrogate_v1.yaml`, `scripts/train_single_bubble_surrogate.py` | `models/single_bubble_surrogate/`, `results/surrogate/` |
 | population-prior worlds | `configs/population_prior_v1_2k.yaml`, `scripts/run_population_prior_smoke.py` | `data/virtual_worlds/population_prior_v1_2k/` |
 | LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml`, `configs/labp_integrated_head_v1.yaml` | `results/labp/labp_closure_v1*/`, `results/labp/labp_integrated_head_v1/` |
@@ -276,22 +277,31 @@ This diagnostic supports using the four-cycle protocol for broad low-fidelity ph
 
 ## S3. Acoustic Fields and Shielding
 
-The unattenuated field is
+The full implementation-level specification is archived in `docs/acoustic_field_spec.md`. This section summarizes the definitions used by the v1/v2 population-prior worlds. The acoustic fields are idealized pressure-amplitude maps used for reduced-order closure training; they are not calibrated reactor simulations.
+
+The config variable `pressure_Pa` is the nominal drive-pressure amplitude `P_drive` in Pa. The unattenuated local field is
 
 ```math
-P_a^0(x;\xi)=P_\mathrm{drive}h_r(x),
+P_a^0(x_i;\xi,u)=\eta_uP_\mathrm{drive}h_r(x_i),
 ```
 
-where `h_r(x)` is normalized to a maximum of one. The three field shapes are:
+where `eta_u=eta_ac` is sampled in `[0.20,0.90]` and `h_r(x)` is normalized to a maximum of one. The v1/v2 pressure grid is `[0.12,0.20,0.35,0.50,0.65,0.80] MPa`.
+
+The default spatial grid uses `points_per_reactor=24`, `height_m=0.06`, `radius_m=0.025`, `horn_lz_m=0.018` and `horn_lr_m=0.010`. Each point stores `point_id`, `x_norm`, `z_m`, `r_m`, `path_coordinate`, `pressure_shape=h_r` and a normalized quadrature weight `space_weight`.
+
+The three field shapes are:
 
 - uniform: `h_r(x)=1`;
-- standing wave: `h_r(x)=0.15+0.85|\sin(\pi x)|`, normalized by its maximum;
+- standing wave: `h_r(x)=0.15+0.85|\sin(\pi x)|`, normalized by its maximum on the midpoint axial grid;
 - horn near-field:
 
 ```math
 h_r(r,z)=
-\exp(-z/l_z)\exp[-r^2/(2l_r^2)].
+\frac{\exp(-z/l_z)\exp[-r^2/(2l_r^2)]}
+{\max_j \exp(-z_j/l_z)\exp[-r_j^2/(2l_r^2)]}.
 ```
+
+The uniform and standing-wave reactors use one-dimensional midpoint axial quadrature with `space_weight=1/N`. The horn near-field uses a cylindrical annular grid with weights proportional to `pi(r_+^2-r_-^2) Delta z`, normalized to sum to one.
 
 Mean-field shielding is
 
@@ -307,9 +317,19 @@ C_u(x_i)=
 {\max_i\sum_{j:\ell_j\le \ell_i}\rho_u^\mathrm{proxy}(x_j)w_j}.
 ```
 
-The no-shielding ablation sets `lambda_u=0`.
+Here `ell_i=path_coordinate_i`, `w_i=space_weight_i`, and `rho_u^proxy` is a pointwise normalized population-density proxy. The no-shielding ablation sets `lambda_u=0` or directly bypasses attenuation.
 
-The attenuation strength `lambda_u` is a bounded nuisance/sensitivity parameter in the virtual-world ensemble, not a calibrated acoustic absorption coefficient. The standalone attenuation sensitivity check pairs full and no-shielding worlds over `0 <= lambda_u <= 1.5` and reports effective-pressure and observable shifts.
+The attenuation strength `lambda_u=attenuation_strength` is sampled in `[0,1.5]`. It is a bounded nuisance/sensitivity parameter in the virtual-world ensemble, not a calibrated acoustic absorption coefficient in `Np/m`. The standalone attenuation sensitivity check pairs full and no-shielding worlds over this range and reports effective-pressure and observable shifts.
+
+Population spatial preference uses the same field shape:
+
+```math
+\omega_x(x_i|u)=
+\frac{0.2+h_r(x_i)^{\kappa_u}}
+{\sum_j[0.2+h_r(x_j)^{\kappa_u}]w_j},
+```
+
+where `kappa_u=spatial_focus` is sampled in `[0,2.5]`. The `0.2` background floor prevents all nuclei from collapsing into the pressure maximum.
 
 Spatial smoothness is computed from the pointwise latent density:
 
