@@ -2,7 +2,7 @@
 
 This document prepares the repository and data-release description for the LABP manuscript:
 
-**A physics-constrained latent active bubble population model for multi-observable sonochemical activity**
+**A simulation-trained latent active bubble population closure for interpreting non-equivalent sonochemical proxy observables**
 
 ## Repository Scope
 
@@ -28,6 +28,13 @@ conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.
 ```
 
 The current artifact-mode reproduction refreshes lightweight figures, diagnostics and summary tables. Expensive ODE simulations and neural-network training runs are treated as frozen prerequisites.
+
+For reviewer-facing instructions and the required frozen artifact list, see:
+
+```text
+README.md
+docs/review_artifact_manifest.md
+```
 
 ## Data Categories
 
@@ -87,11 +94,13 @@ All code and data supporting this study, including source code, configuration fi
 
 ## Pre-Release Checklist
 
+- [x] Add root README with quick-start reproduction commands.
+- [x] Add review artifact manifest with required frozen data/checkpoints.
 - [ ] Remove private or machine-specific paths from configs and logs.
 - [ ] Confirm that no downloaded copyrighted PDFs are included.
 - [ ] Confirm that generated datasets and model checkpoints are available in the GitHub repository with the expected relative paths.
 - [ ] Add final code license.
 - [ ] Add final data license.
 - [x] Add final repository URL to the manuscript.
-- [ ] Run `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml` after a clean checkout.
+- [ ] Run `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml` after a clean checkout or restored review artifact.
 - [x] Update `Data and code availability` in `manuscript/elsarticle/labp_manuscript.tex`.
