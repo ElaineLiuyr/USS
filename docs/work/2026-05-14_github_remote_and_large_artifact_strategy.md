@@ -14,6 +14,21 @@ origin https://github.com/ElaineLiuyr/USS.git
 - Added executable packaging helper `scripts/package_review_artifacts.sh`.
 - Updated `.gitignore` so generated release archives and SHA files are not committed accidentally.
 - Updated `README.md`, `docs/review_artifact_manifest.md`, `list.md` and `log_work.md`.
+- Generated the local review artifact archive:
+
+```text
+release_artifacts/uss_review_artifacts_v1.tar.gz
+release_artifacts/uss_review_artifacts_v1.tar.gz.sha256
+release_artifacts/review_artifact_file_manifest.csv
+```
+
+- The generated archive is 237 MB and contains 980 files plus the manifest header.
+- SHA256:
+
+```text
+38d2fb5273edbdedbf72f2f5d5fd8408d6ce964c8c1030c989bb4cb9e7ce86f8
+```
+- Attempted non-interactive source push with `GIT_TERMINAL_PROMPT=0 git push -u origin main`; push did not complete because the current machine has no GitHub HTTPS credentials available.
 
 ## Release strategy
 
@@ -36,7 +51,6 @@ origin https://github.com/ElaineLiuyr/USS.git
 ## Remaining actions
 
 - Select final code and data licenses.
-- Run `bash scripts/package_review_artifacts.sh` when ready to create the archive.
-- Push the Git repository to GitHub.
+- Push the Git repository to GitHub from an authenticated shell or configure a GitHub token/SSH remote.
 - Create GitHub Release `review-artifact-v1` and upload the archive and SHA256 file.
 - Run a clean-clone test using the downloaded release asset.

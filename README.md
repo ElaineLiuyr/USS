@@ -90,6 +90,15 @@ To create the large artifact archive locally:
 bash scripts/package_review_artifacts.sh
 ```
 
+The current local archive is:
+
+```text
+release_artifacts/uss_review_artifacts_v1.tar.gz
+release_artifacts/uss_review_artifacts_v1.tar.gz.sha256
+```
+
+It should be uploaded as a GitHub Release asset after the source repository is pushed.
+
 ## Manuscript Build
 
 Build the Elsevier LaTeX draft:

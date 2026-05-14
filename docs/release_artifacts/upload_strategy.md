@@ -141,8 +141,10 @@ git push -u origin main
 - [x] Review artifact manifest exists.
 - [x] Large-artifact manifest exists.
 - [x] Packaging script prepared.
+- [x] Local release archive generated at `release_artifacts/uss_review_artifacts_v1.tar.gz`.
+- [x] Local SHA256 generated at `release_artifacts/uss_review_artifacts_v1.tar.gz.sha256`.
 - [ ] Code license selected.
 - [ ] Data license selected.
-- [ ] Source pushed to GitHub.
-- [ ] Release archive generated and uploaded.
+- [ ] Source pushed to GitHub. A non-interactive push attempt on 2026-05-14 failed because no GitHub HTTPS credentials were available in the current shell.
+- [ ] Release archive uploaded.
 - [ ] Clean-clone check-only run completed from downloaded release asset.

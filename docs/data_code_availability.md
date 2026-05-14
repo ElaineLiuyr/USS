@@ -100,9 +100,10 @@ All code and data supporting this study, including source code, configuration fi
 - [x] Add review artifact manifest with required frozen data/checkpoints.
 - [x] Configure GitHub remote.
 - [x] Add large-artifact upload strategy and packaging script.
+- [x] Generate local review archive and SHA256 file under `release_artifacts/`.
 - [ ] Remove private or machine-specific paths from configs and logs.
 - [ ] Confirm that no downloaded copyrighted PDFs are included.
-- [ ] Confirm that generated datasets and model checkpoints are available in the GitHub repository with the expected relative paths.
+- [ ] Push source repository and upload generated datasets/model checkpoints as GitHub Release assets with the expected relative paths.
 - [ ] Add final code license.
 - [ ] Add final data license.
 - [x] Add final repository URL to the manuscript.
