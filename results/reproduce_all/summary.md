@@ -2,10 +2,10 @@
 
 - Run name: `reproduce_all_artifact_v1`.
 - Mode: `check_only`.
-- Started UTC: `2026-05-14T06:09:53+00:00`.
-- Finished UTC: `2026-05-14T06:09:53+00:00`.
+- Started UTC: `2026-05-14T14:17:54+00:00`.
+- Finished UTC: `2026-05-14T14:17:54+00:00`.
 - Python: `/home/worker1/.conda/envs/SNN/bin/python`.
-- Git commit: `c8b5249`.
+- Git commit: `9978e9c`.
 - Git dirty at start: `True`.
 - Status counts: ok=45.
 
