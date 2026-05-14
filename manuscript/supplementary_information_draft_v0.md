@@ -11,6 +11,7 @@ This draft collects implementation-level equations, parameter choices, sensitivi
 | single-bubble 100k dataset | `configs/single_bubble_dataset_v1_100k.yaml`, `scripts/run_dataset_v1_cpu_parallel.py` | `data/single_bubble/dataset_v1_100k_low_fidelity.csv` |
 | reduced-chemistry sensitivity | `configs/high_fidelity_points.yaml`, `scripts/run_high_fidelity_points.py`, `scripts/analyze_high_fidelity_v0.py` | `results/high_fidelity/mechanism_sensitivity.md` |
 | residual correction sensitivity | `configs/residual_correction_v0.yaml`, `scripts/train_residual_correction.py`, `scripts/apply_residual_correction_phase_maps.py` | `results/high_fidelity/residual_correction_v0/`, `results/high_fidelity/corrected_phase_maps_summary.md` |
+| cycle-convergence diagnostic | `configs/cycle_convergence_v1.yaml`, `scripts/analyze_cycle_convergence.py` | `results/single_bubble/cycle_convergence_v1/`, `figures/draft/cycle_convergence_v1.png` |
 | surrogate training | `configs/single_bubble_surrogate_v1.yaml`, `scripts/train_single_bubble_surrogate.py` | `models/single_bubble_surrogate/`, `results/surrogate/` |
 | population-prior worlds | `configs/population_prior_v1_2k.yaml`, `scripts/run_population_prior_smoke.py` | `data/virtual_worlds/population_prior_v1_2k/` |
 | LABP closure | `configs/labp_closure_v1.yaml`, `configs/labp_closure_v1_radius.yaml`, `configs/labp_integrated_head_v1.yaml` | `results/labp/labp_closure_v1*/`, `results/labp/labp_integrated_head_v1/` |
@@ -264,6 +265,14 @@ The v1 balanced surrogate is a mixture-of-experts MLP trained on standardized lo
 | Phi_collapse_work_low | 6.8752 | 14.5581 | 0.8437 |
 
 The full validation/test/OOD table is archived in `manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.md` and `single_bubble_surrogate_errors_v1.csv`.
+
+### S2.7 Cycle-Convergence Check
+
+The formal low-fidelity dataset uses four total acoustic cycles and analyzes the final three cycles. To check whether this numerical protocol changes the state-prior regime labels, 34 representative cases were rerun with 4, 8 and 12 total cycles while keeping the final-three-cycle analysis window fixed. The cases were selected from the multi-frequency phase maps and the formal 100000-row dataset to cover all five physics-defined states, with additional emphasis on the radical-producing and overheated/oxidant-consuming regimes.
+
+No selected run failed numerically. Relative to the 12-cycle reference, the overall dominant-state match fraction was 0.853 for both 4-cycle and 8-cycle reruns. Match fractions were 1.000 for the selected `s0_low_activity`, `s1_interfacial_ros`, `s3_sl_active` and `s4_over_hot_consuming` cases, but only 0.375 for selected `s2_radical_producing` cases. Median feature deltas were small: for 4 versus 12 cycles, median relative deltas were `2.52e-13` for `Rmax_over_R0` and `1.75e-13` for `Tmax_K`; median absolute log10 deltas were `5.90e-11`, `4.15e-11` and `1.87e-10` for OH, H2O2 and SL proxies, respectively. The p90 log-proxy deltas were much larger because the selected boundary/stress cases include near-floor and near-threshold proxy values.
+
+This diagnostic supports using the four-cycle protocol for broad low-fidelity phase-map construction in stable regimes, but it also adds a caveat: radical-producing boundary regions are cycle-sensitive under the present soft state prior and should not be overinterpreted as sharply classified states. The complete table and figure are archived in `results/single_bubble/cycle_convergence_v1/` and `manuscript/supplementary_tables/cycle_convergence_v1.md`.
 
 ## S3. Acoustic Fields and Shielding
 
@@ -886,3 +895,8 @@ File: `figures/draft/threshold_constraint_diagnostic_v1.png`
 The formal 100000-row low-fidelity dataset is summarized by radius, pressure, frequency, dominant physical state and solver status. The run produced 170 solver failures, which are retained as metadata and later used for the failure-risk diagnostic instead of being silently discarded.
 
 File: `figures/draft/dataset_v1_100k_coverage.png`
+
+**Figure S13. Single-bubble cycle-convergence diagnostic.**
+Representative single-bubble cases were rerun with 4, 8 and 12 total acoustic cycles while analyzing the last three cycles. No selected run failed. Median feature deltas relative to the 12-cycle reference are small, and selected `s0`, `s1`, `s3` and `s4` cases retain their dominant state. State switches are concentrated in `s2` radical-producing boundary cases, so the four-cycle protocol is treated as adequate for broad low-fidelity phase-map construction but not as evidence for sharp classification of radical-producing boundary regimes.
+
+File: `figures/draft/cycle_convergence_v1.png`

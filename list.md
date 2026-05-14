@@ -280,7 +280,7 @@
 | [x] | P1 | scalar baseline 结果很强但摘要/结论强调不足 | 修改 Abstract/Conclusions：强调 strengthened scalar bottlenecks 仍失败，限制来自 information bottleneck 而非 decoder 过弱 | `manuscript/elsarticle/labp_manuscript.tex` | 摘要/结论已加入 nonlinear decoder 和 oracle PCA scalar 仍失败，并限定为 virtual-world generator 内部证据 |
 | [x] | P1 | radius no-state baseline 需要更醒目 | 重排 Figure 6 或补充图：分成 direct predictors、population without states、state-resolved LABP 三组展示 | `figures/draft/Fig6_internal_validation_submission.*`；caption | Fig.6A 已按 Direct / Single bubble / Population no-state / State LABP 分组展示，并在 caption 中说明 radius-only no-state 与 state-resolved LABP 的对照 |
 | [~] | P1 | figures 太密 | 改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；优先把 Fig.6 拆成 prediction/baseline 与 mechanism ablation，把 Fig.7 拆成 external checks 与 RSC proxy sensitivity | `figures/draft/*_submission.*` | Fig.6 已完成 submission 版重排；Fig.2/Fig.3/Fig.7 仍需后续逐图优化 |
-| [ ] | P1 | cycle 数可能影响单泡 regime classification | 做 4 vs 8 vs 12 acoustic cycles 小规模 convergence check，比较 `Tmax/Rmax/proxy/state` 分类稳定性 | `results/single_bubble/cycle_convergence/`；SI 表/图 | 说明当前 4-cycle 设置足以支撑 low-fidelity state prior；若差异大，则限定适用范围 |
+| [x] | P1 | cycle 数可能影响单泡 regime classification | 做 4 vs 8 vs 12 acoustic cycles 小规模 convergence check，比较 `Tmax/Rmax/proxy/state` 分类稳定性 | `results/single_bubble/cycle_convergence_v1/`；`figures/draft/cycle_convergence_v1.png`；`manuscript/supplementary_tables/cycle_convergence_v1.md` | 34 个代表点无 solver failure；s0/s1/s3/s4 dominant label 稳定，s2 radical-producing 边界敏感，主文/SI 已限定四周期协议只支撑 broad phase-map construction |
 | [ ] | P1 | polytropic low-fidelity 限制需要前置 | 在 Methods 末尾提前说明 polytropic air/vapor model 服务于 low-fidelity state prior，不是定量产率模型 | `manuscript/elsarticle/labp_manuscript.tex` | 限制不只出现在 Limitations，Methods 中读者可直接看到物理近似边界 |
 | [ ] | P1 | terminology dense | 增加 nomenclature / symbol table | `manuscript/elsarticle/labp_manuscript.tex` 或 SI | 覆盖 `xi,u,q_phi,S_phi,n_u,n_theta,pi,Q,C` 等符号 |
 | [~] | P1 | 术语和命名可能混淆 | 全文术语 pass：外部文献部分统一用 `model checking`，避免 `validation`；`Pi-like/tree` 改为 `dimensionless-group tree baseline` | `manuscript/elsarticle/labp_manuscript.tex`；SI；captions | 主文和 figure captions 已降级为 qualitative consistency/model checking；SI 仍需最后统一扫描 |
@@ -346,7 +346,7 @@
 41. `[x]` 审计是否存在可用 setting-level 外部数据；当前核心文献包没有完整 setting-level multi-dosimetry 数据，主文/SI 已明确 mechanistic closure framework 定位。
 42. `[~]` 准备 GitHub review-ready release：README、artifact manifest、GitHub remote、大文件清单、打包脚本、本地 release archive 和本地 clean-clone artifact check 已完成；push 因无 GitHub HTTPS 凭据未完成，剩余 license、认证后 push、release asset 上传和 downloaded-asset clean-clone run。
 43. `[x]` 改善 Fig.2/Fig.3/Fig.4/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；已生成 submission-readable Fig.2/Fig.3/Fig.6/Fig.7，机制消融和 SCL proxy sensitivity 已拆成补充图，主文 LaTeX 已切换到 v2 图。
-44. `[ ]` 做 4 vs 8 vs 12 cycles 的单泡 cycle-convergence check。
+44. `[x]` 做 4 vs 8 vs 12 cycles 的单泡 cycle-convergence check。
 45. `[ ]` 增加 identifiability analysis、多维 latent bottleneck baseline、acoustic field spec、nomenclature 和基础参考文献。
 
 ⸻

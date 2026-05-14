@@ -92,6 +92,20 @@ steps:
       - figures/draft/Fig2_phase_maps_corrected.png
       - figures/draft/Fig2_phase_maps_corrected.pdf
 
+  - id: cycle_convergence
+    description: Regenerate the 4/8/12-cycle single-bubble convergence diagnostic.
+    script: scripts/analyze_cycle_convergence.py
+    args:
+      - --config
+      - configs/cycle_convergence_v1.yaml
+    outputs:
+      - data/single_bubble/cycle_convergence_v1_cases.csv
+      - results/single_bubble/cycle_convergence_v1/cycle_convergence_summary.csv
+      - results/single_bubble/cycle_convergence_v1/summary.md
+      - figures/draft/cycle_convergence_v1.png
+      - figures/draft/cycle_convergence_v1.pdf
+      - manuscript/supplementary_tables/cycle_convergence_v1.md
+
   - id: fig4_latent_population
     description: Regenerate radius-binned latent population prediction figure.
     script: scripts/plot_labp_radius_state_predictions.py
@@ -253,5 +267,7 @@ expected_artifacts:
   - results/ablations/summary.md
   - results/literature/summary.md
   - results/literature/uncertainty_coverage.md
+  - results/single_bubble/cycle_convergence_v1/summary.md
+  - figures/draft/cycle_convergence_v1.png
   - manuscript/labp_manuscript_draft_v0.md
   - manuscript/supplementary_information_draft_v0.md

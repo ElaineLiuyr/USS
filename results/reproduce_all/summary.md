@@ -2,12 +2,12 @@
 
 - Run name: `reproduce_all_artifact_v1`.
 - Mode: `check_only`.
-- Started UTC: `2026-05-14T03:23:58+00:00`.
-- Finished UTC: `2026-05-14T03:23:58+00:00`.
+- Started UTC: `2026-05-14T03:42:56+00:00`.
+- Finished UTC: `2026-05-14T03:42:56+00:00`.
 - Python: `/home/worker1/.conda/envs/SNN/bin/python`.
-- Git commit: `84a6675`.
+- Git commit: `accac5f`.
 - Git dirty at start: `True`.
-- Status counts: ok=42.
+- Status counts: ok=45.
 
 ## Step Status
 
@@ -15,6 +15,7 @@
 |---|---:|---:|---|
 | `fig1_framework` | ok |  | check_only |
 | `corrected_phase_maps` | ok |  | check_only |
+| `cycle_convergence` | ok |  | check_only |
 | `fig4_latent_population` | ok |  | check_only |
 | `fig5_observable_decomposition` | ok |  | check_only |
 | `fig6_internal_validation` | ok |  | check_only |

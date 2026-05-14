@@ -22,11 +22,11 @@ release_artifacts/uss_review_artifacts_v1.tar.gz.sha256
 release_artifacts/review_artifact_file_manifest.csv
 ```
 
-- The latest generated archive is 238 MB and contains 993 files plus the manifest header.
+- The latest generated archive is 239 MB and contains 1000 files plus the manifest header.
 - SHA256:
 
 ```text
-90484fca2f81a83f3be1de2e819186ee98b6cb6c0f60c097524cdfb1b82c3c2d
+871de056063b1e2b099a92bebcbe6ccc9a7efa6397e242fa72c62a06a254ddde
 ```
 - Attempted non-interactive source push with `GIT_TERMINAL_PROMPT=0 git push -u origin main`; push did not complete because the current machine has no GitHub HTTPS credentials available.
 - Completed the latest local clean-clone artifact check from commit `2faaf10`: cloned the repository to `/tmp`, extracted the local review archive at the clone root, and ran `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only`.

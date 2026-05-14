@@ -1,0 +1,38 @@
+inherits: configs/base.yaml
+
+run:
+  name: cycle_convergence_v1
+  seed: 20260514
+
+inputs:
+  phase_map: data/single_bubble/phase_maps_multifrequency.csv
+  formal_dataset: data/single_bubble/dataset_v1_100k_low_fidelity.csv
+
+outputs:
+  cases: data/single_bubble/cycle_convergence_v1_cases.csv
+  long_table: results/single_bubble/cycle_convergence_v1/cycle_convergence_long.csv
+  pairwise_table: results/single_bubble/cycle_convergence_v1/cycle_convergence_pairwise.csv
+  summary_csv: results/single_bubble/cycle_convergence_v1/cycle_convergence_summary.csv
+  summary_md: results/single_bubble/cycle_convergence_v1/summary.md
+  figure_png: figures/draft/cycle_convergence_v1.png
+  figure_pdf: figures/draft/cycle_convergence_v1.pdf
+  supplementary_csv: manuscript/supplementary_tables/cycle_convergence_v1.csv
+  supplementary_md: manuscript/supplementary_tables/cycle_convergence_v1.md
+
+selection:
+  phase_map_per_frequency_state: 1
+  formal_top_per_state:
+    s1_interfacial_ros: 3
+    s2_radical_producing: 5
+    s3_sl_active: 5
+    s4_over_hot_consuming: 8
+  max_cases: 40
+
+solver:
+  cycles_list: [4, 8, 12]
+  cycles_to_analyze: 3
+  points_per_cycle: 60
+  method: DOP853
+  rtol: 1.0e-6
+  atol: 1.0e-9
+  max_step_period_fraction: 0.0333333333

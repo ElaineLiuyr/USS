@@ -122,3 +122,8 @@ File: `figures/draft/kanthale_mapping_sensitivity_v1.png`
 The rare `s4_over_hot_consuming` state is tested by merging `s4` into `s3_sl_active` and by varying overheated-state score thresholds on the formal 100000-row single-bubble map. In the virtual-world decomposition, `s4` has a very small population and SL-proxy contribution and no direct OH/H2O2/KI positive contribution under the current heads, while retaining the explicit consuming/reducing stress-channel terms. The threshold sweep confirms that `s4` remains restricted to high-temperature cases and that the largest decomposition shift occurs in the SL split between `s3` and `s4`, not in the bulk oxidant proxy heads.
 
 File: `figures/draft/s4_sensitivity_v1.png`
+
+**Figure S17. Single-bubble cycle-convergence diagnostic.**
+Representative single-bubble cases were rerun with 4, 8 and 12 total acoustic cycles while analyzing the last three cycles. No selected run failed. Median feature deltas relative to the 12-cycle reference are small, and selected `s0`, `s1`, `s3` and `s4` cases keep their dominant state. State switches concentrate in `s2` radical-producing boundary cases, so the four-cycle dataset protocol is used for broad low-fidelity phase-map construction while boundary-state assignments are interpreted cautiously.
+
+File: `figures/draft/cycle_convergence_v1.png`
