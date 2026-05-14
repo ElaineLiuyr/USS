@@ -7,6 +7,7 @@
 - 对每个代表点分别运行 4、8、12 个 acoustic cycles，保持最后 3 个 cycles 作为分析窗口。
 - 输出 cycle-convergence 长表、pairwise 误差表、汇总表、SI 表和图。
 - 将诊断纳入 `configs/reproduce_all.yaml`、SI、figure captions、主文限制表述和 ToDoList。
+- 重新打包 review artifact，并在 clean clone 中解压后运行 `reproduce_all --check-only`。
 
 ## 结果
 
@@ -28,3 +29,10 @@
 - `results/single_bubble/cycle_convergence_v1/summary.md`
 - `figures/draft/cycle_convergence_v1.png`
 - `manuscript/supplementary_tables/cycle_convergence_v1.md`
+
+## 检查
+
+- `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --only cycle_convergence` 通过。
+- `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only` 通过，18 个复现步骤均为 ok。
+- `pdflatex -> bibtex -> pdflatex -> pdflatex` 编译通过。
+- 本地 clean-clone + 解压 `release_artifacts/uss_review_artifacts_v1.tar.gz` + `reproduce_all --check-only` 通过，git dirty 为 false。
