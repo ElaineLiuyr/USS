@@ -285,6 +285,19 @@
 | [ ] | P1 | terminology dense | 增加 nomenclature / symbol table | `manuscript/elsarticle/labp_manuscript.tex` 或 SI | 覆盖 `xi,u,q_phi,S_phi,n_u,n_theta,pi,Q,C` 等符号 |
 | [ ] | P1 | 术语和命名可能混淆 | 全文术语 pass：外部文献部分统一用 `model checking`，避免 `validation`；`Pi-like/tree` 改为 `dimensionless-group tree baseline` | `manuscript/elsarticle/labp_manuscript.tex`；SI；captions | 外部文献不暗示严格 validation；`\pi_theta` 与 dimensionless groups 不混淆 |
 | [ ] | P1 | references 偏少 | 补充 Keller-Miksis、active bubble population、SL/SCL、KI、OH/TA、shielding、dosimetry 基础文献 | `docs/references/references.bib`；LaTeX citations | 主文参考文献数量和覆盖面足以支撑 Ultrasonics Sonochemistry 读者评估 |
+| [ ] | P0 | 最新审稿意见指出真实实验验证层级不足 | 全文重做 claim-scope pass：把随机 split、integrated-head、radius-state MAE 明确限定为 `simulated prior-world` 或 `synthetic/internal` 结果；外部文献全部改为 `qualitative consistency/model checking` | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/figure_captions_v0.md`；`docs/claim_checklist.md` | 摘要、结果、结论不暗示真实反应器绝对预测精度；所有 `validation` 均限定为 synthetic/internal 或替换为 model checking |
+| [ ] | P0 | OH/H₂O₂/KI 化学层低保真，不足以支撑真实产率结论 | 将 OH、H₂O₂、KI/I₃⁻ heads 在摘要、结果、图注和结论中统一写成 `proxy observable` / `virtual observable` / `net-oxidation proxy`，避免 quantitative yield wording | `manuscript/elsarticle/labp_manuscript.tex`；SI；Fig.5/Fig.7 captions | 读者不会误解为模型已经定量预测真实 OH/H₂O₂/KI 产率；reduced-chemistry 只作为 sensitivity stress test |
+| [ ] | P0 | integrated-head 0.017 logMAE 容易被误读为强预测性能 | 将 integrated-head prototype 从摘要主性能表述中降级为 internal consistency / oracle-head test；补充 generator/head leakage 边界说明 | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_tables/labp_integrated_head_v1.*` | 摘要不再把 0.017 与真实外部性能并列；正文说明 fixed heads 与 labels 同源，只证明内部机制一致性 |
+| [ ] | P0 | grouped holdout 显示 reactor extrapolation 脆弱 | 在摘要和结论中同时报告 random split 与 block-split 结果，尤其是 leave-reactor mean logMAE=2.019 | `manuscript/elsarticle/labp_manuscript.tex` | 摘要不再只呈现乐观 random split / integrated-head 结果；明确 reactor generalization 是当前限制 |
+| [ ] | P0 | 外部文献检查仍可能被误称 validation | 将 Kanthale/RSC/Juretic 统一命名为 `qualitative consistency checks`；one-point calibration 明确是 calibration diagnostic；补全 digitization/mapping uncertainty 表引用 | `manuscript/elsarticle/labp_manuscript.tex`；`manuscript/supplementary_information_draft_v0.md`；`manuscript/supplementary_tables/external_check_mapping_audit_v1.*` | 不再出现 `validated against literature`；Kanthale pressure mapping sensitivity、RSC summary-statistic status、Juretic ordering boundary 均在主文/图注中可见 |
+| [ ] | P0 | 是否能补 setting-level 外部测试需要先审计 | 搜索/审计是否存在可用的独立 setting-level SL/OH/H₂O₂/KI 数据；若可用，做逐点 normalized/one-point check；若不可用，在主文明确“没有完整 setting-level external validation” | `docs/external_setting_level_data_audit.md`；可选 `results/literature/setting_level_external_check/` | 不强行把 summary-statistic checks 写成 setting-level validation；若找不到数据，标题/摘要降级为 mechanistic closure framework |
+| [ ] | P0 | GitHub 可复现材料需在审稿阶段可访问 | 准备 GitHub review-ready release：README、environment、random seeds、configs、100k dataset、virtual worlds、checkpoints、digitized tables、figure scripts、clean-clone reproduce instructions | GitHub repo；`docs/review_artifact_manifest.md`；`README.md` | 新 clone 后无需私有路径即可运行 artifact-mode reproduction；所有论文图表和表格有明确入口 |
+| [ ] | P1 | latent population 可识别性仍不足 | 加入 identifiability/non-uniqueness analysis：不同 latent population 是否能产生相似 observables；state-score perturbation 与 ensemble uncertainty 对 decomposition 的影响 | `results/labp/identifiability_sensitivity/`；SI 表/图；Discussion | 明确 radius-state MAE 是对虚拟标签的拟合，不是真实气泡群重建；给出非唯一性/不确定性证据 |
+| [ ] | P1 | single scalar ablation 只能说明 1D bottleneck，不足以排除多指标 activity model | 增加 2D/3D latent bottleneck、multi-index activity、mixture scalar baseline，并做参数量/seed/split 匹配 | `results/ablations/multidim_activity_bottleneck/`；Fig.6/SI | 中心结论降级为“single scalar insufficient within proposed virtual-world generator”；多维 bottleneck 作为更强对照 |
+| [ ] | P1 | acoustic field 和 shielding 细节仍不够 | 补充 uniform/standing/horn 的 `h_r(x)` 形式、spatial grid、pressure units、attenuation/shielding 参数范围、`C_u`/energy proxy 定义；可选加入 hydrophone/calorimetry 或声场仿真 benchmark 计划 | Methods/SI；`docs/acoustic_field_spec.md`；可选 `results/acoustics/benchmark/` | 读者能复现 idealized acoustic fields；明确这些参数是 sensitivity/nuisance，不是 calibrated reactor law |
+| [ ] | P1 | 图件和排版问题会影响审稿体验 | 重排 Fig.2/Fig.4/Fig.6/Fig.7；把 Fig.2 矩阵拆分，Fig.7 correlation/proxy sensitivity 放 SI；强制 state table 靠近 Methods state prior 定义 | `figures/draft/*_submission.*`；`labp_manuscript.tex` | 印刷尺寸下字体、色条、轴标签可读；Table 1 不漂到 references 后；SCL 不与核心定量 heads 并列 |
+| [ ] | P1 | 术语与命名需要更稳 | 题目备选改为 `simulation-trained latent active bubble population closure for interpreting non-equivalent sonochemical observables`；`RSC 2025` 改为 `Zhu et al. 2025`；`over-hot consuming` 改为 `overheated/oxidant-consuming collapse state` | `manuscript/elsarticle/labp_manuscript.tex`；captions；SI | 标题和术语不暗示已完成实验预测模型；数据来源命名清楚，状态术语更学术 |
+| [ ] | P1 | surrogate/failure 传播仍需补充 | 在 SI 中补 solver failure 的 R0-Pa-f 分布、是否偏向高压/大半径，以及逐目标 surrogate error 如何影响 observable heads | `results/single_bubble/failure_distribution/`；SI 表/图 | 说明排除 170 个 failures 是否造成相图偏置；逐目标误差与 LABP head 风险可追踪 |
 
 ⸻
 
@@ -327,10 +340,14 @@
 35. `[x]` 完成 Kanthale pressure mapping sensitivity：linear/sqrt、`P_min/P_max` 扰动、nearest/interpolated frequency mapping；SL 趋势较稳，H2O2 对 sqrt/high-pressure 映射更敏感，结论已降级为 normalized trend model checking。
 36. `[x]` 完成 `s4` merge/threshold sensitivity，证明 over-hot rare stress-state 不支配主结论；结果已写入主文/SI。
 37. `[x]` 全文术语降级：原高保真化学表述改为 reduced-chemistry sensitivity/stress test；外部文献统一写 model checking。
-38. `[ ]` 下一步：改善 Fig.2/Fig.3/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
-39. `[ ]` 做 4 vs 8 vs 12 cycles 的单泡 cycle-convergence check。
-40. `[ ]` 增加 nomenclature、补基础参考文献、前置 polytropic model 限制。
-41. `[ ]` 准备匿名 review artifact / 最小复现包。
+38. `[ ]` 下一步：全文 claim-scope pass：摘要、结果、结论、图注明确区分 simulated prior-world performance 与 qualitative external consistency checks。
+39. `[ ]` 将 OH/H₂O₂/KI 改为 proxy/virtual observables，并把 integrated-head 0.017 降级为 internal consistency / oracle-head test。
+40. `[ ]` 在摘要/结论上移 grouped holdout 尤其 leave-reactor 结果，避免只呈现 random split 乐观性能。
+41. `[ ]` 审计是否存在可用 setting-level 外部数据；没有则在题目/摘要中明确 mechanistic closure framework 定位。
+42. `[ ]` 准备 GitHub review-ready release：README、license、完整数据/权重、clean-clone reproduce。
+43. `[ ]` 改善 Fig.2/Fig.3/Fig.4/Fig.6/Fig.7 字体、轴标签、colorbar 和 caption；必要时拆分 SI。
+44. `[ ]` 做 4 vs 8 vs 12 cycles 的单泡 cycle-convergence check。
+45. `[ ]` 增加 identifiability analysis、多维 latent bottleneck baseline、acoustic field spec、nomenclature 和基础参考文献。
 
 ⸻
 
