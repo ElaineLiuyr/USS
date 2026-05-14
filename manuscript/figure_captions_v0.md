@@ -58,7 +58,7 @@ Observable-head weights were perturbed within pre-specified sign-preserving rang
 
 File: `figures/draft/head_weight_sensitivity_v1.png`
 
-**Figure S4. Mechanism-ablation summary moved from the dense internal-validation figure.**
+**Figure S4. Mechanism-ablation summary moved from the dense internal-check figure.**
 Shielding, fixed radius distribution, energy-budget scaling and threshold gating affect different aspects of the simulated prior-world response. This supplementary figure separates the primary diagnostic values from latent state/radius-state shifts so that the main Figure 6 can focus on baselines, scalar bottlenecks and grouped holdouts.
 
 File: `figures/draft/FigS_mechanism_ablation_submission_v2.png`

@@ -1,6 +1,6 @@
 """Metrics used for external literature model-checking.
 
-These helpers keep the validation scripts explicit about the project rule:
+These helpers keep the literature model-checking scripts explicit about the project rule:
 literature measurements are checked after simulation training, not fitted.
 """
 

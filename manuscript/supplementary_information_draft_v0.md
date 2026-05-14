@@ -19,10 +19,40 @@ This draft collects implementation-level equations, parameter choices, sensitivi
 | mechanism ablations | `configs/population_prior_v1_no_shielding.yaml`, `configs/population_prior_v1_fixed_distribution.yaml` | `results/ablations/mechanism_v1/` |
 | energy-budget ablation | `configs/population_prior_v1_energy_budget.yaml`, `configs/population_prior_v1_no_energy.yaml`, `scripts/analyze_energy_budget_ablation.py` | `results/ablations/no_energy/` |
 | threshold constraint diagnostic | `configs/population_prior_v1_threshold.yaml`, `scripts/analyze_threshold_constraint.py` | `results/ablations/threshold_constraint/` |
-| internal validation evidence summary and Fig. 6 | `scripts/build_ablation_summary.py`, `scripts/plot_fig6_submission.py`, `scripts/plot_submission_readability_figures.py` | `results/ablations/summary.md`, `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`, `results/figures/fig6_internal_validation_submission/`, `figures/draft/Fig6_internal_validation_submission_v2.png` |
+| internal simulated-prior checks and Fig. 6 | `scripts/build_ablation_summary.py`, `scripts/plot_fig6_submission.py`, `scripts/plot_submission_readability_figures.py` | `results/ablations/summary.md`, `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`, `results/figures/fig6_internal_validation_submission/`, `figures/draft/Fig6_internal_validation_submission_v2.png` |
 | literature checks | `scripts/run_literature_model_checks.py`, `scripts/plot_submission_readability_figures.py` | `results/literature/`, `figures/draft/Fig7_external_literature_checks_submission_v2.png` |
 | uncertainty / ordering diagnostics | `scripts/summarize_uncertainty_coverage.py` | `results/literature/uncertainty_coverage.md`, `results/literature/uncertainty_coverage.csv` |
 | single-bubble reproducibility tables | `scripts/build_single_bubble_repro_tables.py` | `manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.md` |
+
+## S1A. Nomenclature and Symbol Table
+
+| Symbol | Meaning in this manuscript |
+|---|---|
+| `\xi` | Operating descriptor: frequency, nominal drive pressure, reactor type, liquid settings and flow/batch descriptors where applicable. |
+| `u` | Nuisance variables for simulated prior worlds, including nuclei distribution, acoustic coupling, attenuation strength, spatial focusing, gas saturation and survival/fragmentation rules. |
+| `P_\mathrm{drive}` | Nominal pressure-amplitude coordinate used to construct an idealized acoustic field. It is not a calibrated local reactor pressure. |
+| `h_r(x)` | Dimensionless normalized pressure shape for reactor type `r` (uniform, standing-wave or horn near-field). |
+| `P_a^0(x)` | Unattenuated local pressure amplitude, `P_\mathrm{drive} h_r(x)`. |
+| `P_a^\mathrm{eff}(x)` | Shielded effective local pressure amplitude passed to the single-bubble response model. |
+| `C_u(x)` | Normalized cumulative density/path proxy used in the mean-field shielding expression. |
+| `\lambda_u` | Bounded attenuation-strength nuisance parameter, not a calibrated acoustic absorption coefficient. |
+| `R_0` | Ambient bubble radius used in the single-bubble solver and population quadrature. |
+| `R_\mathrm{res}` | Minnaert-style resonance-radius proxy used in threshold and representative-bubble diagnostics. |
+| `q_\phi` | Single-bubble response vector containing geometric, thermal and proxy-chemistry outputs. |
+| `S_\phi` | Trained single-bubble surrogate mapping local inputs to `q_\phi`. |
+| `\pi_s^\mathrm{phys}` | Physics-defined soft state prior derived from single-bubble score functions. |
+| `\pi_\theta` | State probability after the LABP closure correction or residual term. |
+| `n_u(x,R_0)` | Simulated prior-world bubble population used to generate virtual labels. |
+| `n_\theta(x,R_0,s\mid\xi,u)` | LABP latent population closure over radius, space and activity state. |
+| `Q_{m,s}(q_\phi)` | State-dependent observable-head contribution for virtual observable `m`. |
+| `C_m` | Observable scale factor used in formal head equations or one-point literature diagnostics. |
+| `Y_m`, `\hat Y_m` | Virtual observable/proxy response and model prediction for SL, OH/TA, H2O2 or KI/I3-. |
+| `\hat{\mathbf g}_{b,s}` | Predicted 12-bin radius by 5-state latent fraction in the radius-binned LABP models. |
+| `A_{b,s,m}` | Fixed radius-state observable-head coefficient used by the integrated-head oracle-consistency prototype. |
+| `s_E` | Energy-budget scaling factor applied when the virtual population exceeds the available acoustic-energy proxy. |
+| `g_\mathrm{th}` | Soft cavitation-threshold gate applied to strong-collapse state priors. |
+| `\Delta_\psi` | Reduced air-chemistry residual stress-test correction in log space. |
+| `D_\mathrm{corr}` | Frobenius or mean-absolute distance between observable correlation matrices. |
 
 ## S2. Single-Bubble Solver, Proxy Chemistry and Surrogate Errors
 
@@ -69,7 +99,7 @@ The code evaluates `dF/dt` explicitly except for the viscous acceleration term `
 
 ### S2.2 Gas, Thermal and Vapor Assumptions
 
-The low-fidelity solver uses a compact polytropic air/vapor model:
+The low-fidelity solver uses a compact polytropic air/vapor model. This layer is used to construct broad state-prior phase maps and surrogate targets; it is not intended to provide quantitative gas-temperature histories or calibrated sonochemical yields:
 
 ```math
 p_B(R)=p_v+
@@ -217,7 +247,7 @@ All integrals are evaluated by trapezoidal integration over the last analyzed cy
 
 ### S2.5 Reduced Air-Chemistry Residual Stress Test
 
-The reduced air-chemistry path is a sensitivity stress test, not an experimental calibration of the OH/H2O2 observable heads. The v0 representative set contains 1084 points selected from over-hot, high-temperature, radical-producing, SL-active, threshold-mixed, high-pressure and control strata. Two reduced-chemistry runs failed through KM re-integration overflow and are retained in `data/single_bubble/high_fidelity_failures.csv`. The residual-correction model therefore uses 1082 valid rows.
+The reduced air-chemistry path is a sensitivity stress test, not an experimental calibration of the OH/H2O2 observable heads. The v0 representative set contains 1084 points selected from overheated/oxidant-consuming, high-temperature, radical-producing, SL-active, threshold-mixed, high-pressure and control strata. Two reduced-chemistry runs failed through KM re-integration overflow and are retained in `data/single_bubble/high_fidelity_failures.csv`. The residual-correction model therefore uses 1082 valid rows.
 
 The reduced chemistry target is the clipped log-space residual
 
@@ -265,7 +295,7 @@ The v1 balanced surrogate is a mixture-of-experts MLP trained on standardized lo
 | Phi_consume_low | 0.1271 | 0.2795 | 0.9859 |
 | Phi_collapse_work_low | 6.8752 | 14.5581 | 0.8437 |
 
-The full validation/test/OOD table is archived in `manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.md` and `single_bubble_surrogate_errors_v1.csv`.
+The full evaluation/test/OOD table is archived in `manuscript/supplementary_tables/single_bubble_surrogate_errors_v1.md` and `single_bubble_surrogate_errors_v1.csv`.
 
 ### S2.7 Cycle-Convergence Check
 
@@ -506,7 +536,7 @@ States are defined as:
 | `s1` | interfacial ROS | high interface flux and moderate collapse |
 | `s2` | radical-producing | OH/H2O2 production window |
 | `s3` | SL-active | high SL proxy and strong collapse |
-| `s4` | over-hot consuming | high temperature and reducing/consumption channels |
+| `s4` | overheated/oxidant-consuming collapse | high temperature and reducing/consumption channels |
 
 The prior probability is
 
@@ -577,17 +607,17 @@ z_4 =
 The `s4_over_hot_consuming` state is intentionally restrictive and is retained as a rare stress-state rather than as a broadly populated class. A post-hoc sensitivity diagnostic tests two questions:
 
 1. whether merging `s4` into `s3_sl_active` changes the main observable decomposition;
-2. whether changing the over-hot midpoint, width and boost parameters creates low-temperature or statistically dominant `s4` behavior.
+2. whether changing the overheated-state midpoint, width and boost parameters creates low-temperature or statistically dominant `s4` behavior.
 
 In the population-prior virtual worlds, `s4` contributes `0.00117` of the total latent population and `0.00160` of the SL observable-head contribution. It contributes zero direct OH, H2O2 and KI positive observable-head mass under the current head definitions. The stress-channel terms associated with `s4` correspond to H2O2 consumption/source ratio `0.0706` and KI reduction/source ratio `0.181`. Thus `s4` is a mechanism tag for extreme-collapse consuming/reducing channels, not a dominant net-oxidant source.
 
 On the formal 100k single-bubble map, the baseline prior has 14 dominant `s4` cases, and none occur below 5000 K. The threshold variants tested were:
 
 - `merge_s4_to_s3`, which transfers baseline `s4` probability to `s3`;
-- `strict_mid5500`, with over-hot midpoint 5500 K;
+- `strict_mid5500`, with overheated-state midpoint 5500 K;
 - `loose_mid4800_width800`, with midpoint 4800 K and width 800 K;
 - `broad_width1200`, with width 1200 K;
-- `low_boost0` and `high_boost4`, with over-hot boost 0 and 4.
+- `low_boost0` and `high_boost4`, with overheated-state boost 0 and 4.
 
 The number of dominant `s4` cases ranges from 0 to 26 across these variants, and no variant produces a dominant `s4` case below 5000 K. Across the tested variants and observables, the maximum contribution-fraction L1 distance from the baseline is `0.150`, and the maximum single-state fraction shift is `0.0749`. The largest shift occurs in the SL split between `s3` and `s4`; OH, H2O2 and KI key radical/oxidant group fractions change only weakly. The full diagnostic is stored in `results/states/s4_merge_sensitivity/`, with compact tables in `manuscript/supplementary_tables/s4_sensitivity_v1.*` and the supplementary figure `figures/draft/s4_sensitivity_v1.png`.
 
@@ -726,7 +756,7 @@ Literature data are not used for training. The external checks are qualitative c
 
 ### S8.1 Setting-Level Data Audit
 
-The current core literature corpus was audited for strict external setting-level validation data. The audit checks whether the same source provides frequency, pressure or power, reactor descriptors, calibrated local pressure or enough metadata to derive it, nuclei or gas-condition information, and raw SL/OH/H2O2/KI/SCL outputs at the same experimental setting level.
+The current core literature corpus was audited for strict external setting-level test data. The audit checks whether the same source provides frequency, pressure or power, reactor descriptors, calibrated local pressure or enough metadata to derive it, nuclei or gas-condition information, and raw SL/OH/H2O2/KI/SCL outputs at the same experimental setting level.
 
 No complete independent setting-level multi-dosimetry dataset is available in the current corpus. Kanthale 2008 provides partial point-level SL and H2O2 digitizations; Juretic 2015 provides partial point-level OH/TA batch-flow and flow-rate data; Zhu et al. 2025 provides complete setting-level SL/SCL tables but not setting-level KI/I3, total ROS or H2O2 raw values. The compact audit table is stored in `manuscript/supplementary_tables/setting_level_external_audit_v1.csv`.
 
@@ -795,18 +825,18 @@ D_\mathrm{corr}=
 
 Digitized literature values are approximate and used for trend, correlation and ordering checks, not absolute calibration.
 
-## S9. Internal Validation and Sensitivity Tables
+## S9. Internal Simulated-Prior Checks and Sensitivity Tables
 
-The internal validation evidence package is provided in `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`.
+The internal simulated-prior evidence package is provided in `manuscript/supplementary_tables/internal_validation_sensitivity_v1.md`.
 It contains:
 
 - Table S1: claim-evidence summary for LABP, direct baselines, single-scalar, single-bubble, shielding, radius-distribution, energy-budget and threshold-gate checks.
-- Table S2: Figure 6 v3 internal validation summary.
+- Table S2: Figure 6 v3 internal check summary.
 - Table S3-S5: observable-head dominant-state stability, correlation sensitivity and magnitude sensitivity under 512 head-weight perturbations.
 
 The corresponding machine-readable tables are stored in `manuscript/supplementary_tables/*.csv`.
 
-The submission version of Figure 6 is generated by `scripts/plot_fig6_submission.py`. It uses the same internal-validation evidence but reorganizes it into model-family, latent-error, scalar-bottleneck, grouped-holdout and mechanism-ablation panels. The panel data are archived in `results/figures/fig6_internal_validation_submission/`. The grouped-holdout folds are stored in `results/labp/grouped_validation/` and summarized in `manuscript/supplementary_tables/grouped_validation_v1.md`. These splits are block-split out-of-prior diagnostics, not random held-out interpolation checks: leave-frequency, leave-reactor and leave-nuclei mean observable log10 MAEs are 1.234, 2.019 and 1.157, respectively.
+The submission version of Figure 6 is generated by `scripts/plot_fig6_submission.py`. It uses the same internal simulated-prior evidence but reorganizes it into model-family, latent-error, scalar-bottleneck, grouped-holdout and mechanism-ablation panels. The panel data are archived in `results/figures/fig6_internal_validation_submission/`. The grouped-holdout folds are stored in `results/labp/grouped_validation/` and summarized in `manuscript/supplementary_tables/grouped_validation_v1.md`. These splits are block-split out-of-prior diagnostics, not random held-out interpolation checks: leave-frequency, leave-reactor and leave-nuclei mean observable log10 MAEs are 1.234, 2.019 and 1.157, respectively.
 
 The Major Revision baseline table is stored in `manuscript/supplementary_tables/major_revision_baselines_v1.md`. It adds:
 
@@ -862,7 +892,7 @@ Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived f
 File: `figures/draft/Fig2_phase_maps_corrected.png`
 
 **Figure S2. Reduced air-chemistry sensitivity.**
-The reduced-chemistry representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, over-hot and boundary regimes. The residual range spans many log units and motivates a clipped residual-correction model; the figure should be read as chemical-mechanism sensitivity, not calibrated yield validation.
+The reduced-chemistry representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, overheated/oxidant-consuming and boundary regimes. The residual range spans many log units and motivates a clipped residual-correction model; the figure should be read as chemical-mechanism sensitivity, not calibrated yield validation.
 
 File: `figures/draft/high_fidelity_v0_sensitivity.png`
 

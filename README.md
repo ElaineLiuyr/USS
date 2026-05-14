@@ -49,7 +49,7 @@ It checks the frozen datasets/checkpoints listed in `configs/reproduce_all.yaml`
 - Figure 1 framework schematic;
 - corrected phase-map sensitivity outputs;
 - latent population and observable-decomposition figures;
-- Figure 6 internal validation, grouped holdout and ablation summary;
+- Figure 6 internal simulated-prior checks, grouped holdout and ablation summary;
 - Figure 7 qualitative literature consistency checks;
 - Kanthale pressure-mapping sensitivity;
 - s4 merge/threshold sensitivity;
@@ -127,7 +127,7 @@ Downloaded publisher PDFs are not redistributed. The repository contains derived
 
 - Primary conda environment: `SNN`.
 - Environment specification: `environment.yml`.
-- Configured random seeds are stored in `configs/*.yaml` and generated grouped-validation configs under `configs/generated/`.
+- Configured random seeds are stored in `configs/*.yaml` and generated grouped-holdout configs under `configs/generated/`.
 - `scripts/reproduce_all.py` sets `PYTHONHASHSEED=0`, `MPLBACKEND=Agg` and a fixed `SOURCE_DATE_EPOCH` for child scripts.
 - Literature checks use approximate digitization and explicit mapping audits; they are qualitative consistency checks only.
 
