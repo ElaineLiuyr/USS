@@ -29,6 +29,8 @@ release_artifacts/review_artifact_file_manifest.csv
 38d2fb5273edbdedbf72f2f5d5fd8408d6ce964c8c1030c989bb4cb9e7ce86f8
 ```
 - Attempted non-interactive source push with `GIT_TERMINAL_PROMPT=0 git push -u origin main`; push did not complete because the current machine has no GitHub HTTPS credentials available.
+- Completed a local clean-clone artifact check from commit `945fed0`: cloned the repository to `/tmp`, extracted the local review archive at the clone root, and ran `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only`.
+- The local clean-clone check passed all 16 artifact-mode steps and reported `dirty=False`.
 
 ## Release strategy
 
@@ -53,4 +55,4 @@ release_artifacts/review_artifact_file_manifest.csv
 - Select final code and data licenses.
 - Push the Git repository to GitHub from an authenticated shell or configure a GitHub token/SSH remote.
 - Create GitHub Release `review-artifact-v1` and upload the archive and SHA256 file.
-- Run a clean-clone test using the downloaded release asset.
+- After upload, repeat the clean-clone test using the downloaded release asset.

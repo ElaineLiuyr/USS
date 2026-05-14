@@ -101,11 +101,12 @@ All code and data supporting this study, including source code, configuration fi
 - [x] Configure GitHub remote.
 - [x] Add large-artifact upload strategy and packaging script.
 - [x] Generate local review archive and SHA256 file under `release_artifacts/`.
+- [x] Run clean-checkout artifact-mode `reproduce_all --check-only` using the local archive.
 - [ ] Remove private or machine-specific paths from configs and logs.
 - [ ] Confirm that no downloaded copyrighted PDFs are included.
 - [ ] Push source repository and upload generated datasets/model checkpoints as GitHub Release assets with the expected relative paths.
 - [ ] Add final code license.
 - [ ] Add final data license.
 - [x] Add final repository URL to the manuscript.
-- [ ] Run `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml` after a clean checkout or restored review artifact.
+- [x] Run `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only` after a clean checkout with the restored local review artifact.
 - [x] Update `Data and code availability` in `manuscript/elsarticle/labp_manuscript.tex`.

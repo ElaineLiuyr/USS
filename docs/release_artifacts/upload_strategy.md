@@ -143,8 +143,9 @@ git push -u origin main
 - [x] Packaging script prepared.
 - [x] Local release archive generated at `release_artifacts/uss_review_artifacts_v1.tar.gz`.
 - [x] Local SHA256 generated at `release_artifacts/uss_review_artifacts_v1.tar.gz.sha256`.
+- [x] Local clean-clone check-only run completed after extracting the local archive.
 - [ ] Code license selected.
 - [ ] Data license selected.
 - [ ] Source pushed to GitHub. A non-interactive push attempt on 2026-05-14 failed because no GitHub HTTPS credentials were available in the current shell.
 - [ ] Release archive uploaded.
-- [ ] Clean-clone check-only run completed from downloaded release asset.
+- [ ] Clean-clone check-only run repeated from downloaded release asset.
