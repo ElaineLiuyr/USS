@@ -29,7 +29,7 @@ release_artifacts/review_artifact_file_manifest.csv
 871de056063b1e2b099a92bebcbe6ccc9a7efa6397e242fa72c62a06a254ddde
 ```
 - Attempted non-interactive source push with `GIT_TERMINAL_PROMPT=0 git push -u origin main`; push did not complete because the current machine has no GitHub HTTPS credentials available.
-- Completed the latest local clean-clone artifact check from commit `d9bd323`: cloned the repository to `/tmp`, extracted the local review archive at the clone root, and ran `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only`.
+- Completed a local clean-clone artifact check after adding the cycle-convergence diagnostic: cloned the repository to `/tmp`, extracted the local review archive at the clone root, and ran `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only`.
 - The local clean-clone check passed all 18 artifact-mode steps and reported `dirty=False`.
 
 ## Release strategy
