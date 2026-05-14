@@ -1,13 +1,13 @@
 # Figure Captions Draft v1
 
-Working title: A physics-constrained latent active bubble population model for multi-observable sonochemical activity
+Working title: A simulation-trained latent active bubble population closure for interpreting non-equivalent sonochemical proxy observables
 
-These captions are written in submission style. Literature comparisons are described as external model-checking exercises, not as fitted validation against absolute experimental yields.
+These captions are written in submission style. Literature comparisons are described as qualitative external consistency checks, not as fitted validation against absolute experimental yields.
 
 ## Main Figures
 
 **Figure 1. Physics-constrained latent active bubble population workflow.**
-Operating descriptors and nuisance variables define an idealized acoustic field, which is passed to a single-bubble chemo-dynamics surrogate. The single-bubble response maps define physics-based activity-state priors. The LABP closure then predicts a radius- and state-resolved latent bubble population subject to energy-budget, cavitation-threshold, shielding, spatial-smoothness and state-prior constraints. State-dependent observable heads produce SL, OH/TA, H2O2 and KI/I3- responses. SCL is retained as a correlation-only external diagnostic. Literature data are withheld from training and are used only for trend, ordering and correlation-structure model checks.
+Operating descriptors and nuisance variables define an idealized acoustic field, which is passed to a single-bubble chemo-dynamics surrogate. The single-bubble response maps define physics-based activity-state priors. The LABP closure then returns a radius- and state-resolved latent bubble population subject to energy-budget, cavitation-threshold, shielding, spatial-smoothness and state-prior constraints. State-dependent virtual observable heads produce SL, OH/TA, H2O2 and KI/I3- proxy responses. SCL is retained as a correlation-only external diagnostic. Literature data are withheld from training and are used only for qualitative trend, ordering and correlation-structure model checks.
 
 File: `figures/draft/Fig1_framework_v1.png`
 
@@ -17,7 +17,7 @@ Keller-Miksis low-fidelity simulations were run over radius-pressure grids at 20
 File: `figures/draft/Fig2_phase_maps_multifrequency_features.png`
 
 **Figure 3. Physics-defined activity-state partition.**
-Dominant activity states are assigned from single-bubble response features rather than learned as arbitrary labels. The five states correspond to low-activity/stable, interfacial ROS, radical-producing, SL-active and over-hot consuming bubbles. The over-hot state is intentionally restrictive, reflecting the model assumption that very hot collapses can contribute to light emission while reducing net oxidant accumulation through consuming pathways.
+Dominant activity states are assigned from single-bubble response features rather than learned as arbitrary labels. The five states correspond to low-activity/stable, interfacial ROS, radical-producing, SL-active and overheated/oxidant-consuming collapse states. The overheated state is intentionally restrictive, reflecting the model assumption that very hot collapses can contribute to light-emission proxies while reducing net oxidant accumulation through consuming pathways.
 
 File: `figures/draft/Fig3_state_partition_multifrequency.png`
 
@@ -27,7 +27,7 @@ The radius-binned LABP closure predicts state fractions for unseen simulated pri
 File: `figures/draft/Fig4_radius_binned_latent_population_v2.png`
 
 **Figure 5. State-dependent decomposition of sonochemical observables.**
-Observable-head contributions are decomposed by latent activity state. SL is dominated by SL-active and over-hot bubbles, whereas OH/TA, H2O2 and KI/I3- receive larger contributions from interfacial ROS and radical-producing states. The SCL entry is marked as a correlation-only proxy and is not used as a quantitative training target. Enrichment values compare each state's observable contribution with its population share, showing that a small latent subpopulation can dominate a specific measurement.
+Virtual observable-head contributions are decomposed by latent activity state. The SL proxy is dominated by SL-active and overheated/oxidant-consuming states, whereas OH/TA, H2O2 and KI/I3- proxies receive larger contributions from interfacial ROS and radical-producing states. The SCL entry is marked as a correlation-only proxy and is not used as a quantitative training target. Enrichment values compare each state's proxy contribution with its population share, showing that a small latent subpopulation can dominate a specific virtual measurement.
 
 File: `figures/draft/Fig5_observable_decomposition_v1.png`
 
@@ -37,7 +37,7 @@ Direct predictors, a representative single-bubble baseline, a radius-only no-sta
 File: `figures/draft/Fig6_internal_validation_submission.png`
 
 **Figure 7. External literature model checks.**
-The simulation-trained LABP closure is checked against three independent literature settings. Kanthale 2008 is used for normalized SL and H2O2 trends after an explicit reported-power to virtual-pressure mapping and nearest-frequency/nearest-pressure selection; one-point calibration is retained only as a raw-scale diagnostic, and a separate pressure-mapping sensitivity is reported in the Supplementary Information. Juretic 2015 is used for OH/TA batch-flow and residence-proxy orderings. RSC 2025 is used as a summary-statistic comparison against reported Fig. 15 multi-observable correlations involving SL, SCL, KI/I3-, ROS and H2O2; all predefined SCL correlation proxies are reported in sensitivity tables. The comparisons use normalized trends, Spearman correlations, ordering checks and correlation-matrix distance because the literature data do not provide sufficient local pressure, nuclei, optical or chemical calibration information for uncalibrated absolute-yield prediction.
+The simulation-trained LABP closure is checked against three independent literature settings as qualitative consistency tests. Kanthale 2008 is used for normalized SL and H2O2 trends after an explicit reported-power to virtual-pressure mapping and nearest-frequency/nearest-pressure selection; one-point calibration is retained only as a raw-scale diagnostic, and a separate pressure-mapping sensitivity is reported in the Supplementary Information. Juretic 2015 is used for OH/TA batch-flow and residence-proxy orderings. Zhu et al. 2025 is used as a summary-statistic comparison against reported Fig. 15 multi-observable correlations involving SL, SCL, KI/I3-, ROS and H2O2; all predefined SCL correlation proxies are reported in sensitivity tables. The comparisons use normalized trends, Spearman correlations, ordering checks and correlation-matrix distance because the literature data do not provide sufficient local pressure, nuclei, optical or chemical calibration information for uncalibrated absolute-yield prediction.
 
 File: `figures/draft/Fig7_external_literature_checks_v1.png`
 
@@ -49,7 +49,7 @@ Low-fidelity OH/H2O2 proxies are compared with residual-corrected maps derived f
 File: `figures/draft/Fig2_phase_maps_corrected.png`
 
 **Figure S2. Reduced air-chemistry sensitivity.**
-The reduced-chemistry representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, over-hot and boundary regimes. The residual range spans many log units and motivates a clipped residual-correction model; the figure should be read as chemical-mechanism sensitivity, not calibrated yield validation.
+The reduced-chemistry representative set compares low-fidelity proxy outputs with reduced air-chemistry outputs in selected radical-producing, SL-active, overheated/oxidant-consuming and boundary regimes. The residual range spans many log units and motivates a clipped residual-correction model; the figure should be read as chemical-mechanism sensitivity, not calibrated yield validation.
 
 File: `figures/draft/high_fidelity_v0_sensitivity.png`
 
@@ -108,7 +108,7 @@ The normalized Kanthale SL/H2O2 model check is repeated under 28 reported-power 
 
 File: `figures/draft/kanthale_mapping_sensitivity_v1.png`
 
-**Figure S14. s4 merge and over-hot threshold sensitivity.**
-The rare `s4_over_hot_consuming` state is tested by merging `s4` into `s3_sl_active` and by varying over-hot score thresholds on the formal 100000-row single-bubble map. In the virtual-world decomposition, `s4` has a very small population and SL contribution and no direct OH/H2O2/KI positive contribution under the current heads, while retaining the explicit consuming/reducing stress-channel terms. The threshold sweep confirms that `s4` remains restricted to high-temperature cases and that the largest decomposition shift occurs in the SL split between `s3` and `s4`, not in the bulk oxidant heads.
+**Figure S14. s4 merge and overheated-state threshold sensitivity.**
+The rare `s4_over_hot_consuming` state is tested by merging `s4` into `s3_sl_active` and by varying overheated-state score thresholds on the formal 100000-row single-bubble map. In the virtual-world decomposition, `s4` has a very small population and SL-proxy contribution and no direct OH/H2O2/KI positive contribution under the current heads, while retaining the explicit consuming/reducing stress-channel terms. The threshold sweep confirms that `s4` remains restricted to high-temperature cases and that the largest decomposition shift occurs in the SL split between `s3` and `s4`, not in the bulk oxidant proxy heads.
 
 File: `figures/draft/s4_sensitivity_v1.png`

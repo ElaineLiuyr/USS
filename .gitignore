@@ -45,6 +45,7 @@ data/virtual_worlds/*.parquet
 *.log
 *.out
 *.spl
+*.xdv
 *.synctex.gz
 /manuscript/elsarticle/doc/
 /manuscript/elsarticle/README
