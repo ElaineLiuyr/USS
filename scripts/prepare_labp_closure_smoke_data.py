@@ -291,6 +291,10 @@ def _split_worlds(data: pd.DataFrame, cfg: dict, rng: np.random.Generator) -> di
     strategy = str(split_cfg.get("type", "random"))
     if strategy == "holdout_column":
         return _split_holdout_column(data, cfg, split_cfg, rng)
+    if strategy == "group_random":
+        return _split_group_random(data, cfg, split_cfg, rng)
+    if strategy == "stratified_group_random":
+        return _split_stratified_group_random(data, cfg, split_cfg, rng)
     if strategy != "random":
         raise ValueError(f"Unsupported split_strategy type: {strategy}")
     rows = np.arange(len(data), dtype=int)
@@ -306,6 +310,91 @@ def _split_worlds(data: pd.DataFrame, cfg: dict, rng: np.random.Generator) -> di
         "test": np.sort(rows[n_train + n_val :]),
     }
     return splits
+
+
+def _split_group_random(
+    data: pd.DataFrame,
+    cfg: dict,
+    split_cfg: dict,
+    rng: np.random.Generator,
+) -> dict[str, np.ndarray]:
+    """Split complete groups so no group can occur in more than one split."""
+
+    group_column = str(split_cfg.get("group_column", "condition_id"))
+    if group_column not in data.columns:
+        raise ValueError(f"Cannot group on unknown column {group_column!r}")
+    groups = data[group_column].drop_duplicates().to_numpy()
+    if len(groups) < 3:
+        raise ValueError(f"Need at least three {group_column!r} groups, got {len(groups)}")
+    rng.shuffle(groups)
+    n_train, n_val = _split_counts(len(groups), cfg)
+    group_splits = {
+        "train": groups[:n_train],
+        "val": groups[n_train : n_train + n_val],
+        "test": groups[n_train + n_val :],
+    }
+    return {
+        split: np.flatnonzero(data[group_column].isin(values).to_numpy())
+        for split, values in group_splits.items()
+    }
+
+
+def _split_stratified_group_random(
+    data: pd.DataFrame,
+    cfg: dict,
+    split_cfg: dict,
+    rng: np.random.Generator,
+) -> dict[str, np.ndarray]:
+    """Split whole groups within physical strata.
+
+    The default LABP condition is a reactor/frequency/pressure combination.
+    Stratifying by reactor and frequency keeps those axes represented in every
+    split while withholding complete pressure conditions and all of their
+    nuisance-variable worlds.
+    """
+
+    group_column = str(split_cfg.get("group_column", "condition_id"))
+    strata_columns = list(split_cfg.get("strata_columns", ["reactor_type", "frequency_Hz"]))
+    required = [group_column, *strata_columns]
+    missing = [column for column in required if column not in data.columns]
+    if missing:
+        raise ValueError(f"Cannot build stratified group split; missing columns {missing}")
+
+    group_table = data[required].drop_duplicates()
+    if group_table[group_column].duplicated().any():
+        raise ValueError(f"Each {group_column!r} must belong to exactly one physical stratum")
+
+    split_groups: dict[str, list[object]] = {"train": [], "val": [], "test": []}
+    grouper = strata_columns[0] if len(strata_columns) == 1 else strata_columns
+    for _, stratum in group_table.groupby(grouper, sort=True, dropna=False):
+        groups = stratum[group_column].to_numpy(copy=True)
+        if len(groups) < 3:
+            raise ValueError(
+                f"Every physical stratum needs at least three groups; got {len(groups)} "
+                f"for {stratum[strata_columns].iloc[0].to_dict()}"
+            )
+        rng.shuffle(groups)
+        n_train, n_val = _split_counts(len(groups), cfg)
+        split_groups["train"].extend(groups[:n_train].tolist())
+        split_groups["val"].extend(groups[n_train : n_train + n_val].tolist())
+        split_groups["test"].extend(groups[n_train + n_val :].tolist())
+
+    splits = {
+        split: np.flatnonzero(data[group_column].isin(values).to_numpy())
+        for split, values in split_groups.items()
+    }
+    assigned = np.concatenate(list(splits.values()))
+    if len(np.unique(assigned)) != len(data):
+        raise RuntimeError("Stratified group split did not assign every row exactly once")
+    return splits
+
+
+def _split_counts(n: int, cfg: dict) -> tuple[int, int]:
+    n_train = int(round(n * float(cfg["data"]["train_fraction"])))
+    n_val = int(round(n * float(cfg["data"]["val_fraction"])))
+    n_train = min(max(n_train, 1), n - 2)
+    n_val = min(max(n_val, 1), n - n_train - 1)
+    return n_train, n_val
 
 
 def _split_holdout_column(
@@ -329,15 +418,36 @@ def _split_holdout_column(
         raise ValueError(f"Holdout split for {column}={values!r} produced empty test set")
     if len(pool) < 3:
         raise ValueError(f"Holdout split for {column}={values!r} left too few training rows")
-    rng.shuffle(pool)
     train_fraction = float(cfg["data"]["train_fraction"])
     val_fraction = float(cfg["data"]["val_fraction"])
     denom = max(train_fraction + val_fraction, 1.0e-12)
     val_fraction_pool = float(split_cfg.get("val_fraction_of_pool", val_fraction / denom))
-    n_val = int(round(len(pool) * val_fraction_pool))
-    n_val = min(max(n_val, 1), len(pool) - 1)
-    val = pool[:n_val]
-    train = pool[n_val:]
+    validation_group_column = split_cfg.get("validation_group_column")
+    if validation_group_column is None:
+        rng.shuffle(pool)
+        n_val = int(round(len(pool) * val_fraction_pool))
+        n_val = min(max(n_val, 1), len(pool) - 1)
+        val = pool[:n_val]
+        train = pool[n_val:]
+    else:
+        validation_group_column = str(validation_group_column)
+        if validation_group_column not in data.columns:
+            raise ValueError(
+                f"Cannot group holdout validation on unknown column {validation_group_column!r}"
+            )
+        pool_groups = data.iloc[pool][validation_group_column].drop_duplicates().to_numpy()
+        if len(pool_groups) < 2:
+            raise ValueError(
+                f"Grouped holdout validation needs at least two {validation_group_column!r} groups"
+            )
+        rng.shuffle(pool_groups)
+        n_val_groups = int(round(len(pool_groups) * val_fraction_pool))
+        n_val_groups = min(max(n_val_groups, 1), len(pool_groups) - 1)
+        val_groups = pool_groups[:n_val_groups]
+        pool_frame = data.iloc[pool]
+        val_mask = pool_frame[validation_group_column].isin(val_groups).to_numpy()
+        val = pool[val_mask]
+        train = pool[~val_mask]
     return {
         "train": np.sort(train),
         "val": np.sort(val),

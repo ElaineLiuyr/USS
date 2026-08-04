@@ -1,0 +1,178 @@
+{
+  "generated_by": "scripts/plot_statefree_manuscript_suite.py",
+  "radius_contributions": {
+    "fraction_sum_max_absolute_error": 9.992007221626409e-16,
+    "large_radius_definition": "Per-world contribution share from cells with radius_center_um >= 7.2; observable summaries condition on a positive total.",
+    "large_radius_share_by_component": {
+      "Y_H2O2_fraction": {
+        "median_fraction": 0.9833341181149436,
+        "q25_fraction": 0.0,
+        "q75_fraction": 1.0,
+        "valid_worlds": 1649
+      },
+      "Y_KI_fraction": {
+        "median_fraction": 0.9840807596533993,
+        "q25_fraction": 0.0,
+        "q75_fraction": 1.0,
+        "valid_worlds": 1623
+      },
+      "Y_OH_fraction": {
+        "median_fraction": 0.9946845746538592,
+        "q25_fraction": 0.030757563320410373,
+        "q75_fraction": 0.9999997870095167,
+        "valid_worlds": 2160
+      },
+      "Y_SL_fraction": {
+        "median_fraction": 0.9869301861992463,
+        "q25_fraction": 1.4504467996150537e-06,
+        "q75_fraction": 0.9999999999989638,
+        "valid_worlds": 2160
+      },
+      "population_fraction": {
+        "median_fraction": 0.6283978991681041,
+        "q25_fraction": 0.17389269241782934,
+        "q75_fraction": 0.9256001886812004,
+        "valid_worlds": 2160
+      }
+    },
+    "macro_reconstruction_max_relative_error": 8.255860650549094e-13,
+    "r50_by_component": {
+      "Y_H2O2_fraction": {
+        "median_um": 14.705544099832823,
+        "q25_um": 3.53346492141403,
+        "q75_um": 23.654178463540557,
+        "valid_worlds": 1649
+      },
+      "Y_KI_fraction": {
+        "median_um": 14.705544099832823,
+        "q25_um": 3.53346492141403,
+        "q75_um": 23.654178463540557,
+        "valid_worlds": 1623
+      },
+      "Y_OH_fraction": {
+        "median_um": 14.705544099832823,
+        "q25_um": 5.146105980666688,
+        "q75_um": 23.654178463540557,
+        "valid_worlds": 2160
+      },
+      "Y_SL_fraction": {
+        "median_um": 9.14227596639851,
+        "q25_um": 3.53346492141403,
+        "q75_um": 23.654178463540557,
+        "valid_worlds": 2160
+      },
+      "population_fraction": {
+        "median_um": 9.14227596639851,
+        "q25_um": 3.53346492141403,
+        "q75_um": 14.705544099832823,
+        "valid_worlds": 2160
+      }
+    },
+    "r50_definition": "Per-world discrete radius-bin center where cumulative normalized population or observable contribution first reaches 0.5."
+  },
+  "scope": "state-free virtual-target landscapes and radius-only target decomposition",
+  "target_landscape": {
+    "condition_medians": 144,
+    "nuisance_worlds_per_condition": 15,
+    "optimum_frequency_counts_kHz": {
+      "Y_H2O2": {
+        "1000": 1,
+        "150": 11,
+        "20": 2,
+        "40": 1,
+        "80": 3
+      },
+      "Y_KI": {
+        "1000": 1,
+        "150": 11,
+        "20": 2,
+        "40": 2,
+        "80": 2
+      },
+      "Y_OH": {
+        "150": 13,
+        "20": 1,
+        "40": 1,
+        "80": 3
+      },
+      "Y_SL": {
+        "150": 4,
+        "40": 9,
+        "80": 5
+      }
+    },
+    "optimum_frequency_csv": "target_landscape_optimum_frequency.csv",
+    "optimum_frequency_definition": "Frequency maximizing the 15-world nuisance median within each of 18 reactor-template by pressure groups; frequencies are reported in kHz.",
+    "pairwise_ordering": [
+      {
+        "comparable_condition_pairs": 10296,
+        "discordant_condition_pairs": 689,
+        "discordant_fraction": 0.06691919191919192,
+        "observable_left": "Y_SL",
+        "observable_right": "Y_OH",
+        "top_decile_count": 15,
+        "top_decile_overlap_count": 5,
+        "top_decile_overlap_fraction": 0.3333333333333333
+      },
+      {
+        "comparable_condition_pairs": 9768,
+        "discordant_condition_pairs": 899,
+        "discordant_fraction": 0.09203521703521704,
+        "observable_left": "Y_SL",
+        "observable_right": "Y_H2O2",
+        "top_decile_count": 15,
+        "top_decile_overlap_count": 4,
+        "top_decile_overlap_fraction": 0.26666666666666666
+      },
+      {
+        "comparable_condition_pairs": 9701,
+        "discordant_condition_pairs": 884,
+        "discordant_fraction": 0.09112462632718277,
+        "observable_left": "Y_SL",
+        "observable_right": "Y_KI",
+        "top_decile_count": 15,
+        "top_decile_overlap_count": 4,
+        "top_decile_overlap_fraction": 0.26666666666666666
+      },
+      {
+        "comparable_condition_pairs": 9768,
+        "discordant_condition_pairs": 405,
+        "discordant_fraction": 0.041461916461916465,
+        "observable_left": "Y_OH",
+        "observable_right": "Y_H2O2",
+        "top_decile_count": 15,
+        "top_decile_overlap_count": 14,
+        "top_decile_overlap_fraction": 0.9333333333333333
+      },
+      {
+        "comparable_condition_pairs": 9701,
+        "discordant_condition_pairs": 395,
+        "discordant_fraction": 0.040717451809091844,
+        "observable_left": "Y_OH",
+        "observable_right": "Y_KI",
+        "top_decile_count": 15,
+        "top_decile_overlap_count": 13,
+        "top_decile_overlap_fraction": 0.8666666666666667
+      },
+      {
+        "comparable_condition_pairs": 9701,
+        "discordant_condition_pairs": 58,
+        "discordant_fraction": 0.005978765075765385,
+        "observable_left": "Y_H2O2",
+        "observable_right": "Y_KI",
+        "top_decile_count": 15,
+        "top_decile_overlap_count": 14,
+        "top_decile_overlap_fraction": 0.9333333333333333
+      }
+    ],
+    "pairwise_ordering_csv": "target_landscape_pairwise_ordering.csv",
+    "pairwise_ordering_definition": "For each observable pair, compare all condition pairs for which neither observable is tied; a reversal has opposite-signed median differences.",
+    "positive_condition_medians": {
+      "Y_H2O2": 111,
+      "Y_KI": 109,
+      "Y_OH": 144,
+      "Y_SL": 144
+    },
+    "top_decile_definition": "The top 15=ceil(0.10*144) condition medians per observable."
+  }
+}

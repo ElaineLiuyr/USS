@@ -17,13 +17,32 @@ sys.path.insert(0, str(ROOT))
 from src.acoustics.fields import apply_mean_field_attenuation, build_acoustic_points
 from src.constraints.energy import apply_energy_budget
 from src.constraints.threshold import CavitationThresholdParams, apply_cavitation_threshold
+from src.constraints.threshold import cavitation_threshold_pressure, threshold_gate
+from src.chemistry.dimensionless_proxies import (
+    PROXY_NORMALIZATION_VERSION,
+    DimensionlessProxyConfig,
+    append_dimensionless_proxies,
+    normalization_metadata,
+)
 from src.inference.surrogate_predict import (
     FailureRiskModel,
     ResidualCorrectedSingleBubbleSurrogate,
     SingleBubbleSurrogate,
 )
 from src.models.state_prior import append_state_priors
+from src.models.mechanical_state_prior import (
+    MECHANICAL_STATE_FEATURES,
+    MECHANICAL_STATE_NAMES,
+    MechanicalStatePriorParams,
+    append_mechanical_state_priors,
+)
 from src.observables.heads import STATE_SUFFIXES, integrate_observable_heads
+from src.observables.state_free_targets import (
+    StateFreeTargetConfig,
+    integrate_state_free_targets,
+    state_free_radius_contributions,
+    target_provenance,
+)
 from src.population.priors import (
     build_population_table,
     build_fixed_distribution_population_table,
@@ -75,6 +94,24 @@ def main() -> None:
     condition_id = 0
     world_global_id = 0
     radius_state_edges = _radius_state_edges(cfg)
+    state_prior_mode = str(cfg.get("state_prior", {}).get("mode", "legacy_chemistry_coupled"))
+    observable_target_mode = str(cfg.get("observable_targets", {}).get("mode", "legacy_state_gated"))
+    if (state_prior_mode, observable_target_mode) not in {
+        ("legacy_chemistry_coupled", "legacy_state_gated"),
+        ("mechanical_only", "state_free_dimensionless"),
+    }:
+        raise ValueError(
+            "Supported state/target mode pairs are legacy_chemistry_coupled + "
+            "legacy_state_gated or mechanical_only + state_free_dimensionless; "
+            f"got {(state_prior_mode, observable_target_mode)!r}"
+        )
+    mechanical_params = MechanicalStatePriorParams(
+        **dict(cfg.get("state_prior", {}).get("params", {}))
+    )
+    proxy_cfg = DimensionlessProxyConfig(
+        **dict(cfg.get("observable_targets", {}).get("proxy_normalization", {}))
+    )
+    state_free_cfg = _state_free_target_config(cfg)
     ablation_cfg = cfg.get("ablation", {})
     disable_shielding = bool(ablation_cfg.get("disable_shielding", False))
     fixed_distribution = bool(ablation_cfg.get("fixed_distribution", False))
@@ -149,6 +186,11 @@ def main() -> None:
                         drive_pressure_Pa=float(pressure_Pa),
                         eta_ac=float(world.eta_ac),
                         reactor_radius_m=float(cfg["space"].get("radius_m", 0.025)),
+                        reactor_volume_m3=float(
+                            np.pi
+                            * float(cfg["space"].get("radius_m", 0.025)) ** 2
+                            * float(cfg["space"].get("height_m", 0.08))
+                        ),
                         available_fraction=float(energy_cfg.get("available_fraction", 0.02)),
                         duration_s=float(energy_cfg.get("duration_s", 1.0)),
                         rho_kg_m3=float(energy_cfg.get("rho_kg_m3", 997.0)),
@@ -160,28 +202,70 @@ def main() -> None:
                         ),
                         disable_energy_budget=disable_energy_budget,
                     )
-                    combined = append_state_priors(combined)
                     threshold_cfg = cfg.get("cavitation_threshold", {})
-                    threshold_metrics = apply_cavitation_threshold(
-                        combined,
-                        enabled=bool(threshold_cfg.get("enabled", False)),
-                        disable_threshold=disable_threshold,
-                        params=CavitationThresholdParams(
-                            base_pressure_Pa=float(threshold_cfg.get("base_pressure_Pa", 150_000.0)),
-                            mismatch_weight=float(threshold_cfg.get("mismatch_weight", 0.35)),
-                            gate_width_Pa=float(threshold_cfg.get("gate_width_Pa", 45_000.0)),
-                            min_strong_gate=float(threshold_cfg.get("min_strong_gate", 0.02)),
-                            gamma=float(threshold_cfg.get("gamma", 1.4)),
-                            ambient_pressure_Pa=float(threshold_cfg.get("ambient_pressure_Pa", 101_325.0)),
-                            rho_kg_m3=float(threshold_cfg.get("rho_kg_m3", 997.0)),
-                        ),
+                    threshold_params = CavitationThresholdParams(
+                        base_pressure_Pa=float(threshold_cfg.get("base_pressure_Pa", 150_000.0)),
+                        mismatch_weight=float(threshold_cfg.get("mismatch_weight", 0.35)),
+                        gate_width_Pa=float(threshold_cfg.get("gate_width_Pa", 45_000.0)),
+                        min_strong_gate=float(threshold_cfg.get("min_strong_gate", 0.02)),
+                        gamma=float(threshold_cfg.get("gamma", 1.4)),
+                        ambient_pressure_Pa=float(threshold_cfg.get("ambient_pressure_Pa", 101_325.0)),
+                        rho_kg_m3=float(threshold_cfg.get("rho_kg_m3", 997.0)),
                     )
-                    observables, state_decomp, component_table = integrate_observable_heads(combined)
-                    radius_state_decomp = _radius_state_decomposition(combined, radius_state_edges)
-                    radius_state_observable_decomp = _radius_state_observable_decomposition(
-                        component_table,
-                        radius_state_edges,
-                    )
+                    if observable_target_mode == "state_free_dimensionless":
+                        # The runtime contract in integrate_state_free_targets
+                        # rejects every pi_* column.  Targets are therefore
+                        # frozen before the independent state annotation exists.
+                        combined = append_dimensionless_proxies(
+                            combined,
+                            analyzed_cycles=float(
+                                cfg.get("observable_targets", {}).get("analyzed_cycles", 3.0)
+                            ),
+                            config=proxy_cfg,
+                        )
+                        observables, component_table = integrate_state_free_targets(
+                            combined,
+                            config=state_free_cfg,
+                        )
+                        combined = append_mechanical_state_priors(
+                            component_table,
+                            params=mechanical_params,
+                        )
+                        threshold_metrics = _state_independent_threshold_diagnostics(
+                            combined,
+                            enabled=bool(threshold_cfg.get("enabled", False)),
+                            disable_threshold=disable_threshold,
+                            params=threshold_params,
+                        )
+                        state_decomp = _state_population_decomposition(
+                            combined,
+                            MECHANICAL_STATE_NAMES,
+                            prefix="pi_mech",
+                        )
+                        radius_state_decomp = _radius_state_decomposition(
+                            combined,
+                            radius_state_edges,
+                            state_names=MECHANICAL_STATE_NAMES,
+                            state_prefix="pi_mech",
+                        )
+                        radius_state_observable_decomp = state_free_radius_contributions(
+                            component_table,
+                            radius_state_edges,
+                        )
+                    else:
+                        combined = append_state_priors(combined)
+                        threshold_metrics = apply_cavitation_threshold(
+                            combined,
+                            enabled=bool(threshold_cfg.get("enabled", False)),
+                            disable_threshold=disable_threshold,
+                            params=threshold_params,
+                        )
+                        observables, state_decomp, component_table = integrate_observable_heads(combined)
+                        radius_state_decomp = _radius_state_decomposition(combined, radius_state_edges)
+                        radius_state_observable_decomp = _radius_state_observable_decomposition(
+                            component_table,
+                            radius_state_edges,
+                        )
 
                     macro_rows.append(
                         {
@@ -203,6 +287,17 @@ def main() -> None:
                             "disable_energy_budget": disable_energy_budget,
                             "disable_threshold": disable_threshold,
                             "residual_correction_applied": bool(surrogate_cfg.get("apply_residual_correction", False)),
+                            "state_prior_mode": state_prior_mode,
+                            "observable_target_path": observable_target_mode,
+                            "observable_targets_use_state_probabilities": False
+                            if observable_target_mode == "state_free_dimensionless"
+                            else True,
+                            "proxy_normalization_version": PROXY_NORMALIZATION_VERSION
+                            if observable_target_mode == "state_free_dimensionless"
+                            else "legacy_raw_phi",
+                            "population_reference_m3": state_free_cfg.population_reference_m3
+                            if observable_target_mode == "state_free_dimensionless"
+                            else np.nan,
                             **_residual_correction_metrics(combined),
                             **energy_metrics,
                             **threshold_metrics,
@@ -218,6 +313,7 @@ def main() -> None:
                                 "frequency_Hz": float(frequency_Hz),
                                 "pressure_Pa": float(pressure_Pa),
                                 "nuclei_mode": world.nuclei_mode,
+                                "state_prior_mode": state_prior_mode,
                                 **row.to_dict(),
                             }
                         )
@@ -230,6 +326,7 @@ def main() -> None:
                                 "frequency_Hz": float(frequency_Hz),
                                 "pressure_Pa": float(pressure_Pa),
                                 "nuclei_mode": world.nuclei_mode,
+                                "state_prior_mode": state_prior_mode,
                                 **row.to_dict(),
                             }
                         )
@@ -242,6 +339,10 @@ def main() -> None:
                                 "frequency_Hz": float(frequency_Hz),
                                 "pressure_Pa": float(pressure_Pa),
                                 "nuclei_mode": world.nuclei_mode,
+                                "observable_target_path": observable_target_mode,
+                                "observable_targets_use_state_probabilities": (
+                                    observable_target_mode != "state_free_dimensionless"
+                                ),
                                 **row.to_dict(),
                             }
                         )
@@ -256,14 +357,43 @@ def main() -> None:
     macro.to_csv(outdir / "macro_observables.csv", index=False)
     states.to_csv(outdir / "latent_state_decomposition.csv", index=False)
     radius_states.to_csv(outdir / "radius_state_decomposition.csv", index=False)
-    radius_state_observables.to_csv(outdir / "radius_state_observable_decomposition.csv", index=False)
+    radius_observable_filename = (
+        "radius_observable_decomposition.csv"
+        if observable_target_mode == "state_free_dimensionless"
+        else "radius_state_observable_decomposition.csv"
+    )
+    radius_state_observables.to_csv(outdir / radius_observable_filename, index=False)
+    generation_metadata = {
+        "state_prior_mode": state_prior_mode,
+        "state_feature_columns": list(MECHANICAL_STATE_FEATURES)
+        if state_prior_mode == "mechanical_only"
+        else "legacy",
+        **(
+            dict(target_provenance(state_free_cfg))
+            if observable_target_mode == "state_free_dimensionless"
+            else {
+                "target_path": "legacy_state_gated_raw_proxies",
+                "uses_state_probabilities": True,
+            }
+        ),
+        "proxy_normalization_version": PROXY_NORMALIZATION_VERSION
+        if observable_target_mode == "state_free_dimensionless"
+        else "legacy_raw_phi",
+        "proxy_normalization": normalization_metadata(proxy_cfg)
+        if observable_target_mode == "state_free_dimensionless"
+        else None,
+    }
+    (outdir / "generation_metadata.yaml").write_text(
+        yaml.safe_dump(generation_metadata, sort_keys=False),
+        encoding="utf-8",
+    )
     summary = _summary(macro)
     summary.to_csv(results_dir / "summary.csv", index=False)
     _plot_smoke(macro, figure_path)
     print(f"Wrote {outdir / 'macro_observables.csv'}")
     print(f"Wrote {outdir / 'latent_state_decomposition.csv'}")
     print(f"Wrote {outdir / 'radius_state_decomposition.csv'}")
-    print(f"Wrote {outdir / 'radius_state_observable_decomposition.csv'}")
+    print(f"Wrote {outdir / radius_observable_filename}")
     print(f"Wrote {results_dir / 'summary.csv'}")
     print(f"Wrote {figure_path}")
     print(summary.to_string(index=False))
@@ -281,6 +411,116 @@ def _query_frame(population: pd.DataFrame, frequency_Hz: float, condition_cfg: d
             "gas_saturation": float(condition_cfg["gas_saturation"]),
         }
     )
+
+
+def _state_free_target_config(cfg: dict) -> StateFreeTargetConfig:
+    target_cfg = dict(cfg.get("observable_targets", {}))
+    weights = dict(target_cfg.get("weights", {}))
+    columns = dict(target_cfg.get("columns", {}))
+    return StateFreeTargetConfig(
+        sl_field=str(columns.get("sl", "Z_SL_low")),
+        oh_field=str(columns.get("oh", "Z_OH_low")),
+        h2o2_bubble_field=str(columns.get("h2o2_bubble", "Z_H2O2_bubble_low")),
+        h2o2_recomb_field=str(columns.get("h2o2_recomb", "Z_H2O2_recomb_low")),
+        hot_loss_field=str(columns.get("hot_loss", "Z_hot_loss_low")),
+        sl_weight=float(weights.get("sl", 1.0)),
+        oh_weight=float(weights.get("oh", 1.0)),
+        h2o2_bubble_weight=float(weights.get("h2o2_bubble", 1.0)),
+        h2o2_recomb_weight=float(weights.get("h2o2_recomb", 1.0)),
+        h2o2_hot_loss_weight=float(weights.get("h2o2_hot_loss", 0.25)),
+        ki_oh_weight=float(weights.get("ki_oh", 1.0)),
+        ki_h2o2_weight=float(weights.get("ki_h2o2", 1.0)),
+        ki_hot_loss_weight=float(weights.get("ki_hot_loss", 0.35)),
+        failure_risk_damping_weight=float(weights.get("failure_risk_damping", 0.5)),
+        population_reference_m3=float(target_cfg.get("population_reference_m3", 1.0e12)),
+    )
+
+
+def _state_population_decomposition(
+    table: pd.DataFrame,
+    state_names: tuple[str, ...] | list[str],
+    *,
+    prefix: str,
+) -> pd.DataFrame:
+    """Population-only state annotation, with no observable allocation."""
+
+    weight = (
+        _column_array(table, "n_density_m3_m")
+        * _column_array(table, "dR_m")
+        * _column_array(table, "space_weight")
+    )
+    risk = np.clip(_column_array(table, "failure_risk"), 0.0, 1.0)
+    weight = weight * (1.0 - 0.5 * risk)
+    total = float(weight.sum())
+    rows = []
+    for state_name in state_names:
+        contribution = float(np.sum(weight * _column_array(table, f"{prefix}_{state_name}")))
+        rows.append(
+            {
+                "state": state_name,
+                "population_contribution": contribution,
+                "population_fraction": contribution / total if total > 0.0 else 0.0,
+                "observable_contributions_defined": False,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _state_independent_threshold_diagnostics(
+    table: pd.DataFrame,
+    *,
+    enabled: bool,
+    disable_threshold: bool,
+    params: CavitationThresholdParams,
+) -> dict[str, float | bool]:
+    """Evaluate threshold coverage without modifying states or target fields."""
+
+    pressure = _column_array(table, "pressure_eff_Pa")
+    radius = _column_array(table, "R0_m")
+    frequency = _column_array(table, "frequency_Hz")
+    threshold = cavitation_threshold_pressure(radius, frequency, params)
+    gate = threshold_gate(pressure, threshold, params)
+    weight = (
+        _column_array(table, "n_density_m3_m")
+        * _column_array(table, "dR_m")
+        * _column_array(table, "space_weight")
+    )
+    risk = np.clip(_column_array(table, "failure_risk"), 0.0, 1.0)
+    weight = weight * (1.0 - 0.5 * risk)
+    total = max(float(weight.sum()), 1.0e-300)
+    ratio = pressure / np.maximum(threshold, 1.0e-300)
+    table["cavitation_threshold_Pa"] = threshold
+    table["cavitation_threshold_ratio"] = ratio
+    table["cavitation_threshold_gate"] = gate
+    table["cavitation_threshold_applied_gate"] = 1.0
+    table["cavitation_threshold_active"] = pressure < threshold
+    return {
+        "cavitation_threshold_enabled": bool(enabled),
+        "cavitation_threshold_applied": False,
+        "cavitation_threshold_state_independent_diagnostic": True,
+        "cavitation_threshold_disabled_by_ablation": bool(disable_threshold),
+        "cavitation_threshold_below_fraction_weighted": float(
+            np.sum(weight * (pressure < threshold)) / total
+        ),
+        "cavitation_threshold_gate_weighted_mean": float(np.sum(weight * gate) / total),
+        "cavitation_threshold_applied_gate_weighted_mean": 1.0,
+        "cavitation_threshold_pressure_weighted_mean_Pa": float(
+            np.sum(weight * threshold) / total
+        ),
+        "cavitation_threshold_ratio_weighted_median": _weighted_median(ratio, weight),
+    }
+
+
+def _weighted_median(values: np.ndarray, weights: np.ndarray) -> float:
+    valid = np.isfinite(values) & np.isfinite(weights) & (weights > 0.0)
+    if not np.any(valid):
+        return 0.0
+    selected_values = np.asarray(values, dtype=float)[valid]
+    selected_weights = np.asarray(weights, dtype=float)[valid]
+    order = np.argsort(selected_values)
+    selected_values = selected_values[order]
+    cumulative = np.cumsum(selected_weights[order])
+    return float(selected_values[np.searchsorted(cumulative, 0.5 * cumulative[-1], side="left")])
 
 
 def _summary(macro: pd.DataFrame) -> pd.DataFrame:
@@ -337,20 +577,26 @@ def _radius_state_edges(cfg: dict) -> np.ndarray:
     return np.geomspace(min_m, max_m, count + 1)
 
 
-def _radius_state_decomposition(table: pd.DataFrame, edges_m: np.ndarray) -> pd.DataFrame:
+def _radius_state_decomposition(
+    table: pd.DataFrame,
+    edges_m: np.ndarray,
+    *,
+    state_names: tuple[str, ...] | list[str] | None = None,
+    state_prefix: str = "pi_phys",
+) -> pd.DataFrame:
     work = table.copy()
     weight = work["n_density_m3_m"] * work["dR_m"] * work["space_weight"]
     risk_damping = 1.0 - 0.5 * np.clip(work.get("failure_risk", 0.0), 0.0, 1.0)
     weight = weight * risk_damping
     total = float(weight.sum())
-    state_names = [
+    state_names = list(state_names) if state_names is not None else [
         "s0_low_activity",
         "s1_interfacial_ros",
         "s2_radical_producing",
         "s3_sl_active",
         "s4_over_hot_consuming",
     ]
-    state_cols = [f"pi_phys_{name}" for name in state_names]
+    state_cols = [f"{state_prefix}_{name}" for name in state_names]
     radii = _column_array(work, "R0_m")
     bin_ids = np.digitize(radii, edges_m, right=False) - 1
     bin_ids = np.clip(bin_ids, 0, len(edges_m) - 2)

@@ -1,0 +1,422 @@
+{
+  "run_seed": 20260716,
+  "input_features": [
+    "log10_frequency_Hz",
+    "pressure_MPa",
+    "log10_number_density_m3",
+    "eta_ac",
+    "attenuation_strength",
+    "spatial_focus",
+    "fragmentation_strength",
+    "Pa_eff_mean_over_pressure",
+    "Pa_eff_max_over_pressure",
+    "reactor_type=uniform",
+    "reactor_type=standing_wave",
+    "reactor_type=horn_near_field",
+    "nuclei_mode=small_nuclei",
+    "nuclei_mode=resonant",
+    "nuclei_mode=broad_tail"
+  ],
+  "observable_targets": [
+    "Y_SL",
+    "Y_OH",
+    "Y_H2O2",
+    "Y_KI"
+  ],
+  "state_targets": [
+    "radius_mass"
+  ],
+  "radius_state_targets": [
+    "bin00_radius_mass",
+    "bin01_radius_mass",
+    "bin02_radius_mass",
+    "bin03_radius_mass",
+    "bin04_radius_mass",
+    "bin05_radius_mass",
+    "bin06_radius_mass",
+    "bin07_radius_mass",
+    "bin08_radius_mass",
+    "bin09_radius_mass",
+    "bin10_radius_mass",
+    "bin11_radius_mass"
+  ],
+  "radius_bins": [
+    {
+      "radius_bin": 0,
+      "radius_min_m": 1e-07,
+      "radius_max_m": 1.608521133455338e-07,
+      "radius_center_m": 1.268274865104303e-07
+    },
+    {
+      "radius_bin": 1,
+      "radius_min_m": 1.608521133455338e-07,
+      "radius_max_m": 2.587340236772446e-07,
+      "radius_center_m": 2.0400469235504895e-07
+    },
+    {
+      "radius_bin": 2,
+      "radius_min_m": 2.587340236772446e-07,
+      "radius_max_m": 4.1617914502878174e-07,
+      "radius_center_m": 3.281458589771509e-07
+    },
+    {
+      "radius_bin": 3,
+      "radius_min_m": 4.1617914502878174e-07,
+      "radius_max_m": 6.694329500821696e-07,
+      "radius_center_m": 5.278295490206024e-07
+    },
+    {
+      "radius_bin": 4,
+      "radius_min_m": 6.694329500821696e-07,
+      "radius_max_m": 1.0767970476385222e-06,
+      "radius_center_m": 8.490249844618393e-07
+    },
+    {
+      "radius_bin": 5,
+      "radius_min_m": 1.0767970476385222e-06,
+      "radius_max_m": 1.7320508075688776e-06,
+      "radius_center_m": 1.3656746303384587e-06
+    },
+    {
+      "radius_bin": 6,
+      "radius_min_m": 1.7320508075688776e-06,
+      "radius_max_m": 2.7860403281929247e-06,
+      "radius_center_m": 2.1967165043232174e-06
+    },
+    {
+      "radius_bin": 7,
+      "radius_min_m": 2.7860403281929247e-06,
+      "radius_max_m": 4.481404746557166e-06,
+      "radius_center_m": 3.53346492141403e-06
+    },
+    {
+      "radius_bin": 8,
+      "radius_min_m": 4.481404746557166e-06,
+      "radius_max_m": 7.208434242404265e-06,
+      "radius_center_m": 5.683653000417573e-06
+    },
+    {
+      "radius_bin": 9,
+      "radius_min_m": 7.208434242404265e-06,
+      "radius_max_m": 1.159491881803038e-05,
+      "radius_center_m": 9.14227596639851e-06
+    },
+    {
+      "radius_bin": 10,
+      "radius_min_m": 1.159491881803038e-05,
+      "radius_max_m": 1.8650671959500855e-05,
+      "radius_center_m": 1.4705544099832825e-05
+    },
+    {
+      "radius_bin": 11,
+      "radius_min_m": 1.8650671959500855e-05,
+      "radius_max_m": 3.000000000000001e-05,
+      "radius_center_m": 2.3654178463540557e-05
+    }
+  ],
+  "state_merge": {},
+  "cell_topology": "radius_only",
+  "input_mean": [
+    5.307424060969904,
+    0.4602083333333334,
+    8.33801782506908,
+    0.5490870143903924,
+    0.7740517528392417,
+    1.310469215636342,
+    0.3309910241831412,
+    0.23708838084627107,
+    0.4854769255547794,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "input_std": [
+    0.6461541400643882,
+    0.23869427432852727,
+    0.9313232482222357,
+    0.19734780400590837,
+    0.4402012545958764,
+    0.7194399745615524,
+    0.1868633400794743,
+    0.18344924613700495,
+    0.18796695450398776,
+    0.47140452079103173,
+    0.47140452079103173,
+    0.47140452079103173,
+    0.47140452079103173,
+    0.47140452079103173,
+    0.47140452079103173
+  ],
+  "observable_log10_mean": [
+    -12.087494498402902,
+    -8.564387466634969,
+    -8.704860039672893,
+    -8.737284074499412
+  ],
+  "observable_log10_std": [
+    7.2833519363606225,
+    3.2308918970356846,
+    3.462213479126077,
+    3.7156850285888945
+  ],
+  "observable_log10_floor": [
+    2.24289959918439e-59,
+    1.8176499776301087e-22,
+    2.1418659523196563e-15,
+    9.755485085678717e-16
+  ],
+  "population_log10_mean": 12.0,
+  "population_log10_std": 1.0,
+  "population_transform_mode": "fixed_dimension_reference",
+  "cell_rate_log10_mean": [
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ],
+    [
+      -12.0,
+      -12.0,
+      -12.0,
+      -12.0
+    ]
+  ],
+  "cell_rate_log10_std": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "cell_observable_supported": [
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "source_integral_max_relative_error": null,
+  "source_integral_verification": "not_applicable_neutral_response_factors",
+  "factor_target_mode": "none",
+  "factor_labels_present": false,
+  "population_factor_label_present": false,
+  "composition_factor_labels_present": false,
+  "response_factor_labels_present": false,
+  "generator_factor_sources": null,
+  "factor_arrays_role": "constant_shape_placeholders_not_training_labels",
+  "cell_response_target_mode": "neutral_dimension_driven_not_generator_supervised",
+  "fixed_response_reference_m3": 1000000000000.0,
+  "population_reference_m3": 1000000000000.0,
+  "observable_target_path": "state_free_continuous_dimensionless_fields",
+  "observable_targets_use_state_probabilities": false,
+  "split_strategy": {
+    "type": "stratified_group_random",
+    "group_column": "condition_id",
+    "strata_columns": [
+      "reactor_type",
+      "frequency_Hz"
+    ]
+  },
+  "source_macro_csv": "data/virtual_worlds/population_prior_v3_statefree/macro_observables.csv",
+  "source_state_csv": null,
+  "source_radius_state_csv": null,
+  "source_radius_state_observable_csv": null
+}

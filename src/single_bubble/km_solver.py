@@ -219,6 +219,14 @@ def _compute_features(
     from src.chemistry.low_fidelity import compute_low_fidelity_proxies
 
     if R_m.size == 0:
+        empty_proxies = compute_low_fidelity_proxies(
+            t_s=t_s,
+            R_m=R_m,
+            Rdot_m_s=Rdot_m_s,
+            R0_m=state.R0_m,
+            fluid=fluid,
+            gas=gas,
+        )
         return {
             "Rmax_over_R0": np.nan,
             "Rmin_over_R0": np.nan,
@@ -226,17 +234,8 @@ def _compute_features(
             "max_wall_velocity_m_s": np.nan,
             "collapse_severity": np.nan,
             "E_abs_proxy_J": np.nan,
-            "Phi_OH_low": np.nan,
-            "Phi_H2O2_low": np.nan,
-            "Phi_H2O2_bubble_low": np.nan,
-            "Phi_H2O2_recomb_low": np.nan,
-            "Phi_SL_low": np.nan,
-            "Phi_interface_low": np.nan,
-            "Phi_red_low": np.nan,
-            "Phi_consume_low": np.nan,
-            "Phi_collapse_work_low": np.nan,
             "failure": 1.0,
-        }
+        } | empty_proxies
 
     period_s = 1.0 / state.frequency_Hz
     analyze_start = max(0.0, t_s[-1] - state.cycles_to_analyze * period_s)

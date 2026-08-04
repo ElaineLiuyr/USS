@@ -1,0 +1,3 @@
+baseline_id,label,role,path,auxiliary_supervision,generator_factor_labels
+population_integral,radius-only population-integral primary model,proposed_architecture,no_bypass_nonnegative_integral,none,none
+direct_capacity_matched,capacity-matched direct internal control,primary_architectural_control,direct_observable_decoder,none,none

@@ -14,6 +14,7 @@ def apply_energy_budget(
     drive_pressure_Pa: float,
     eta_ac: float,
     reactor_radius_m: float,
+    reactor_volume_m3: float,
     available_fraction: float = 0.02,
     duration_s: float = 1.0,
     rho_kg_m3: float = 997.0,
@@ -28,7 +29,11 @@ def apply_energy_budget(
     power balance for a specific reactor.
     """
 
-    absorbed_uncapped = absorbed_energy_proxy(table)
+    if not np.isfinite(reactor_volume_m3) or reactor_volume_m3 <= 0.0:
+        raise ValueError("reactor_volume_m3 must be finite and positive")
+
+    absorbed_uncapped_density = absorbed_energy_density_proxy(table)
+    absorbed_uncapped = absorbed_uncapped_density * float(reactor_volume_m3)
     available = available_energy_proxy(
         drive_pressure_Pa=drive_pressure_Pa,
         eta_ac=eta_ac,
@@ -44,11 +49,14 @@ def apply_energy_budget(
     if enabled and not disable_energy_budget and absorbed_uncapped > available > 0.0:
         scale = available / absorbed_uncapped
         table["n_density_m3_m"] = table["n_density_m3_m"].to_numpy(dtype=float) * scale
-    absorbed_capped = absorbed_energy_proxy(table)
+    absorbed_capped_density = absorbed_energy_density_proxy(table)
+    absorbed_capped = absorbed_capped_density * float(reactor_volume_m3)
     return {
         "energy_budget_enabled": bool(enabled),
         "energy_budget_applied": bool(enabled and not disable_energy_budget),
         "energy_available_proxy_J": float(available),
+        "energy_absorbed_uncapped_density_proxy_J_m3": float(absorbed_uncapped_density),
+        "energy_absorbed_capped_density_proxy_J_m3": float(absorbed_capped_density),
         "energy_absorbed_uncapped_proxy_J": float(absorbed_uncapped),
         "energy_absorbed_capped_proxy_J": float(absorbed_capped),
         "energy_budget_ratio_uncapped": float(ratio),
@@ -56,8 +64,13 @@ def apply_energy_budget(
     }
 
 
-def absorbed_energy_proxy(table: pd.DataFrame) -> float:
-    """Return population-integrated single-bubble absorbed-energy proxy."""
+def absorbed_energy_density_proxy(table: pd.DataFrame) -> float:
+    """Return the population-integrated absorbed-energy density proxy in J m^-3.
+
+    ``n_density_m3_m * dR_m`` has units m^-3, while
+    ``E_abs_proxy_J`` is an energy per bubble.  Spatial quadrature weights are
+    normalized, so their product is an energy density rather than an energy.
+    """
 
     weight = (
         table["n_density_m3_m"].to_numpy(dtype=float)

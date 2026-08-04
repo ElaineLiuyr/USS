@@ -1,0 +1,130 @@
+{
+  "analyzed_cycles": 3.0,
+  "audit_pass": true,
+  "channels": {
+    "H2O2_bubble": {
+      "expected_positive_q95_z": 0.6931471805599453,
+      "frozen_reference": 0.00011630863996201692,
+      "max_z": 4.932828038352498,
+      "observed_positive_q95_psi": 0.0001163086399620169,
+      "observed_positive_q95_z": 0.6931471663939214,
+      "positive_count": 99830,
+      "reference_pass": true,
+      "relative_difference": 1.1652210154374321e-16,
+      "z_q95_pass": true
+    },
+    "H2O2_recomb": {
+      "expected_positive_q95_z": 0.6931471805599453,
+      "frozen_reference": 5.606529045901888e-08,
+      "max_z": 11.760881189524707,
+      "observed_positive_q95_psi": 5.6065290459018866e-08,
+      "observed_positive_q95_z": 0.6931471634638834,
+      "positive_count": 99830,
+      "reference_pass": true,
+      "relative_difference": 2.360620928294759e-16,
+      "z_q95_pass": true
+    },
+    "OH": {
+      "expected_positive_q95_z": 0.6931471805599453,
+      "frozen_reference": 1.8141975089378454e-05,
+      "max_z": 5.856250680110638,
+      "observed_positive_q95_psi": 1.814197508937845e-05,
+      "observed_positive_q95_z": 0.6931471800925296,
+      "positive_count": 99830,
+      "reference_pass": true,
+      "relative_difference": 1.867565010052761e-16,
+      "z_q95_pass": true
+    },
+    "SL": {
+      "expected_positive_q95_z": 0.6931471805599453,
+      "frozen_reference": 8.341125044141588e-07,
+      "max_z": 7.721896107288911,
+      "observed_positive_q95_psi": 8.341125044141588e-07,
+      "observed_positive_q95_z": 0.6931471805211918,
+      "positive_count": 57658,
+      "reference_pass": true,
+      "relative_difference": 0.0,
+      "z_q95_pass": true
+    },
+    "collapse_work": {
+      "expected_positive_q95_z": 0.6931471805599453,
+      "frozen_reference": 2.218236190706344,
+      "max_z": 1.670639897966851,
+      "observed_positive_q95_psi": 2.218236190706344,
+      "observed_positive_q95_z": 0.6931471805598151,
+      "positive_count": 57658,
+      "reference_pass": true,
+      "relative_difference": 0.0,
+      "z_q95_pass": true
+    },
+    "hot_loss": {
+      "expected_positive_q95_z": 0.6931471805599453,
+      "frozen_reference": 1057.608082350196,
+      "max_z": 3.22305410208791,
+      "observed_positive_q95_psi": 1057.608082350196,
+      "observed_positive_q95_z": 0.6931471797189453,
+      "positive_count": 99830,
+      "reference_pass": true,
+      "relative_difference": 0.0,
+      "z_q95_pass": true
+    },
+    "interface": {
+      "expected_positive_q95_z": 0.6931471805599453,
+      "frozen_reference": 0.003081771793144168,
+      "max_z": 2.8468855919244835,
+      "observed_positive_q95_psi": 0.0030817717931441676,
+      "observed_positive_q95_z": 0.6931471795436966,
+      "positive_count": 99830,
+      "reference_pass": true,
+      "relative_difference": 1.4072452410622535e-16,
+      "z_q95_pass": true
+    }
+  },
+  "configured_reference_area_m2": 1.2566370614359172e-11,
+  "configured_reference_radius_m": 1e-06,
+  "configured_reference_speed_m_s": 1.0,
+  "configured_reference_volume_m3": 4.18879020478639e-18,
+  "input": "data/single_bubble/dataset_v1_100k_low_fidelity.csv",
+  "input_sha256": "ec1a14e8d48e6b8e56101b637f84734924705693fc11a021c5c68a611bd34e8b",
+  "legacy_h2o2_total_used": false,
+  "legacy_red_and_consume_combined": false,
+  "observed_valid_rows": 99830,
+  "psi_columns": [
+    "Psi_OH_low",
+    "Psi_H2O2_bubble_low",
+    "Psi_H2O2_recomb_low",
+    "Psi_SL_low",
+    "Psi_interface_low",
+    "Psi_hot_loss_low",
+    "Psi_collapse_work_low"
+  ],
+  "reference_radius_m": 1e-06,
+  "reference_speed_m_s": 1.0,
+  "selection": "failure_flag == False; finite strictly positive Psi values per channel",
+  "source": "data/single_bubble/dataset_v1_100k_low_fidelity.csv",
+  "source_analyzed_cycles": 3.0,
+  "source_window_definition": "T_w = source_analyzed_cycles / frequency_Hz",
+  "statistic": "positive_value_q95",
+  "valid_rows": 99830,
+  "version": "dimensionless_proxy_v1",
+  "z_columns": [
+    "Z_OH_low",
+    "Z_H2O2_bubble_low",
+    "Z_H2O2_recomb_low",
+    "Z_SL_low",
+    "Z_interface_low",
+    "Z_hot_loss_low",
+    "Z_collapse_work_low"
+  ],
+  "z_q95_absolute_tolerance": 2e-08,
+  "z_references": {
+    "H2O2_bubble": 0.00011630863996201692,
+    "H2O2_recomb": 5.606529045901888e-08,
+    "OH": 1.8141975089378454e-05,
+    "SL": 8.341125044141588e-07,
+    "collapse_work": 2.218236190706344,
+    "hot_loss": 1057.608082350196,
+    "interface": 0.003081771793144168
+  },
+  "z_transform": "natural_log1p(Psi / frozen_positive_q95_reference)"
+}

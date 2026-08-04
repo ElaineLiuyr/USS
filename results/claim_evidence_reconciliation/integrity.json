@@ -1,0 +1,13 @@
+{
+  "audit_name": "statefree_dimensionless_claim_evidence_reconciliation_v2",
+  "claims_total": 16,
+  "claims_passed": 16,
+  "claims_failed": 0,
+  "protocols": 7,
+  "baselines": 2,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20260716,
+  "authoritative_evidence_only": true,
+  "all_claims_reconciled": true,
+  "failed_claim_ids": []
+}

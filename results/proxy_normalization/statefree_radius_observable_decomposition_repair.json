@@ -1,0 +1,26 @@
+{
+  "after": {
+    "consistent_with_macro": true,
+    "max_absolute_error": 9.5367431640625e-07,
+    "max_fraction_sum_error": 3.3306690738754696e-16,
+    "max_relative_error": 3.7631383289103016e-16
+  },
+  "before": {
+    "consistent_with_macro": false,
+    "max_absolute_error": 7774957327.748181,
+    "max_fraction_sum_error": 1.0000000000000013,
+    "max_relative_error": 1.0000000000012892
+  },
+  "input": "data/virtual_worlds/population_prior_v3_statefree/radius_observable_decomposition.csv",
+  "input_sha256_before_repair": "09c85488e1f02bb1e73433ce779ad98e16859f9fd7d5b90d03917bd1795ac010",
+  "macro": "data/virtual_worlds/population_prior_v3_statefree/macro_observables.csv",
+  "macro_sha256": "d8d129b19a6d31d1ae2a652137129f3c56261b9286ea489fd5eecfc113f88098",
+  "method": "per_world_rescaling_to_frozen_state_free_macro_totals",
+  "output": "data/virtual_worlds/population_prior_v3_statefree/radius_observable_decomposition.csv",
+  "output_sha256": "2d061c7e50b832c2c574e042dc0b3ce8593ac4eb5c189e756891b2c6b4e44749",
+  "reason": "legacy_duplicate_index_label_reduction",
+  "relative_tolerance": 5e-12,
+  "repair_pass": true,
+  "rows": 25920,
+  "worlds": 2160
+}

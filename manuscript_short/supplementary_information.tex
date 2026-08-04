@@ -1,0 +1,815 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,geometry,graphicx,float,hyperref,xcolor,xurl,seqsplit}
+\graphicspath{{figures/}}
+\geometry{margin=0.75in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\sloppy
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+
+\section*{Supplementary Information}
+
+\section*{S1. Single-bubble responses}
+
+\subsection*{S1.1 Bubble dynamics}
+
+Single-bubble dynamics were calculated with the Keller--Miksis equation
+
+\begin{equation}
+\left(1-\frac{\dot R}{c}\right)R\ddot R
++
+\frac{3}{2}\left(1-\frac{\dot R}{3c}\right)\dot R^2
+=
+\frac{1}{\rho}\left(1+\frac{\dot R}{c}\right)F
++
+\frac{R}{\rho c}\frac{dF}{dt},
+\label{eq:si-km}
+\end{equation}
+
+where
+
+\begin{equation}
+F=p_B-p_\infty(t)-\frac{2\sigma}{R}-\frac{4\mu\dot R}{R},
+\qquad
+p_\infty(t)=p_0-P_a\sin(2\pi ft).
+\end{equation}
+
+The numerical ODE form isolates the acceleration-dependent viscous contribution. With
+
+\begin{equation}
+\dot F_{\mathrm{exp}}
+=
+\dot p_B-\dot p_\infty(t)
++\frac{2\sigma\dot R}{R^2}
++\frac{4\mu\dot R^2}{R^2},
+\qquad
+\dot p_B=-3\gamma[p_B(R)-p_v]\frac{\dot R}{R},
+\end{equation}
+
+Eq.~\ref{eq:si-km} is evaluated as
+
+\begin{equation}
+\left[\left(1-\frac{\dot R}{c}\right)R+\frac{4\mu}{\rho c}\right]\ddot R
++
+\frac{3}{2}\left(1-\frac{\dot R}{3c}\right)\dot R^2
+=
+\frac{1}{\rho}\left(1+\frac{\dot R}{c}\right)F
++
+\frac{R}{\rho c}\dot F_{\mathrm{exp}}.
+\end{equation}
+
+The compact polytropic pressure and temperature proxies are
+
+\begin{equation}
+p_B(R)=p_v+
+\left(p_0+\frac{2\sigma}{R_0}-p_v\right)
+\left(\frac{R_0}{R}\right)^{3\gamma},
+\qquad
+T_g(R)=T_0\left(\frac{R_0}{R}\right)^{3(\gamma-1)}.
+\end{equation}
+
+The baseline values are \(\rho=998.2\) kg m\(^{-3}\), \(c=1481\) m s\(^{-1}\), \(\mu=10^{-3}\) Pa s, \(\sigma=0.072\) N m\(^{-1}\), \(p_0=101325\) Pa, \(p_v=2338\) Pa, \(T_0=293.15\) K and \(\gamma=1.4\). This reduced formulation assumes constant vapor pressure and polytropic gas behavior and does not include explicit mass or heat transfer. Accordingly, \(T_g\) serves as a trajectory-level temperature proxy for constructing the response scores.
+
+\subsection*{S1.2 Integration and reliability}
+
+The solver settings are summarized in Table~\ref{tab:si-solver}.
+
+\begin{table}[htbp]
+\centering
+\caption{Single-bubble integration settings.}
+\label{tab:si-solver}
+\begin{tabular}{@{}ll@{}}
+\toprule
+item & value \\
+\midrule
+cycles simulated & 4 \\
+cycles analyzed & 3 \\
+points per cycle & 60 \\
+relative/absolute tolerance & \(10^{-6}/10^{-9}\) \\
+maximum step & acoustic period / 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At fixed frequency, the analyzed-window duration used below is therefore
+
+\begin{equation}
+T_w=t_{\mathrm{end}}-t_{\mathrm{start}}=\frac{3}{f}.
+\label{eq:si-window}
+\end{equation}
+
+Response-score construction used trajectories for which integration completed, the radius and wall-velocity traces remained finite, \(R>0.02R_0\), and \(|\dot R|<0.8c\). Of the \(100\,000\) simulated single-bubble cases, \(99\,830\) met these criteria. The remaining 170 cases contributed to the numerical-reliability model described in Section S1.5.
+
+\subsection*{S1.3 Trajectory integrals}
+
+Seven smooth trajectory integrals were used to summarize surface activity, light-emitting volume, recombination-like behavior, interfacial activity, hot-collapse loss and collapse work. Define
+
+\begin{equation}
+A(t)=4\pi R(t)^2,
+\qquad
+V(t)=\frac{4}{3}\pi R(t)^3,
+\end{equation}
+
+\begin{equation}
+G_c(t)=
+\operatorname{sigm}\!\left(\frac{T_g(t)-1200\,\mathrm K}{150\,\mathrm K}\right)
+\operatorname{sigm}\!\left(
+\frac{\max[-\dot R(t),0]-1\,\mathrm{m\,s^{-1}}}
+{1\,\mathrm{m\,s^{-1}}}
+\right),
+\end{equation}
+
+\begin{equation}
+G_e(t)=\max\left[\frac{R(t)}{R_0}-1,0\right],
+\qquad
+G_p(t)=\max\left[1-\frac{R(t)}{R_0},0\right].
+\end{equation}
+
+Here \(\operatorname{sigm}(x)=(1+e^{-x})^{-1}\). The seven native integrals are
+
+\begin{align}
+\Phi_{\mathrm{OH}}
+&=\int A G_c\exp(-12000\,\mathrm K/T_g)\,dt, \\
+\Phi_{\mathrm{H,b}}
+&=\int A G_c\exp(-9000\,\mathrm K/T_g)\,dt, \\
+\Phi_{\mathrm{H,r}}
+&=\int\left[A G_c\exp(-12000\,\mathrm K/T_g)\right]^2dt, \\
+\Phi_{\mathrm{SL}}
+&=\int VG_cG_p\exp(-22000\,\mathrm K/T_g)\,dt, \\
+\Phi_{\mathrm{int}}
+&=\int A(1+G_e)\exp(-6000\,\mathrm K/T_g)\,dt, \\
+\Phi_{\mathrm{loss}}
+&=\int V\,
+\operatorname{sigm}\!\left(\frac{T_g-9000\,\mathrm K}{1200\,\mathrm K}\right)
+(1+G_p)\,dt, \\
+\Phi_{\mathrm{cw}}
+&=\int |\dot R|G_p\,dt.
+\label{eq:si-native-phi}
+\end{align}
+
+These integrals define simulation response scores with channel-specific physical dimensions. In particular, the squared area in \(\Phi_{\mathrm{H,r}}\) gives \(L^4T\), whereas \(\Phi_{\mathrm{H,b}}\) has dimension \(L^2T\). Table~\ref{tab:si-dimensions} gives the corresponding dimensional classification and normalizers.
+
+\begin{table}[htbp]
+\centering
+\caption{Native dimensions and matched normalizers.}
+\label{tab:si-dimensions}
+\begin{tabular}{@{}P{0.31\textwidth}P{0.18\textwidth}P{0.25\textwidth}@{}}
+\toprule
+native channel & dimension & matched denominator \\
+\midrule
+\(\Phi_{\mathrm{OH}},\Phi_{\mathrm{H,b}},\Phi_{\mathrm{int}}\) & \(L^2T\) & \(A_*T_w\) \\
+\(\Phi_{\mathrm{H,r}}\) & \(L^4T\) & \(A_*^2T_w\) \\
+\(\Phi_{\mathrm{SL}},\Phi_{\mathrm{loss}}\) & \(L^3T\) & \(V_*T_w\) \\
+\(\Phi_{\mathrm{cw}}\) & \(L\) & \(U_*T_w\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{S1.4 Dimensionless scaling}
+
+The fixed physical reference quantities are
+
+\begin{equation}
+R_*=1\,\mu\mathrm m=10^{-6}\,\mathrm m,
+\qquad
+A_*=4\pi R_*^2,
+\qquad
+V_*=\frac{4}{3}\pi R_*^3,
+\qquad
+U_*=1\,\mathrm{m\,s^{-1}}.
+\label{eq:si-fixed-references}
+\end{equation}
+
+Each native channel is normalized by the denominator with the same dimension:
+
+\begin{equation}
+\begin{aligned}
+\Psi_{\mathrm{OH}}&=\frac{\Phi_{\mathrm{OH}}}{A_*T_w},&
+\Psi_{\mathrm{H,b}}&=\frac{\Phi_{\mathrm{H,b}}}{A_*T_w},&
+\Psi_{\mathrm{H,r}}&=\frac{\Phi_{\mathrm{H,r}}}{A_*^2T_w},\\
+\Psi_{\mathrm{SL}}&=\frac{\Phi_{\mathrm{SL}}}{V_*T_w},&
+\Psi_{\mathrm{int}}&=\frac{\Phi_{\mathrm{int}}}{A_*T_w},&
+\Psi_{\mathrm{loss}}&=\frac{\Phi_{\mathrm{loss}}}{V_*T_w},\\
+\Psi_{\mathrm{cw}}&=\frac{\Phi_{\mathrm{cw}}}{U_*T_w}.&&
+\end{aligned}
+\label{eq:si-psi}
+\end{equation}
+
+All \(\Psi_j\) are dimensionless, and cross-channel combinations are formed after this transformation. For each channel, \(q_{95,j}\) was defined as the 95th percentile of the strictly positive \(\Psi_j\) values among the \(99\,830\) retained trajectories. The resulting reference scales are listed in Table~\ref{tab:si-q95}.
+
+\begin{table}[htbp]
+\centering
+\caption{Positive-95th-percentile reference scales from the single-bubble ensemble. Every entry is dimensionless.}
+\label{tab:si-q95}
+\begin{tabular}{@{}lr@{}}
+\toprule
+channel \(j\) & \(q_{95,j}\) \\
+\midrule
+OH & \(1.8141975089\times10^{-5}\) \\
+H\(_2\)O\(_2\), bubble & \(1.1630863996\times10^{-4}\) \\
+H\(_2\)O\(_2\), recombination & \(5.6065290459\times10^{-8}\) \\
+SL & \(8.3411250441\times10^{-7}\) \\
+interface & \(3.0817717931\times10^{-3}\) \\
+hot-collapse loss & \(1.0576080824\times10^{3}\) \\
+collapse work & \(2.2182361907\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final single-bubble score for channel \(j\) is
+
+\begin{equation}
+Z_j=\ln\left(1+\frac{\Psi_j}{q_{95,j}}\right).
+\label{eq:si-z}
+\end{equation}
+
+The logarithm acts on a positive dimensionless quantity and is monotone within each channel. The transformation provides a common numerical scale for constructing the LABP response kernels. Signal-specific chemical calibration would be required to express the resulting scores as stoichiometric quantities.
+
+\subsection*{S1.5 Response surrogate}
+
+Direct integration of Eq.~\ref{eq:si-km} at every virtual-reactor quadrature cell would require \(2160\times24\times48=2{,}488{,}320\) space--radius evaluations. A differentiable soft-gated mixture-of-experts surrogate was therefore used to approximate the single-bubble response vector. The model contains four multilayer-perceptron experts with hidden widths 192, 192 and 96, a gating network with one hidden layer of width 128, and expert dropout of 0.05. Its ten standardized inputs are \(\log_{10}f\), effective pressure in MPa, \(\log_{10}R_0\), temperature, \(\log_{10}\mu\), surface tension, gas saturation, \(\log_{10}(R_0/R_{\rm res})\), pressure normalized by static pressure and pressure normalized by \(\sqrt f\). The model predicts 15 standardized log\(_{10}\) trajectory quantities.
+
+The \(100\,000\)-case single-bubble ensemble contained 67,779 training, 14,531 validation and 14,524 test trajectories that satisfied the numerical criteria, together with two prespecified out-of-domain subsets of 1,498 retained trajectories each. The remaining 170 trajectories were reserved for numerical-reliability modeling. The response surrogate was fitted by unweighted mean-squared error in standardized log space. The ensemble combined broad Latin-hypercube sampling with phase-map, threshold-boundary, high-pressure and hot-trajectory enrichment, while the two out-of-domain subsets isolated frequency and radius extrapolation. The reported errors therefore characterize interpolation within this stratified simulation design.
+
+Table~\ref{tab:si-surrogate-errors} reports test errors after the target-specific transformation \(\log_{10}\max(\Phi_j,\epsilon_j^{\rm SB})\), with \(\epsilon_j^{\rm SB}=10^{-80}\) for the native proxy-integral channels. This treatment retains the near-zero tails in the error calculation.
+
+\begin{longtable}{@{}P{0.32\textwidth}rrr@{}}
+\caption{Test errors of the single-bubble mixture-of-experts surrogate used for virtual-reactor generation. The overall row is the unweighted mean over all 15 outputs.}\label{tab:si-surrogate-errors}\\
+\toprule
+output & log\(_{10}\) MAE & log\(_{10}\) RMSE & log-scale \(R^2\) \\
+\midrule
+\endfirsthead
+\toprule
+output & log\(_{10}\) MAE & log\(_{10}\) RMSE & log-scale \(R^2\) \\
+\midrule
+\endhead
+all 15 outputs, mean & 1.1843 & 2.2164 & 0.9187 \\
+\(R_{\max}/R_0\) & 0.0338 & 0.0958 & 0.9757 \\
+\(R_{\min}/R_0\) & 0.0580 & 0.0998 & 0.8237 \\
+\(T_{\max}\) & 0.0696 & 0.1198 & 0.8238 \\
+maximum wall velocity & 0.1705 & 0.2460 & 0.9366 \\
+collapse severity & 0.3485 & 0.5020 & 0.9221 \\
+\(E_{\rm abs}^{\rm SB}\) & 0.1365 & 0.3208 & 0.9770 \\
+\(\Phi_{\rm OH}\) & 1.1890 & 1.9626 & 0.9140 \\
+\(\Phi_{\rm H,b}\) & 0.9133 & 1.5034 & 0.9191 \\
+\(\Phi_{\rm H,r}\) & 2.4446 & 4.0261 & 0.9131 \\
+\(\Phi_{\rm SL}\) & 3.9687 & 7.1081 & 0.8880 \\
+\(\Phi_{\rm int}\) & 0.3856 & 0.6414 & 0.9529 \\
+\(\Phi_{\rm loss}\) & 0.1290 & 0.2801 & 0.9859 \\
+\(\Phi_{\rm cw}\) & 6.8752 & 14.5581 & 0.8437 \\
+\bottomrule
+\end{longtable}
+
+Single-bubble responses at the 2.49 million virtual-reactor quadrature cells were evaluated with the surrogate, and the \(\Psi_j\) and \(Z_j\) fields were obtained by applying Eqs.~\ref{eq:si-psi} and \ref{eq:si-z} to its native-response outputs. The surrogate error characteristics in Table~\ref{tab:si-surrogate-errors}, including absolute log errors of 3.969 decades for SL and 2.445 decades for the recombination channel, are consequently inherited by the virtual macroscopic targets.
+
+Numerical reliability was estimated with a separate histogram-gradient-boosting classifier. The complete 14,550-case test partition contained 26 unreliable trajectories and yielded ROC AUC 0.7977 and average precision 0.0063. Its continuous probability \(r\in[0,1]\) entered the population quadrature through the bounded weight \(1-0.5r\).
+
+
+\section*{S2. Acoustic fields and shielding}
+
+Three idealized acoustic maps were used to represent uniform, standing-wave and horn-like spatial pressure fields within the simulation prior. The unattenuated local amplitude is
+
+\begin{equation}
+P_a^0(x_i;\xi,u)=\eta_uP_{\mathrm{drive}}h_r(x_i),
+\end{equation}
+
+where \(\eta_u\in[0.20,0.90]\), and \(h_r\) is normalized to a maximum of one. The nominal pressure grid is \(0.12,0.20,0.35,0.50,0.65\) and \(0.80\) MPa. The three field families are:
+
+\begin{align}
+h_{\mathrm{uniform}}(x)&=1,\\
+h_{\mathrm{standing}}(x)&\propto0.15+0.85|\sin(\pi x)|,\\
+h_{\mathrm{horn}}(r,z)&\propto
+\exp(-z/l_z)\exp[-r^2/(2l_r^2)],
+\end{align}
+
+with \(l_z=0.018\) m and \(l_r=0.010\) m. Uniform and standing-wave cases use one-dimensional midpoint quadrature. The horn field uses cylindrical annular quadrature. Each reactor has 24 spatial points. If \(\Delta V_i\) is the physical volume represented by spatial cell \(i\), the dimensionless spatial-volume weight is
+\(w_i=\Delta V_i/V_\Omega\), where \(V_\Omega=\int_\Omega dV\); hence \(\sum_iw_i=1\).
+
+Mean-field attenuation is represented by
+
+\begin{equation}
+P_a^{\mathrm{eff}}(x_i)=P_a^0(x_i)\exp[-\lambda_u C_u(x_i)],
+\label{eq:si-shielding}
+\end{equation}
+
+where \(\lambda_u\in[0,1.5]\) is a dimensionless nuisance coordinate and
+
+\begin{equation}
+C_u(x_i)=
+\frac{\sum_{j:\ell_j\leq\ell_i}\rho_u^{\mathrm{proxy}}(x_j)w_j}
+{\max_i\sum_{j:\ell_j\leq\ell_i}\rho_u^{\mathrm{proxy}}(x_j)w_j}.
+\end{equation}
+
+Here \(\ell_i\) is the path coordinate and \(\rho_u^{\mathrm{proxy}}\) is a normalized pointwise population-density proxy. The dimensionless coefficient \(\lambda_u\) controls the strength of this idealized shielding relation. The population spatial preference is
+
+\begin{equation}
+\omega_x(x_i\mid u)=
+\frac{0.2+h_r(x_i)^{\kappa_u}}
+{\sum_j[0.2+h_r(x_j)^{\kappa_u}]w_j},
+\qquad
+\kappa_u\in[0,2.5].
+\label{eq:si-spatial-preference}
+\end{equation}
+
+The background term prevents the prior population from collapsing entirely onto the pressure maximum.
+
+Table~\ref{tab:si-world-design} summarizes the operating grid and nuisance-coordinate ranges. Continuous nuisance variables were sampled independently for each condition. The three nuclei families were balanced within condition, with five realizations assigned to each family. Number density was sampled log-uniformly, and the remaining continuous nuisance coordinates were sampled uniformly over the specified intervals.
+
+\begin{table}[htbp]
+\centering
+\caption{Virtual-reactor ensemble.}
+\label{tab:si-world-design}
+\begin{tabular}{@{}P{0.31\textwidth}P{0.57\textwidth}@{}}
+\toprule
+coordinate & values or sampling range \\
+\midrule
+reactor-field family & uniform, standing wave, horn near field \\
+frequency & 20, 40, 80, 150, 300, 500, 1000 and 2000 kHz \\
+nominal drive pressure & 0.12, 0.20, 0.35, 0.50, 0.65 and 0.80 MPa \\
+temperature, viscosity, surface tension & 298.15 K, \(10^{-3}\) Pa s, 0.072 N m\(^{-1}\) \\
+gas-saturation coordinate & 0.8 \\
+spatial/radius quadrature & 24 points / 48 logarithmic cells \\
+realizations per condition & 15 \\
+nuclei family & small-nuclei, resonant, broad-tail; five each per condition \\
+nominal number density \(N_u\) & log-uniform, \(5\times10^6\)--\(10^{10}\) m\(^{-3}\) \\
+acoustic coupling \(\eta_u\) & uniform, 0.20--0.90 \\
+attenuation strength \(\lambda_u\) & uniform, 0--1.5 \\
+spatial-focus exponent \(\kappa_u\) & uniform, 0--2.5 \\
+fragmentation strength \(\chi_u\) & uniform, 0--0.65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The spatial mean and maximum of \(P_a^{\rm eff}/P_{\rm drive}\) summarize the resulting attenuated field and were used as two inputs to the compact LABP model.
+
+
+\section*{S3. Population prior and energy scaling}
+
+\subsection*{S3.1 Radius--space population}
+
+The Minnaert-radius coordinate is
+
+\begin{equation}
+R_{\mathrm{res}}(f)=
+\frac{1}{2\pi f}\left(\frac{3\gamma p_0}{\rho}\right)^{1/2}.
+\end{equation}
+
+The resonance coordinate was evaluated with \(\gamma=1.4\), \(p_0=101325\) Pa and \(\rho=997.0\) kg m\(^{-3}\). The trajectory calculation used \(\rho=998.2\) kg m\(^{-3}\), reflecting the physical-property setting adopted for that calculation.
+
+For nuisance realization \(u\), the radius prior is a mixture of lognormal components,
+
+\begin{equation}
+p_R(R_0\mid f,u)=
+\sum_{k=1}^{K_u}a_{k,u}
+\operatorname{LogNormal}
+\left[R_0;\ln(b_{k,u}R_{\mathrm{res}}),\sigma_{k,u}\right].
+\end{equation}
+
+The nuclei-family parameter selects a small-nuclei, resonant or broad-tail mixture. A smooth survival/fragmentation factor is
+
+\begin{equation}
+S(R_0,P_a^{\mathrm{eff}},f,u)
+=
+\operatorname{clip}\{(0.15+0.85A)(1-\chi_uHL),0.03,1\},
+\end{equation}
+
+with
+
+\begin{equation}
+A=\operatorname{sigm}\!\left(\frac{P_a^{\mathrm{eff}}-120000}{80000}\right),
+\quad
+H=\operatorname{sigm}\!\left(\frac{P_a^{\mathrm{eff}}-650000}{120000}\right),
+\quad
+L=\operatorname{sigm}\!\left(\frac{R_0/R_{\mathrm{res}}-1.8}{0.4}\right).
+\end{equation}
+
+The state-independent population density is
+
+\begin{equation}
+n_u(x_i,R_j\mid\xi,u)=
+N_u\,\omega_x(x_i\mid u)\,
+p_R(R_j\mid f,u)\,
+S(R_j,P_a^{\mathrm{eff}}(x_i),f,u),
+\label{eq:si-population}
+\end{equation}
+
+where \(n_u\) has units m\(^{-4}\), so \(n_u\Delta R\) has units m\(^{-3}\). The numerical grid contains 48 radii from \(10^{-7}\) to \(3\times10^{-5}\) m; the operating grid and nuisance-parameter ranges are summarized in Table~\ref{tab:si-world-design}.
+
+The three nuclei-family mixtures are fixed as shown in Table~\ref{tab:si-nuclei-mixtures}. The lognormal parameter \(\sigma\) is the standard deviation on the natural-log radius scale. Component medians are clipped to the simulated radius interval before the finite-grid density is renormalized.
+
+\begin{table}[htbp]
+\centering
+\caption{Fixed lognormal mixture parameters. Each triplet is (mixture weight, median divided by \(R_{\rm res}\), log-scale \(\sigma\)).}
+\label{tab:si-nuclei-mixtures}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+nuclei family & component 1 & component 2 & component 3 \\
+\midrule
+small-nuclei & (0.55, 0.18, 0.55) & (0.35, 0.55, 0.45) & (0.10, 1.80, 0.55) \\
+resonant & (0.20, 0.25, 0.50) & (0.60, 0.90, 0.32) & (0.20, 1.70, 0.45) \\
+broad-tail & (0.30, 0.25, 0.75) & (0.35, 1.00, 0.55) & (0.35, 2.80, 0.70) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{S3.2 Population quadrature}
+
+The fine-grid radius edges are
+
+\begin{equation}
+e_j=10^{-7}\left(\frac{3\times10^{-5}}{10^{-7}}\right)^{j/48}\ \mathrm m,
+\quad j=0,\ldots,48,
+\end{equation}
+
+with center \(R_j=(e_je_{j+1})^{1/2}\) and width \(\Delta R_j=e_{j+1}-e_j\). The discrete radius density is normalized by \(\sum_jp_R(R_j)\Delta R_j=1\). Spatial weights are separately normalized as \(w_i=\Delta V_i/V_\Omega\), so \(\sum_iw_i=1\), and the spatial-preference factor is normalized by \(\sum_i\omega_x(x_i)w_i=1\). The survival factor allows the reactor-averaged active number density to fall below \(N_u\).
+
+For each condition and nuisance realization, the 24-point acoustic field was combined with the 48-cell radius distribution, giving 1152 local quadrature evaluations. The single-bubble response and numerical-reliability surrogates were evaluated at these coordinates, after which the native responses were transformed to \(Z_j\) and integrated into the four macroscopic targets.
+
+\subsection*{S3.3 Energy feasibility}
+
+Let \(E_{\mathrm{abs},ij}^{\mathrm{SB}}\) be a nonnegative single-bubble viscous-energy proxy in joules and \(r_{ij}\in[0,1]\) the numerical unreliability probability. Because spatial quadrature weights are normalized, the population integral is first an energy density:
+
+\begin{equation}
+e_{\mathrm{abs},u}^{\mathrm{uncapped}}
+=
+\sum_{i,j}
+n_u(x_i,R_j)\Delta R_jw_i
+(1-0.5r_{ij})
+E_{\mathrm{abs},ij}^{\mathrm{SB}}
+\quad[\mathrm{J\,m^{-3}}].
+\label{eq:si-energy-density}
+\end{equation}
+
+It is converted to total energy before comparison with any available-energy quantity:
+
+\begin{equation}
+E_{\mathrm{abs},u}^{\mathrm{uncapped}}
+=V_{\mathrm{eff},u}\,
+e_{\mathrm{abs},u}^{\mathrm{uncapped}}
+\quad[\mathrm J].
+\label{eq:si-energy-total}
+\end{equation}
+
+The idealized available-energy proxy is
+
+\begin{equation}
+E_{\mathrm{avail},u}
+=\alpha_E
+\frac{(\eta_uP_{\mathrm{drive}})^2}{2\rho c}
+A_t\tau
+\quad[\mathrm J],
+\end{equation}
+
+where the pressure expression has units W m\(^{-2}\), \(A_t\) is an effective area and \(\tau\) is a duration. If this optional limiter is enabled, it uses
+
+\begin{equation}
+s_E=\min\left(1,
+\frac{E_{\mathrm{avail},u}}
+{E_{\mathrm{abs},u}^{\mathrm{uncapped}}}
+\right),
+\qquad n_u\leftarrow s_En_u.
+\end{equation}
+
+The energy limiter was inactive in the analyzed ensemble, so \(s_E=1\) for every realization. The effective area, duration and coupling terms define the idealized available-energy scale used by this feasibility criterion.
+
+
+\section*{S4. Response proxies}
+
+\subsection*{S4.1 Response kernels and population integration}
+
+The fine-grid LABP calculation combines the dimensionless response-kernel fields from Section S1 with the active-bubble population density from Section S3. Consistent with main-text Eq.~(1), the continuous response is defined by the reactor-volume average
+\[
+Y_m(\xi,u)=
+\frac{1}{n_*V_\Omega}
+\int_\Omega\int_{\mathcal R}
+n_u(x,R_0\mid\xi,u)
+\left[1-\frac{1}{2}r(x,R_0\mid\xi,u)\right]
+Q_m(x,R_0\mid\xi,u)\,dR_0\,dV .
+\]
+Here \(Q_m\) is the dimensionless response kernel for signal \(m\). Thus, \(Y_m\) is a dimensionless response proxy averaged over the reactor volume.
+
+For spatial--radius cell \(i\), define
+
+\begin{equation}
+\overline W_i=
+\frac{n_i\Delta R_iw_i(1-0.5r_i)}{n_*},
+\qquad
+n_*=10^{12}\,\mathrm{m^{-3}},
+\label{eq:si-dimensionless-weight}
+\end{equation}
+
+where \(r_i\in[0,1]\) is the numerical unreliability probability and \(w_i=\Delta V_i/V_\Omega\). Because \(n_i\) has units m\(^{-4}\), \(\Delta R_i\) has units m, and \(w_i\) and \(1-0.5r_i\) are dimensionless, \(\overline W_i\) is dimensionless. This weight is the direct quadrature counterpart of the \(1/(n_*V_\Omega)\) normalization in the continuous definition.
+
+The peroxide-accumulation-like and iodide-oxidation-like LABP response kernels are
+
+\begin{equation}
+H_i=
+\left[
+Z_{\mathrm{H,b},i}+Z_{\mathrm{H,r},i}
+-0.25Z_{\mathrm{loss},i}
+\right]_+,
+\label{eq:si-h-score}
+\end{equation}
+
+\begin{equation}
+K_i=
+\left[
+Z_{\mathrm{OH},i}+Z_{\mathrm{H,b},i}+Z_{\mathrm{H,r},i}
+-0.35Z_{\mathrm{loss},i}
+\right]_+,
+\label{eq:si-k-score}
+\end{equation}
+
+where \([x]_+=\max(x,0)\). The bubble and recombination terms are normalized by their respective dimensionally matched denominators before combination with the loss response.
+
+Together with \(Z_{\mathrm{SL}}\) and \(Z_{\mathrm{OH}}\), \(H\) and \(K\) form the four LABP response kernels. Their normalized population integrals define the reactor-volume-averaged dimensionless response proxies:
+
+\begin{equation}
+Y_{\mathrm{SL}}=\sum_i\overline W_iZ_{\mathrm{SL},i},
+\qquad
+Y_{\mathrm{OH}}=\sum_i\overline W_iZ_{\mathrm{OH},i},
+\end{equation}
+
+\begin{equation}
+Y_{\mathrm{H_2O_2}}=\sum_i\overline W_iH_i,
+\qquad
+Y_{\mathrm{KI}}=\sum_i\overline W_iK_i.
+\label{eq:si-state-free-targets}
+\end{equation}
+
+The labels SL, OH, H\(_2\)O\(_2\) and KI denote dimensionless qualitative analogues of the corresponding experimental signals. Signal-specific calibration factors and measurement models provide the link to luminous energy, molar concentration or chemical production rate.
+
+Table~\ref{tab:si-target-ranges} summarizes the target distributions. The positive-part operation in Eqs.~\ref{eq:si-h-score} and \ref{eq:si-k-score} produces exact zeros for the two net-response proxies; predictive metrics therefore use the train-floored logarithmic scale defined in Section S6.2.
+
+\begin{table}[htbp]
+\centering
+\caption{Distribution of the four dimensionless targets over all 2160 virtual reactor realizations.}
+\label{tab:si-target-ranges}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+target & exact zeros & minimum & median & maximum \\
+\midrule
+SL & 0 & \(2.243\times10^{-58}\) & \(4.643\times10^{-11}\) & \(4.139\times10^{-4}\) \\
+OH & 0 & \(1.818\times10^{-21}\) & \(1.280\times10^{-8}\) & \(4.619\times10^{-4}\) \\
+H\(_2\)O\(_2\) & 511 & 0 & \(1.844\times10^{-8}\) & \(7.785\times10^{-4}\) \\
+KI & 537 & 0 & \(2.441\times10^{-8}\) & \(1.200\times10^{-3}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{FigS_response_proxy_distributions.pdf}
+\caption{Distributions of the positive dimensionless response proxies on the log\(_{10}\) scale. Annotations give the number of exact zeros in each target.}
+\label{fig:si-response-proxy-distributions}
+\end{figure}
+
+\subsection*{S4.2 Radius decomposition}
+
+Let \(L_{i,m}\) denote the local response in Eq.~\ref{eq:si-state-free-targets}: \(Z_{\rm SL,i}\), \(Z_{\rm OH,i}\), \(H_i\) or \(K_i\). The contribution from radius bin \(b\) is
+
+\begin{equation}
+C_{b,m}=\sum_{i:R_i\in[e_b,e_{b+1})}\overline W_iL_{i,m},
+\qquad
+Y_m=\sum_{b=1}^{12}C_{b,m}.
+\label{eq:si-radius-bookkeeping}
+\end{equation}
+
+For \(Y_m>0\), the normalized response contribution is \(C_{b,m}/Y_m\). The corresponding population contribution is obtained by replacing \(L_{i,m}\) with one in Eq.~\ref{eq:si-radius-bookkeeping} and normalizing across the 12 bins. These quantities were used to compare contributing bubble sizes among response proxies, frequencies and population families.
+
+
+\section*{S5. Mechanical descriptors}
+
+A soft mechanical partition was constructed from the local trajectory features after evaluation of the response proxies in Section S4. The partition uses the following mechanical quantities:
+
+\begin{equation}
+\left\{
+R_0,\frac{R_{\max}}{R_0},\frac{R_{\min}}{R_0},
+T_{\max},u_{\max},C_{\mathrm{sev}},E_{\mathrm{abs}}^{\mathrm{SB}}
+\right\}.
+\label{eq:si-mechanical-allowlist}
+\end{equation}
+
+Here \(u_{\max}\) is maximum wall speed and \(C_{\mathrm{sev}}=\max[(-\dot R)_+^2/R_0]\). The partition is based on these mechanical quantities, while the channel scores in Section S1 define the observable-specific response kernels in Section S4.
+
+Using \(c_l=1480\) m s\(^{-1}\), \(T_a=298.15\) K and \(E_*=10^{-9}\) J, the dimensionless mechanical features are
+
+\begin{equation}
+\begin{aligned}
+x_R&=\operatorname{sigm}\!\left[
+\frac{\ln(R_{\max}/R_0)-\ln4}{0.45}\right],&
+x_P&=\operatorname{sigm}\!\left[
+\frac{\ln0.55-\ln(R_{\min}/R_0)}{0.40}\right],\\
+M_w&=u_{\max}/c_l,&
+x_u&=\operatorname{sigm}\!\left(\frac{M_w-0.08}{0.035}\right),\\
+\Theta&=T_{\max}/T_a,&
+x_T&=\operatorname{sigm}\!\left[
+\frac{\ln\Theta-\ln3}{0.35}\right],\\
+x_X&=\operatorname{sigm}\!\left[
+\frac{\ln\Theta-\ln12}{0.30}\right],&
+x_E&=\operatorname{sigm}\!\left[
+\frac{\log_{10}(E_{\mathrm{abs}}^{\mathrm{SB}}/E_*)}{0.8}\right],\\
+C_*&=\frac{R_0C_{\mathrm{sev}}}{c_l^2},&
+x_C&=\operatorname{sigm}\!\left(\frac{C_*-0.05}{0.025}\right).
+\end{aligned}
+\label{eq:si-mechanical-features}
+\end{equation}
+
+All logarithm arguments are dimensionless. Let \(a=\max(x_R,x_u,x_E,x_C)\). Fixed descriptive scores for quiescent, stable-expansion, inertial-collapse, hot-collapse and extreme-collapse regions are
+
+\begin{align}
+z_0&=3.0(1-a)+1.2(1-x_T),\\
+z_1&=1.8x_R+1.0(1-x_P)+0.8(1-x_u)+0.5(1-x_T),\\
+z_2&=1.5x_P+1.4x_u+0.8x_R+0.8x_C+0.4x_E+0.4(1-x_T),\\
+z_3&=1.9x_T+1.2x_u+0.8x_P+0.6x_C+0.5x_E-0.8x_X,\\
+z_4&=2.5x_X+1.2x_T+1.0x_u+0.8x_P+0.7x_C+0.4x_E-1.5(1-x_X),
+\end{align}
+
+and
+
+\begin{equation}
+\pi_k^{\mathrm{mech}}=
+\frac{\exp(z_k/0.65)}
+{\sum_{k'=0}^{4}\exp(z_{k'}/0.65)}.
+\end{equation}
+
+The probabilities \(\pi_k^{\mathrm{mech}}\) provide post hoc descriptions of the local mechanical regimes. Response-proxy construction follows the population integrals in Section S4, and the compact model uses the fixed radius bins introduced in Section S6.
+
+
+
+\section*{S6. Compact LABP model}
+
+\subsection*{S6.1 Population-integral output}
+
+Let \(b\in\{1,\ldots,B\}\) index \(B=12\) fixed logarithmic radius bins spanning 0.1--30 \(\mu\)m. A shared neural network maps the condition and nuisance coordinates \((\xi,u)\) to
+
+\begin{equation}
+p=\log_{10}\nu,
+\qquad
+g_b=\frac{\exp(\ell_b)}{\sum_{b'=1}^{B}\exp(\ell_{b'})},
+\qquad
+q_{b,m}=\log_{10}\rho_{b,m},
+\label{eq:si-pgq}
+\end{equation}
+
+where \(\nu>0\) is a dimensionless population ratio, \(\sum_bg_b=1\), and \(\rho_{b,m}>0\) is a dimensionless radius-bin response. Observable \(m\) is calculated as
+
+\begin{equation}
+\widehat Y_m
+=10^p\sum_{b=1}^{B}g_b10^{q_{b,m}}.
+\label{eq:si-primary-integral}
+\end{equation}
+
+Equation~\ref{eq:si-primary-integral} is the differentiable 12-cell LABP population integral. It was evaluated in float64 using a log-sum-exp formulation, with dimensional reference values defined from the single-bubble response ensemble in Section S1.4.
+
+Table~\ref{tab:si-radius-bins} lists the bin geometry, obtained by logarithmically coarsening the fine-grid radius discretization in Section S3.2.
+
+\begin{table}[htbp]
+\centering
+\caption{Fixed radius-only cells used by the compact LABP model. Values are in \(\mu\)m.}
+\label{tab:si-radius-bins}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+cell \(b\) & lower--upper edge & geometric center \\
+\midrule
+1 & 0.100000--0.160852 & 0.126827 \\
+2 & 0.160852--0.258734 & 0.204005 \\
+3 & 0.258734--0.416179 & 0.328146 \\
+4 & 0.416179--0.669433 & 0.527830 \\
+5 & 0.669433--1.076797 & 0.849025 \\
+6 & 1.076797--1.732051 & 1.365675 \\
+7 & 1.732051--2.786040 & 2.196717 \\
+8 & 2.786040--4.481405 & 3.533465 \\
+9 & 4.481405--7.208434 & 5.683653 \\
+10 & 7.208434--11.594919 & 9.142276 \\
+11 & 11.594919--18.650672 & 14.705544 \\
+12 & 18.650672--30.000000 & 23.654178 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The integrated prediction does not uniquely determine its internal factorization. For example, Eq.~\ref{eq:si-primary-integral} is invariant under \(p\leftarrow p+\delta\) and \(q_{b,m}\leftarrow q_{b,m}-\delta\), and compensating changes in \(g_b\) and \(q_{b,m}\) can preserve the integral. Accordingly, predictive evaluation uses the integrated \(\widehat Y_m\), while \(p\), \(g_b\) and \(q_{b,m}\) serve as computational coordinates of the compact representation.
+
+\subsection*{S6.2 Model training}
+
+The model inputs are reactor family, nuclei family, \(\log_{10}f\), nominal pressure, \(\log_{10}N_u\), acoustic coupling \(\eta_u\), attenuation strength, spatial-focus strength, fragmentation strength, mean effective-pressure ratio and maximum effective-pressure ratio. Categorical encoding and the nine continuous coordinates give 15 inputs. In the present forward simulation, the nuisance coordinates are specified together with the operating condition.
+
+The shared trunk uses hidden widths 256, 256 and 128, SiLU activations, layer normalization and dropout 0.03. Training uses AdamW with learning rate \(6\times10^{-4}\), weight decay \(10^{-4}\), batch size 128, a maximum of 1000 epochs, gradient-norm clipping at 5 and early stopping after 140 epochs without validation improvement. Model selection was based on validation observable mean-squared error.
+
+For target-specific floors \(\epsilon_m\), define
+
+\begin{equation}
+\ell_m(y)=\log_{10}[\max(y,\epsilon_m)],
+\qquad
+\widetilde\ell_m(y)=\frac{\ell_m(y)-\mu_m}{\sigma_m},
+\label{eq:si-target-transform}
+\end{equation}
+
+where \(\mu_m\) and \(\sigma_m\) are the mean and population standard deviation of \(\ell_m(Y_m)\) in the training realizations. For the compact LABP model, the per-sample objective is
+
+\begin{equation}
+\mathcal L
+=\frac{1}{4}\sum_{m=1}^{4}
+\left[\widetilde\ell_m(\widehat Y_m)-\widetilde\ell_m(Y_m)\right]^2.
+\label{eq:si-primary-loss}
+\end{equation}
+
+For each target, \(\epsilon_m=\max[0.1\min(Y_m\mid Y_m>0),10^{-100}]\), with the minimum evaluated on the training partition. This quantity acts as a floor rather than an additive pseudocount. The direct network was trained against the same \(\widetilde\ell_m(Y_m)\) targets and predicted the standardized transformed coordinate directly. Input scaling, observable scaling and zero handling were estimated from the training partition and applied to the validation and test partitions. The training objective comprised the four observable terms in Eq.~\ref{eq:si-primary-loss}.
+
+Table~\ref{tab:si-parameter-counts} compares the trainable parameter counts. A width-58 nonlinear decoder gave the direct network a parameter count within 0.031\% of the compact LABP model.
+
+\begin{table}[htbp]
+\centering
+\caption{Trainable-parameter counts for the compact LABP model and direct network.}
+\label{tab:si-parameter-counts}
+\begin{tabular}{@{}P{0.38\textwidth}rr@{}}
+\toprule
+module & compact LABP model & direct network \\
+\midrule
+shared 15--256--256--128 trunk & 104064 & 104064 \\
+12-cell radius logits & 1548 & 0 \\
+population log-ratio head & 129 & 0 \\
+12\(\times\)4 cell-response head & 6192 & 0 \\
+128--58 decoder (linear, layer norm, SiLU) & 0 & 7598 \\
+58--4 observable head & 0 & 236 \\
+\midrule
+total & 111933 & 111898 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{S6.3 Grouped evaluation}
+
+The 144 complete operating conditions were stratified by reactor family and frequency and divided into 96 training, 24 validation and 24 test conditions. Because each condition contains 15 nuisance realizations, the partitions contain 1440, 360 and 360 realizations, respectively. Five independent condition-grouped partitions were evaluated. Within each partition, the compact LABP model and direct network used identical inputs, condition assignments, target preprocessing, optimization settings and validation-based model selection.
+
+The direct network predicts the four standardized log observables from the same inputs without the population-factor heads. The capacity matching summarized in Table~\ref{tab:si-parameter-counts} allows comparison of the explicit LABP population integral with a direct observable mapping at nearly equal model size.
+
+Test metrics were calculated in the unstandardized coordinate \(\ell_m(Y_m)\). The LABP prediction coordinate was \(\ell_m(\widehat Y_m)\), and the direct-network outputs were returned to log units using \(\mu_m\) and \(\sigma_m\). Log\(_{10}\) MAE and log-scale \(R^2\) were calculated for each target and averaged across the four targets within each partition. Tables~\ref{tab:si-primary-results}--\ref{tab:si-observable-results} report means and sample standard deviations over the five partitions.
+
+\begin{table}[htbp]
+\centering
+\caption{Condition-grouped test performance over five paired partitions.}
+\label{tab:si-primary-results}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+model path & mean log\(_{10}\) MAE & mean log-scale \(R^2\) \\
+\midrule
+compact LABP model, Eq.~\ref{eq:si-primary-integral} & \(0.893\pm0.135\) & \(0.811\pm0.048\) \\
+direct network & \(1.010\pm0.116\) & \(0.782\pm0.040\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The individual paired results are given in Table~\ref{tab:si-seed-results}. Every test partition contains 360 realizations from 24 complete held-out conditions.
+
+\begin{table}[htbp]
+\centering
+\caption{Macro-averaged condition-grouped test metrics for the five paired partitions.}
+\label{tab:si-seed-results}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+partition & LABP MAE & direct MAE & LABP \(R^2\) & direct \(R^2\) \\
+\midrule
+1 & 1.0571 & 1.1937 & 0.8494 & 0.8035 \\
+2 & 1.0042 & 1.0523 & 0.7294 & 0.7192 \\
+3 & 0.7376 & 0.9554 & 0.8374 & 0.8139 \\
+4 & 0.7993 & 0.9099 & 0.8300 & 0.8101 \\
+5 & 0.8664 & 0.9398 & 0.8093 & 0.7638 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the paired difference \(d_s=\mathrm{MAE}_{\mathrm{direct},s}-\mathrm{MAE}_{\mathrm{LABP},s}\), 20,000 resamples of the five partitions gave a mean of \(+0.1173\) and a 95\% interval of \([+0.0707,+0.1727]\). All five observed differences were positive.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Target-specific test performance; mean \(\pm\) sample standard deviation over five paired partitions.}
+\label{tab:si-observable-results}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+model path & target & log\(_{10}\) MAE & log\(_{10}\) RMSE & log-scale \(R^2\) \\
+\midrule
+compact LABP model & SL & \(1.388\pm0.259\) & \(2.817\pm0.650\) & \(0.816\pm0.058\) \\
+compact LABP model & OH & \(0.680\pm0.146\) & \(1.159\pm0.196\) & \(0.876\pm0.036\) \\
+compact LABP model & H\(_2\)O\(_2\) & \(0.769\pm0.086\) & \(1.828\pm0.229\) & \(0.770\pm0.079\) \\
+compact LABP model & KI & \(0.735\pm0.155\) & \(1.714\pm0.316\) & \(0.783\pm0.079\) \\
+direct network & SL & \(1.539\pm0.199\) & \(3.297\pm0.641\) & \(0.743\pm0.100\) \\
+direct network & OH & \(0.751\pm0.133\) & \(1.322\pm0.175\) & \(0.839\pm0.035\) \\
+direct network & H\(_2\)O\(_2\) & \(0.885\pm0.054\) & \(1.840\pm0.123\) & \(0.770\pm0.056\) \\
+direct network & KI & \(0.865\pm0.134\) & \(1.754\pm0.260\) & \(0.776\pm0.053\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

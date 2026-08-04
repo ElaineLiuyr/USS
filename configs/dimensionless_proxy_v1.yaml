@@ -1,0 +1,44 @@
+version: dimensionless_proxy_v1
+
+geometry_references:
+  radius_m: 1.0e-6
+  speed_m_s: 1.0
+
+window_definition:
+  quantity: analyzed_window_average
+  duration_column: proxy_analyzed_window_s
+  legacy_100k_analyzed_cycles: 3.0
+  legacy_100k_formula: T_w = 3 / frequency_Hz
+
+psi_definitions:
+  OH: Phi_OH_low / (A_ref * T_w)
+  H2O2_bubble: Phi_H2O2_bubble_low / (A_ref * T_w)
+  H2O2_recomb: Phi_H2O2_recomb_low / (A_ref^2 * T_w)
+  SL: Phi_SL_low / (V_ref * T_w)
+  interface: Phi_interface_low / (A_ref * T_w)
+  hot_loss: Phi_red_low / (V_ref * T_w)
+  collapse_work: Phi_collapse_work_low / (U_ref * T_w)
+
+z_transform: Z_k = natural_log(1 + Psi_k / s_k)
+z_reference_source:
+  csv: data/single_bubble/dataset_v1_100k_low_fidelity.csv
+  selection: failure_flag == false and finite positive Psi_k
+  valid_rows: 99830
+  statistic: positive-value q95
+  independent_of_population_world_targets: true
+
+z_references:
+  OH: 1.8141975089378454e-5
+  H2O2_bubble: 1.1630863996201692e-4
+  H2O2_recomb: 5.606529045901888e-8
+  SL: 8.341125044141588e-7
+  interface: 3.081771793144168e-3
+  hot_loss: 1.057608082350196e3
+  collapse_work: 2.218236190706344
+
+compatibility:
+  preserve_raw_phi_columns: true
+  Phi_H2O2_low: bubble-only compatibility alias in newly generated data
+  ignore_legacy_Phi_H2O2_low_in_dimensionless_heads: true
+  combine_legacy_red_and_consume: false
+  canonical_loss_channel: Z_hot_loss_low

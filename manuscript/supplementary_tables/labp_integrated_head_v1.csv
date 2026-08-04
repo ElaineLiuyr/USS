@@ -1,4 +1,0 @@
-model,training_graph,obs_log10_mae_mean,state_fraction_mae_mean,radius_state_fraction_mae_mean,observable_corr_distance
-integrated_head_v1,predict radius-state fractions; compute observables via fixed heads,0.016974042750565254,0.004250188988019861,0.0007312610734718016,0.0007188420154077338
-joint_v1_radius_direct_observable_head,predict observables and radius-state fractions in parallel,0.5332488112340901,0.0074452639189042,0.0014924119608049,0.1485099920479691
-joint_v1_posthoc_latent_recomputed,post-hoc fixed-head substitution using joint model latents,0.1016672079276836,,,0.1239447721116247

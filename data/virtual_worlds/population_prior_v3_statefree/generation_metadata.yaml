@@ -1,0 +1,61 @@
+state_prior_mode: mechanical_only
+state_feature_columns:
+- R0_m
+- Rmax_over_R0
+- Rmin_over_R0
+- Tmax_K
+- max_wall_velocity_m_s
+- collapse_severity
+- E_abs_proxy_J
+target_path: state_free_continuous_dimensionless_fields
+uses_state_probabilities: false
+dimensionless_field_columns:
+- Z_SL_low
+- Z_OH_low
+- Z_H2O2_bubble_low
+- Z_H2O2_recomb_low
+- Z_hot_loss_low
+population_reference_m3: 1000000000000.0
+output_units: dimensionless
+proxy_normalization_version: dimensionless_proxy_v1
+proxy_normalization:
+  version: dimensionless_proxy_v1
+  source: data/single_bubble/dataset_v1_100k_low_fidelity.csv
+  selection: failure_flag == False; finite strictly positive Psi values per channel
+  valid_rows: 99830
+  statistic: positive_value_q95
+  reference_radius_m: 1.0e-06
+  reference_speed_m_s: 1.0
+  source_analyzed_cycles: 3.0
+  source_window_definition: T_w = source_analyzed_cycles / frequency_Hz
+  configured_reference_radius_m: 1.0e-06
+  configured_reference_area_m2: 1.2566370614359172e-11
+  configured_reference_volume_m3: 4.18879020478639e-18
+  configured_reference_speed_m_s: 1.0
+  z_references:
+    OH: 1.8141975089378454e-05
+    H2O2_bubble: 0.00011630863996201692
+    H2O2_recomb: 5.606529045901888e-08
+    SL: 8.341125044141588e-07
+    interface: 0.003081771793144168
+    hot_loss: 1057.608082350196
+    collapse_work: 2.218236190706344
+  z_transform: natural_log1p(Psi / frozen_positive_q95_reference)
+  psi_columns:
+  - Psi_OH_low
+  - Psi_H2O2_bubble_low
+  - Psi_H2O2_recomb_low
+  - Psi_SL_low
+  - Psi_interface_low
+  - Psi_hot_loss_low
+  - Psi_collapse_work_low
+  z_columns:
+  - Z_OH_low
+  - Z_H2O2_bubble_low
+  - Z_H2O2_recomb_low
+  - Z_SL_low
+  - Z_interface_low
+  - Z_hot_loss_low
+  - Z_collapse_work_low
+  legacy_h2o2_total_used: false
+  legacy_red_and_consume_combined: false

@@ -1,0 +1,41 @@
+seed,model,label,role,observable,test_log10_mae,test_log10_rmse,test_log10_r2
+20260715,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_H2O2,0.9241673098698808,1.7382070379248622,0.8047779268262636
+20260715,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_KI,1.0170613934996062,1.897903429843589,0.7952099408130652
+20260715,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_OH,0.9684815357556432,1.5893807843028631,0.8424036073510017
+20260715,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_SL,1.8649875479697,3.7822664957342096,0.7715155578103585
+20260715,population_integral,P0 radius-only population integral,proposed_architecture,Y_H2O2,0.7697628052313245,1.511877210670065,0.8523073258814708
+20260715,population_integral,P0 radius-only population integral,proposed_architecture,Y_KI,0.8107718160882368,1.6319099968980808,0.8485905241669899
+20260715,population_integral,P0 radius-only population integral,proposed_architecture,Y_OH,0.9021824990856004,1.3983502830919177,0.8780105409286115
+20260715,population_integral,P0 radius-only population integral,proposed_architecture,Y_SL,1.745738708691475,3.3693819981973383,0.8186770046202604
+20260716,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_H2O2,0.941056445768012,2.0244476004962264,0.6770230889735993
+20260716,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_KI,0.9828539318025716,2.1213011664382355,0.6909488610971135
+20260716,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_OH,0.7288466408232447,1.348437701023972,0.798078761572314
+20260716,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_SL,1.5562498563106406,3.280858766713764,0.7108235291198239
+20260716,population_integral,P0 radius-only population integral,proposed_architecture,Y_H2O2,0.9165779013102672,2.1217065845216,0.6452445758648657
+20260716,population_integral,P0 radius-only population integral,proposed_architecture,Y_KI,0.973051728234334,2.259527426158549,0.6493604331351239
+20260716,population_integral,P0 radius-only population integral,proposed_architecture,Y_OH,0.6702288335936082,1.1780682103898616,0.8458792541441558
+20260716,population_integral,P0 radius-only population integral,proposed_architecture,Y_SL,1.457037010252081,2.8804356333283407,0.7771029954627224
+20260717,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_H2O2,0.9033639995523226,1.9043605220813995,0.7625428835361121
+20260717,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_KI,0.8325176157339584,1.6645615050473366,0.777186324694142
+20260717,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_OH,0.725176191371911,1.133412902643835,0.8639459661000204
+20260717,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_SL,1.360615879405248,2.1985051850029667,0.8519888296199575
+20260717,population_integral,P0 radius-only population integral,proposed_architecture,Y_H2O2,0.7322038989473835,1.9617286470586028,0.7480207852364201
+20260717,population_integral,P0 radius-only population integral,proposed_architecture,Y_KI,0.6495061326260593,1.6716573431843926,0.7752826164942239
+20260717,population_integral,P0 radius-only population integral,proposed_architecture,Y_OH,0.5306933699366984,0.8737541147041036,0.9191437517442886
+20260717,population_integral,P0 radius-only population integral,proposed_architecture,Y_SL,1.0379173086656506,1.739634851891223,0.9073264704411834
+20260718,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_H2O2,0.8420638753279485,1.7864667434673265,0.7852183406168147
+20260718,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_KI,0.7949726433005295,1.6374577325641997,0.7840030704577561
+20260718,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_OH,0.6010398793787538,1.2038409244757255,0.8806555545250108
+20260718,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_SL,1.4014420389722817,3.580163224862923,0.790599551022177
+20260718,population_integral,P0 radius-only population integral,proposed_architecture,Y_H2O2,0.7165209300661834,1.7821452701418343,0.7862561999411497
+20260718,population_integral,P0 radius-only population integral,proposed_architecture,Y_KI,0.6304221581995277,1.545258078283983,0.807642366249447
+20260718,population_integral,P0 radius-only population integral,proposed_architecture,Y_OH,0.5710208075652823,1.0885121958115895,0.902426787624911
+20260718,population_integral,P0 radius-only population integral,proposed_architecture,Y_SL,1.2792550907563014,3.2847651257226524,0.8237291103595361
+20260719,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_H2O2,0.816139433454414,1.7451324085045297,0.8201183531355877
+20260719,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_KI,0.6962051695188399,1.45011035555914,0.834604207047904
+20260719,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_OH,0.732725507559892,1.3368651342148046,0.81168239847127
+20260719,direct_capacity_matched,capacity-matched direct,primary_architectural_control,Y_SL,1.5139742350240168,3.642110878462592,0.5886287339525904
+20260719,population_integral,P0 radius-only population integral,proposed_architecture,Y_H2O2,0.7106351953217727,1.7643511826919052,0.8161345397396608
+20260719,population_integral,P0 radius-only population integral,proposed_architecture,Y_KI,0.6098059323839247,1.4604779029396169,0.8322307621558882
+20260719,population_integral,P0 radius-only population integral,proposed_architecture,Y_OH,0.7250900009501607,1.256390541878129,0.8336721257339318
+20260719,population_integral,P0 radius-only population integral,proposed_architecture,Y_SL,1.4200600091112583,2.810048337665517,0.7551189333515629

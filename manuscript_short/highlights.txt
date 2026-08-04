@@ -1,0 +1,5 @@
+- Shared-population projections jointly model four non-equivalent signals.
+- Signal-specific kernels retain distinct optima and contributing bubble sizes.
+- Correlated response proxies preserve operating-condition ranking reversals.
+- A structured 12-cell model outperforms a size-matched direct network.
+- Multi-dosimeter experiments can test the shared-population hypothesis.
