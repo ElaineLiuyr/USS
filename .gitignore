@@ -1,3 +1,4 @@
+# Python caches and local environments.
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -9,17 +10,12 @@ __pycache__/
 /data/single_bubble/
 /data/virtual_worlds/
 
-# Keep small, manually curated literature tables under version control.
+# Keep curated literature tables under version control.
 !data/literature/
 !data/literature/**/*.csv
-!data/literature/**/*.md
 
-# Do not version downloaded copyrighted PDFs.
-/docs/references/pdfs/
-/docs/references/figures/
-/docs/references/text/
+# Local or large generated artifacts.
 /data/literature/digitization_crops/
-
 data/single_bubble/*.h5
 data/single_bubble/*.parquet
 data/virtual_worlds/*.h5
@@ -30,16 +26,19 @@ data/virtual_worlds/*.parquet
 *.pkl
 *.joblib
 /runs/
-/release_artifacts/*.tar.gz
-/release_artifacts/*.sha256
-/release_artifacts/review_artifact_file_manifest.csv
+/release_artifacts/
 
-# Expensive grouped-validation fold outputs are reproducible from configs and
-# scripts. Keep only aggregate summary tables/figures under version control.
-/results/labp/grouped_validation/leave_*/
-/figures/draft/grouped_validation/leave_*.png
+# Local writing and presentation files.
+/docs/
+/manuscript/
+/manuscript_short/
+/figures/
+/refers/
+/*.md
+!/README.md
+/cover_letter.pdf
 
-# LaTeX build products and bundled template examples.
+# Document build products.
 *.aux
 *.bbl
 *.blg
@@ -50,12 +49,3 @@ data/virtual_worlds/*.parquet
 *.spl
 *.xdv
 *.synctex.gz
-/manuscript/elsarticle/doc/
-/manuscript/elsarticle/README
-/manuscript/elsarticle/changelog.txt
-/manuscript/elsarticle/manifest.txt
-/manuscript/elsarticle/elsarticle.dtx
-/manuscript/elsarticle/elsarticle.ins
-/manuscript/elsarticle/elsarticle-template-*.tex
-/manuscript/elsarticle/elsarticle-harv.bst
-/manuscript/elsarticle/elsarticle-num-names.bst
