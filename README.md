@@ -40,9 +40,3 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q \
   tests/test_generator_model_decoupling.py \
   tests/test_statefree_target_separation_audit.py
 ```
-
-Expected result: both audits report `audit_pass: true`; the focused test suite reports `22 passed, 1 skipped`.
-
-All included datasets are simulated. No human, animal, clinical, or personally identifiable data are included.
-
-Repository: <https://github.com/ElaineLiuyr/USS>
