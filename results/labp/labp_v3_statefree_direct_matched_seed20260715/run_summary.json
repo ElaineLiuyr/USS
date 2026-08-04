@@ -1,0 +1,30 @@
+{
+  "model": "direct_matched",
+  "seed": 20260715,
+  "graph": "descriptors -> capacity-matched nonlinear direct observable head",
+  "parameter_count": 111898,
+  "latent_dim": 0,
+  "best_epoch": 43,
+  "best_val_observable_mse": 0.14430665255280498,
+  "selection_metric": "observable_mse",
+  "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260715",
+  "split_strategy": {
+    "type": "stratified_group_random",
+    "group_column": "condition_id",
+    "strata_columns": [
+      "reactor_type",
+      "frequency_Hz"
+    ]
+  },
+  "hidden_dims": [
+    256,
+    256,
+    128
+  ],
+  "dropout": 0.03,
+  "learning_rate": 0.0006,
+  "weight_decay": 0.0001,
+  "batch_size": 128,
+  "epoch_limit": 1000,
+  "patience": 140
+}

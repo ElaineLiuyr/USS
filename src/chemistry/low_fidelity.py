@@ -12,6 +12,11 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from src.chemistry.dimensionless_proxies import (
+    DIMENSIONLESS_PROXY_COLUMNS,
+    DimensionlessProxyConfig,
+    compute_dimensionless_proxies,
+)
 from src.single_bubble.thermo import FluidProperties, GasProperties, gas_temperature
 
 
@@ -85,9 +90,12 @@ def compute_low_fidelity_proxies(
     phi_red = _trapz_nonnegative(red_rate, t)
     phi_collapse_work = _trapz_nonnegative(speed_gate * compression_gate, t)
 
-    return {
+    # Keep every native integral for traceability.  ``Phi_H2O2_low`` is now a
+    # dimensionally valid compatibility alias for the bubble term; the legacy
+    # heterogeneous sum (bubble + recombination) is intentionally not formed.
+    raw_proxies = {
         "Phi_OH_low": phi_oh,
-        "Phi_H2O2_low": phi_h2o2_bubble + phi_h2o2_recomb,
+        "Phi_H2O2_low": phi_h2o2_bubble,
         "Phi_H2O2_bubble_low": phi_h2o2_bubble,
         "Phi_H2O2_recomb_low": phi_h2o2_recomb,
         "Phi_SL_low": phi_sl,
@@ -95,6 +103,19 @@ def compute_low_fidelity_proxies(
         "Phi_red_low": phi_red,
         "Phi_consume_low": phi_red,
         "Phi_collapse_work_low": phi_collapse_work,
+    }
+    analyzed_window_s = float(t[-1] - t[0])
+    if not np.isfinite(analyzed_window_s) or analyzed_window_s <= 0.0:
+        return _nan_proxy_dict()
+    dimensionless = compute_dimensionless_proxies(
+        raw_proxies,
+        analyzed_window_s=analyzed_window_s,
+    )
+    reference = DimensionlessProxyConfig()
+    return raw_proxies | dimensionless | {
+        "proxy_analyzed_window_s": analyzed_window_s,
+        "proxy_reference_radius_m": reference.reference_radius_m,
+        "proxy_reference_speed_m_s": reference.reference_speed_m_s,
     }
 
 
@@ -129,7 +150,7 @@ def _trapz_nonnegative(y: np.ndarray, x: np.ndarray) -> float:
 
 
 def _nan_proxy_dict() -> dict[str, float]:
-    return {
+    raw = {
         "Phi_OH_low": np.nan,
         "Phi_H2O2_low": np.nan,
         "Phi_H2O2_bubble_low": np.nan,
@@ -139,4 +160,9 @@ def _nan_proxy_dict() -> dict[str, float]:
         "Phi_red_low": np.nan,
         "Phi_consume_low": np.nan,
         "Phi_collapse_work_low": np.nan,
+    }
+    return raw | {name: np.nan for name in DIMENSIONLESS_PROXY_COLUMNS} | {
+        "proxy_analyzed_window_s": np.nan,
+        "proxy_reference_radius_m": DimensionlessProxyConfig().reference_radius_m,
+        "proxy_reference_speed_m_s": DimensionlessProxyConfig().reference_speed_m_s,
     }

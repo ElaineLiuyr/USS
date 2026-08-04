@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 import torch
 
+from src.chemistry.dimensionless_proxies import append_dimensionless_proxies
+
 
 @dataclass(frozen=True)
 class TorchKMConfig:
@@ -204,13 +206,16 @@ def simulate_km_batch_torch(frame: pd.DataFrame, config: TorchKMConfig | None = 
     output["Phi_OH_low"] = _cpu_numpy(proxies["Phi_OH_low"])
     output["Phi_H2O2_bubble_low"] = _cpu_numpy(phi_h2o2_bubble)
     output["Phi_H2O2_recomb_low"] = _cpu_numpy(phi_h2o2_recomb)
-    output["Phi_H2O2_low"] = _cpu_numpy(phi_h2o2_bubble + phi_h2o2_recomb)
+    # Dimensionally valid compatibility alias.  The L^2 T bubble and L^4 T
+    # recombination integrals are retained separately and never summed raw.
+    output["Phi_H2O2_low"] = output["Phi_H2O2_bubble_low"]
     output["Phi_SL_low"] = _cpu_numpy(proxies["Phi_SL_low"])
     output["Phi_interface_low"] = _cpu_numpy(proxies["Phi_interface_low"])
     output["Phi_red_low"] = _cpu_numpy(proxies["Phi_red_low"])
     output["Phi_consume_low"] = output["Phi_red_low"]
     output["Phi_collapse_work_low"] = _cpu_numpy(proxies["Phi_collapse_work_low"])
-    return output
+    analyzed_window_s = float(config.cycles_to_analyze) / output["frequency_Hz"].to_numpy(dtype=float)
+    return append_dimensionless_proxies(output, analyzed_window_s=analyzed_window_s)
 
 
 def _rhs(

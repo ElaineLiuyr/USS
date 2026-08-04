@@ -15,6 +15,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.chemistry.dimensionless_proxies import (  # noqa: E402
+    DIMENSIONLESS_PROXY_COLUMNS,
+    DimensionlessProxyConfig,
+)
 from src.models import append_state_priors
 from src.single_bubble import FluidProperties, GasProperties, KMState, simulate_keller_miksis
 
@@ -87,7 +91,17 @@ def _exception_features() -> dict[str, float]:
         "Phi_consume_low",
         "Phi_collapse_work_low",
     ]
-    return {key: float("nan") for key in keys} | {"failure": 1.0}
+    reference = DimensionlessProxyConfig()
+    return (
+        {key: float("nan") for key in keys}
+        | {key: float("nan") for key in DIMENSIONLESS_PROXY_COLUMNS}
+        | {
+            "proxy_analyzed_window_s": float("nan"),
+            "proxy_reference_radius_m": reference.reference_radius_m,
+            "proxy_reference_speed_m_s": reference.reference_speed_m_s,
+            "failure": 1.0,
+        }
+    )
 
 
 def _solver_kwargs(solver_cfg: dict, frequency_Hz: float) -> dict:

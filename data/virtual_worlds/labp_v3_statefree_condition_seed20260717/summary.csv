@@ -1,0 +1,4 @@
+split,rows,conditions
+train,1440,96
+val,360,24
+test,360,24

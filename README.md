@@ -1,136 +1,97 @@
-# USS LABP Reproducibility Package
+# LABP sonochemical-dosimetry reproducibility package
 
-This repository supports the manuscript:
+This repository supports the full-length manuscript:
 
-**A simulation-trained latent active bubble population closure for interpreting non-equivalent sonochemical proxy observables**
+**A latent active-bubble population framework for modeling non-equivalent sonochemical dosimetry signals**
 
-The project develops a simulation-trained, physics-constrained latent active bubble population (LABP) closure for interpreting non-equivalent sonochemical proxy observables. The main performance metrics are internal to simulated prior-world ensembles. Literature comparisons are qualitative consistency checks, not setting-level validation of absolute experimental yields.
+The manuscript presents a latent active-bubble population (LABP) framework in which an unobserved active-bubble population is coupled to observable-specific SL-, OH-, H$_2$O$_2$- and KI-like response kernels through the LABP population integral. A compact 12-cell LABP model provides the predictive implementation used for held-condition evaluation, and the direct network is its parameter-matched comparator.
 
-## Repository URL
+The evidence supports an inductive-bias comparison inside one explicitly population-additive simulation prior. It does not independently validate population additivity, identify a physical radius or state distribution, infer populations from measured dosimetry, or calibrate chemical yields.
 
-Planned public repository:
+## Authoritative submission files
 
-<https://github.com/ElaineLiuyr/USS.git>
+- Main source and PDF: `manuscript_short/manuscript_short.tex` and `manuscript_short/manuscript_short.pdf`
+- Supplementary source and PDF: `manuscript_short/supplementary_information.tex` and `manuscript_short/supplementary_information.pdf`
+- Combined review PDF: `manuscript_short/manuscript_short_with_supplement.pdf`
+- Highlights, cover letter and captions: `manuscript_short/highlights.txt`, `manuscript_short/cover_letter.tex` and `manuscript_short/figure_captions.txt`
+- Revision summary and claim boundary: `result.md`
+- Submission checklist: `manuscript_short/submission_checklist.md`
 
-## Quick Start
+Historical state-defined targets, 60-cell radius-state models, generator-factor supervision and the earlier benchmark-style figures are superseded and are not evidence for the current manuscript.
 
-Create and activate the conda environment:
+## Environment
+
+Create and activate the recorded environment:
 
 ```bash
 conda env create -f environment.yml
 conda activate SNN
 ```
 
-Check that required frozen artifacts are present:
+## Corrected-path audits and tests
+
+Run the dimensional and graph-separation audits:
 
 ```bash
-python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only
+python scripts/audit_dimensionless_proxy_references.py
+python scripts/audit_statefree_target_separation.py
+python scripts/audit_pure_model_positioning.py
+python scripts/audit_claim_evidence_reconciliation.py
 ```
 
-Regenerate lightweight manuscript figures, diagnostic tables and summaries:
+Run the current test suite:
 
 ```bash
-python scripts/reproduce_all.py --config configs/reproduce_all.yaml
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q --ignore=tests/test_supervision_pathway_factorial.py
+conda run -n SNN python -m unittest -v tests.test_supervision_pathway_factorial
 ```
 
-The artifact-mode reproduction treats expensive simulations and model training as frozen inputs. It reruns manuscript-facing figures, literature checks, ablation summaries and diagnostic tables. On the current workstation the full artifact-mode run takes about one minute when all frozen artifacts are present.
+The authoritative audit outputs are under `results/proxy_normalization/`, `results/labp/statefree_primary_comparison/`, `results/claim_evidence_reconciliation/` and `results/simulation_prior_robustness/`.
 
-## What Is Reproduced
+## Rebuild manuscript figures and PDFs
 
-The main artifact entry point is:
-
-```text
-configs/reproduce_all.yaml
-scripts/reproduce_all.py
-```
-
-It checks the frozen datasets/checkpoints listed in `configs/reproduce_all.yaml` and regenerates:
-
-- Figure 1 framework schematic;
-- corrected phase-map sensitivity outputs;
-- latent population and observable-decomposition figures;
-- Figure 6 internal validation, grouped holdout and ablation summary;
-- Figure 7 qualitative literature consistency checks;
-- Kanthale pressure-mapping sensitivity;
-- s4 merge/threshold sensitivity;
-- shielding, attenuation, spatial-smoothness and OH/TA flow-RTD diagnostics;
-- manuscript supplementary summary tables.
-
-The latest reproduce-all summary is stored at:
-
-```text
-results/reproduce_all/summary.md
-results/reproduce_all/manifest.csv
-```
-
-## Frozen Artifacts
-
-The review-ready package requires the generated datasets and model checkpoints to retain the relative paths expected by `configs/reproduce_all.yaml`.
-
-Important frozen artifact groups:
-
-- `data/single_bubble/`: single-bubble low-fidelity maps, surrogate splits and reduced-chemistry sensitivity tables;
-- `data/virtual_worlds/`: population-prior worlds and LABP train/validation/test arrays;
-- `models/`: trained surrogate, residual-correction and LABP checkpoints;
-- `results/`: summary tables and diagnostics;
-- `figures/draft/`: generated manuscript and supplementary figures.
-
-Because these artifacts are large, they may be stored in Git LFS or GitHub release assets, but the relative paths must be restored before running `scripts/reproduce_all.py`.
-
-See:
-
-```text
-docs/review_artifact_manifest.md
-docs/release_artifacts/upload_strategy.md
-```
-
-To create the large artifact archive locally:
+Regenerate the six main figures and the supplementary integrity figure from recorded data:
 
 ```bash
-bash scripts/package_review_artifacts.sh
+python scripts/plot_statefree_manuscript_suite.py
+python scripts/plot_statefree_supplementary_audit.py
 ```
 
-The current local archive is:
+Figure provenance, panel sources and derived statistics are recorded in:
 
 ```text
-release_artifacts/uss_review_artifacts_v1.tar.gz
-release_artifacts/uss_review_artifacts_v1.tar.gz.sha256
+results/figures/statefree_manuscript_suite/README.md
+results/figures/statefree_manuscript_suite/figure_manifest.json
+results/figures/statefree_manuscript_suite/derived_statistics.json
 ```
 
-It should be uploaded as a GitHub Release asset after the source repository is pushed.
-
-## Manuscript Build
-
-Build the Elsevier LaTeX draft:
+Compile the authoritative TeX sources and combine the PDFs:
 
 ```bash
-cd manuscript/elsarticle
-pdflatex -interaction=nonstopmode labp_manuscript.tex
-bibtex labp_manuscript
-pdflatex -interaction=nonstopmode labp_manuscript.tex
-pdflatex -interaction=nonstopmode labp_manuscript.tex
+python scripts/build_supplement_pdf.py --current-tex --compile --combine
 ```
 
-The current manuscript PDF is:
+## Primary artifacts
 
-```text
-manuscript/elsarticle/labp_manuscript.pdf
-```
+- Single-bubble reference design: `data/single_bubble/dataset_v1_100k_low_fidelity.csv`
+- State-free virtual worlds: `data/virtual_worlds/population_prior_v3_statefree/`
+- Clean condition-grouped datasets: `data/virtual_worlds/labp_v3_statefree_condition*/`
+- Frozen single-bubble surrogate and reliability model: `models/single_bubble_surrogate/`
+- Five-seed compact LABP model and direct-network results: `results/labp/statefree_primary_comparison/`
+- Dimensionless proxy implementation: `src/chemistry/dimensionless_proxies.py`
+- State-free target boundary: `src/observables/state_free_targets.py`
+- Compact LABP model: `src/models/labp_closure.py`
 
-## Data Boundaries
+Large frozen artifacts may require Git LFS or a versioned release asset. Preserve the recorded relative paths and SHA-256 identities when packaging them.
 
-The generated simulation datasets, model checkpoints, extracted literature tables and reproduction scripts are intended to be made available with the public repository/release.
+## Data and interpretation boundaries
 
-Downloaded publisher PDFs are not redistributed. The repository contains derived literature tables and citation metadata instead. Users should obtain publisher PDFs through the cited DOI or journal sources.
+The SL-, OH-, H2O2- and KI-like outputs are dimensionless virtual scoring rules, not photon energy, molar concentrations or reaction rates. In the LABP framework, ``latent'' means that the population is not directly observed or uniquely identifiable from the macroscopic signals; it does not imply recovery of a physical bubble population. The 12 learned cells of the compact LABP model are computational integration coordinates and are not treated as an identified physical radius distribution. Generator-side radius accounting is descriptive and excluded from model supervision.
 
-## Reproducibility Notes
+Downloaded publisher PDFs are not redistributed. The repository contains citation metadata and derived analysis records; readers should obtain publications through the cited DOI or publisher.
 
-- Primary conda environment: `SNN`.
-- Environment specification: `environment.yml`.
-- Configured random seeds are stored in `configs/*.yaml` and generated grouped-validation configs under `configs/generated/`.
-- `scripts/reproduce_all.py` sets `PYTHONHASHSEED=0`, `MPLBACKEND=Agg` and a fixed `SOURCE_DATE_EPOCH` for child scripts.
-- Literature checks use approximate digitization and explicit mapping audits; they are qualitative consistency checks only.
+## Release actions still required
 
-## License
+Before journal submission, archive the exact revision, configurations, frozen checkpoints and generated data under a persistent version identifier or DOI. Confirm the code and data licenses, upload any large release assets, and replace the provisional data-availability wording in the manuscript with the final persistent link.
 
-Code and data license files are pending author confirmation before public release.
+Public repository: <https://github.com/ElaineLiuyr/USS.git>

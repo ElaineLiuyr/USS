@@ -1,0 +1,592 @@
+{
+  "bootstrap": {
+    "draws": 20000,
+    "interval_quantiles": [
+      0.025,
+      0.975
+    ],
+    "method": "paired nonparametric seed/split resampling with replacement",
+    "rng_seed": 20260716
+  },
+  "capacity_match": {
+    "absolute_relative_difference_to_integral": 0.0003126870538625785,
+    "direct_minus_integral_parameters": -35,
+    "within_one_percent": true
+  },
+  "checks": {
+    "all_condition_sets_disjoint_within_seed": true,
+    "all_datasets_use_state_free_targets_radius_only_cells_and_no_generator_factor_labels": true,
+    "all_model_predictions_match_seed_specific_dataset_splits": true,
+    "all_primary_paths_have_no_auxiliary_supervision": true,
+    "capacity_match_within_one_percent": true,
+    "five_paired_seed_specific_splits": true
+  },
+  "comparison_scope": {
+    "excluded_historical_control": "old same-scaffold direct runs used the superseded 12 x 5 radius-state topology and are excluded from every numeric summary",
+    "interpretation": "architectural control within one simulation study; not an external benchmark",
+    "primary": "population_integral vs direct_capacity_matched"
+  },
+  "excluded_runs": [
+    {
+      "excluded_from_all_numeric_tables": true,
+      "model": "direct_same_scaffold_old_60_cell",
+      "reason": "trained with superseded 12 x 5 radius-state topology",
+      "result_dir": "results/labp/labp_v3_statefree_condition_direct_seed20260715",
+      "seed": 20260715
+    },
+    {
+      "excluded_from_all_numeric_tables": true,
+      "model": "direct_same_scaffold_old_60_cell",
+      "reason": "trained with superseded 12 x 5 radius-state topology",
+      "result_dir": "results/labp/labp_v3_statefree_condition_direct",
+      "seed": 20260716
+    },
+    {
+      "excluded_from_all_numeric_tables": true,
+      "model": "direct_same_scaffold_old_60_cell",
+      "reason": "trained with superseded 12 x 5 radius-state topology",
+      "result_dir": "results/labp/labp_v3_statefree_condition_direct_seed20260717",
+      "seed": 20260717
+    },
+    {
+      "excluded_from_all_numeric_tables": true,
+      "model": "direct_same_scaffold_old_60_cell",
+      "reason": "trained with superseded 12 x 5 radius-state topology",
+      "result_dir": "results/labp/labp_v3_statefree_condition_direct_seed20260718",
+      "seed": 20260718
+    },
+    {
+      "excluded_from_all_numeric_tables": true,
+      "model": "direct_same_scaffold_old_60_cell",
+      "reason": "trained with superseded 12 x 5 radius-state topology",
+      "result_dir": "results/labp/labp_v3_statefree_condition_direct_seed20260719",
+      "seed": 20260719
+    }
+  ],
+  "generated_by": "scripts/summarize_statefree_primary.py",
+  "paired_splits": [
+    {
+      "cell_topology": "radius_only",
+      "condition_disjoint": true,
+      "condition_overlap_counts": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260715",
+      "dataset_split_identity_sha256": "019cc19e97ccb1fb5b88f32749fdb7f91672a892dd867b1a87ec7a5035574140",
+      "factor_target_mode": "none",
+      "observable_target_path": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities": false,
+      "quadrature_cell_count": 12,
+      "quadrature_cells": [
+        "bin00_radius_mass",
+        "bin01_radius_mass",
+        "bin02_radius_mass",
+        "bin03_radius_mass",
+        "bin04_radius_mass",
+        "bin05_radius_mass",
+        "bin06_radius_mass",
+        "bin07_radius_mass",
+        "bin08_radius_mass",
+        "bin09_radius_mass",
+        "bin10_radius_mass",
+        "bin11_radius_mass"
+      ],
+      "radius_bin_count": 12,
+      "seed": 20260715,
+      "source_integral_max_relative_error": null,
+      "split_strategy": {
+        "group_column": "condition_id",
+        "strata_columns": [
+          "reactor_type",
+          "frequency_Hz"
+        ],
+        "type": "stratified_group_random"
+      },
+      "splits": {
+        "test": {
+          "condition_ids_sha256": "51ebb22ea4df6798d54ed87ce1f0f04a48fdc1457a1981de52828af82f3264c2",
+          "conditions": 24,
+          "rows": 360
+        },
+        "train": {
+          "condition_ids_sha256": "8a4236f8755c71b113347d9ad80024181aeb473d2e942c773f78c970bb5b01c8",
+          "conditions": 96,
+          "rows": 1440
+        },
+        "val": {
+          "condition_ids_sha256": "da2d7f38e10211c8cf38778e82a5d8012a32b65b4224f04315ba5ec2b8f027fa",
+          "conditions": 24,
+          "rows": 360
+        }
+      },
+      "state_targets": [
+        "radius_mass"
+      ],
+      "transforms_json": "data/virtual_worlds/labp_v3_statefree_condition_seed20260715/transforms.json"
+    },
+    {
+      "cell_topology": "radius_only",
+      "condition_disjoint": true,
+      "condition_overlap_counts": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition",
+      "dataset_split_identity_sha256": "14ed955d3321a4fd1947c7bcd3dbb13d3b752911b49e49a34d3902ef1b1d19c9",
+      "factor_target_mode": "none",
+      "observable_target_path": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities": false,
+      "quadrature_cell_count": 12,
+      "quadrature_cells": [
+        "bin00_radius_mass",
+        "bin01_radius_mass",
+        "bin02_radius_mass",
+        "bin03_radius_mass",
+        "bin04_radius_mass",
+        "bin05_radius_mass",
+        "bin06_radius_mass",
+        "bin07_radius_mass",
+        "bin08_radius_mass",
+        "bin09_radius_mass",
+        "bin10_radius_mass",
+        "bin11_radius_mass"
+      ],
+      "radius_bin_count": 12,
+      "seed": 20260716,
+      "source_integral_max_relative_error": null,
+      "split_strategy": {
+        "group_column": "condition_id",
+        "strata_columns": [
+          "reactor_type",
+          "frequency_Hz"
+        ],
+        "type": "stratified_group_random"
+      },
+      "splits": {
+        "test": {
+          "condition_ids_sha256": "ec44958e293cb8b27d66cd540a9498dec0852db8cb4f55480fe17f5195c0820f",
+          "conditions": 24,
+          "rows": 360
+        },
+        "train": {
+          "condition_ids_sha256": "0bdd332e3723cec5a82f84ca15317f78827b12398f17b83f138d17c42a082556",
+          "conditions": 96,
+          "rows": 1440
+        },
+        "val": {
+          "condition_ids_sha256": "818e64c04258fd09f6cd26740a785285707479af3425fe58d0ab5c8a0e3220cd",
+          "conditions": 24,
+          "rows": 360
+        }
+      },
+      "state_targets": [
+        "radius_mass"
+      ],
+      "transforms_json": "data/virtual_worlds/labp_v3_statefree_condition/transforms.json"
+    },
+    {
+      "cell_topology": "radius_only",
+      "condition_disjoint": true,
+      "condition_overlap_counts": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260717",
+      "dataset_split_identity_sha256": "6d7e97c0da8f82031084e68a1814a51dd4be0dcab1f71b6c8c67f69926804c03",
+      "factor_target_mode": "none",
+      "observable_target_path": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities": false,
+      "quadrature_cell_count": 12,
+      "quadrature_cells": [
+        "bin00_radius_mass",
+        "bin01_radius_mass",
+        "bin02_radius_mass",
+        "bin03_radius_mass",
+        "bin04_radius_mass",
+        "bin05_radius_mass",
+        "bin06_radius_mass",
+        "bin07_radius_mass",
+        "bin08_radius_mass",
+        "bin09_radius_mass",
+        "bin10_radius_mass",
+        "bin11_radius_mass"
+      ],
+      "radius_bin_count": 12,
+      "seed": 20260717,
+      "source_integral_max_relative_error": null,
+      "split_strategy": {
+        "group_column": "condition_id",
+        "strata_columns": [
+          "reactor_type",
+          "frequency_Hz"
+        ],
+        "type": "stratified_group_random"
+      },
+      "splits": {
+        "test": {
+          "condition_ids_sha256": "42d6b6826de733ac1b87c8e86f0a3af9f71fa7100b52cf493bfe835a5d7c5944",
+          "conditions": 24,
+          "rows": 360
+        },
+        "train": {
+          "condition_ids_sha256": "448f8d64dbd2fb184f74ac16bfd534a902acd160dc8bad52e7d8783f310397ac",
+          "conditions": 96,
+          "rows": 1440
+        },
+        "val": {
+          "condition_ids_sha256": "0a3420d657eaa14f14a84a66dfd11bf2c5c0682e11c53a9f345ea4ab32dbe472",
+          "conditions": 24,
+          "rows": 360
+        }
+      },
+      "state_targets": [
+        "radius_mass"
+      ],
+      "transforms_json": "data/virtual_worlds/labp_v3_statefree_condition_seed20260717/transforms.json"
+    },
+    {
+      "cell_topology": "radius_only",
+      "condition_disjoint": true,
+      "condition_overlap_counts": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260718",
+      "dataset_split_identity_sha256": "f929120ded776189dca83b2b3727bbef684860af69ea552af38a3ee0ba86b4e2",
+      "factor_target_mode": "none",
+      "observable_target_path": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities": false,
+      "quadrature_cell_count": 12,
+      "quadrature_cells": [
+        "bin00_radius_mass",
+        "bin01_radius_mass",
+        "bin02_radius_mass",
+        "bin03_radius_mass",
+        "bin04_radius_mass",
+        "bin05_radius_mass",
+        "bin06_radius_mass",
+        "bin07_radius_mass",
+        "bin08_radius_mass",
+        "bin09_radius_mass",
+        "bin10_radius_mass",
+        "bin11_radius_mass"
+      ],
+      "radius_bin_count": 12,
+      "seed": 20260718,
+      "source_integral_max_relative_error": null,
+      "split_strategy": {
+        "group_column": "condition_id",
+        "strata_columns": [
+          "reactor_type",
+          "frequency_Hz"
+        ],
+        "type": "stratified_group_random"
+      },
+      "splits": {
+        "test": {
+          "condition_ids_sha256": "f839f3209e719ed12f9d30d83c97e7e745bd99a88ed5b82a313e188c8204af76",
+          "conditions": 24,
+          "rows": 360
+        },
+        "train": {
+          "condition_ids_sha256": "428d31968e0b1c2e0aa1bf4580e64ba58b692339dca32c75277ae1c36a357e5a",
+          "conditions": 96,
+          "rows": 1440
+        },
+        "val": {
+          "condition_ids_sha256": "ccba952d9342f2e649a70d3ef1cfa4d2e387b73e397a2a9268bc9b94588f4d75",
+          "conditions": 24,
+          "rows": 360
+        }
+      },
+      "state_targets": [
+        "radius_mass"
+      ],
+      "transforms_json": "data/virtual_worlds/labp_v3_statefree_condition_seed20260718/transforms.json"
+    },
+    {
+      "cell_topology": "radius_only",
+      "condition_disjoint": true,
+      "condition_overlap_counts": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260719",
+      "dataset_split_identity_sha256": "df8b0a99e59ff0a32b98793dc361e4e1bfd9e8be0f337d22d5f671358b13a0bd",
+      "factor_target_mode": "none",
+      "observable_target_path": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities": false,
+      "quadrature_cell_count": 12,
+      "quadrature_cells": [
+        "bin00_radius_mass",
+        "bin01_radius_mass",
+        "bin02_radius_mass",
+        "bin03_radius_mass",
+        "bin04_radius_mass",
+        "bin05_radius_mass",
+        "bin06_radius_mass",
+        "bin07_radius_mass",
+        "bin08_radius_mass",
+        "bin09_radius_mass",
+        "bin10_radius_mass",
+        "bin11_radius_mass"
+      ],
+      "radius_bin_count": 12,
+      "seed": 20260719,
+      "source_integral_max_relative_error": null,
+      "split_strategy": {
+        "group_column": "condition_id",
+        "strata_columns": [
+          "reactor_type",
+          "frequency_Hz"
+        ],
+        "type": "stratified_group_random"
+      },
+      "splits": {
+        "test": {
+          "condition_ids_sha256": "81fa709aafabe37bd3e32823c857fab9f1f9211c8cf068663cbd98b4eae364d3",
+          "conditions": 24,
+          "rows": 360
+        },
+        "train": {
+          "condition_ids_sha256": "98e2c12b76d8a9ae340117bda71b7831f11389ce13fadb683ff0a41366910d16",
+          "conditions": 96,
+          "rows": 1440
+        },
+        "val": {
+          "condition_ids_sha256": "9cb9b46f88432a51813fa947b18ee55f39fca0e81c13f1bd38454369c794ff95",
+          "conditions": 24,
+          "rows": 360
+        }
+      },
+      "state_targets": [
+        "radius_mass"
+      ],
+      "transforms_json": "data/virtual_worlds/labp_v3_statefree_condition_seed20260719/transforms.json"
+    }
+  ],
+  "parameter_counts": {
+    "direct_capacity_matched": [
+      111898
+    ],
+    "population_integral": [
+      111933
+    ]
+  },
+  "runs": [
+    {
+      "auxiliary_supervision_from_run": "none",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260715",
+      "declared_graph": "descriptors -> unsupervised factors learned only from macroscopic observables -> nonnegative population integral -> observables",
+      "factor_target_mode_from_dataset": "none",
+      "model": "population_integral",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111933,
+      "prediction_split_identity_sha256": "019cc19e97ccb1fb5b88f32749fdb7f91672a892dd867b1a87ec7a5035574140",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_condition_seed20260715",
+      "role": "proposed_architecture",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_condition_seed20260715/run_summary.json",
+      "seed": 20260715,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "not_present_direct_only_model",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260715",
+      "declared_graph": "descriptors -> capacity-matched nonlinear direct observable head",
+      "factor_target_mode_from_dataset": "none",
+      "model": "direct_capacity_matched",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111898,
+      "prediction_split_identity_sha256": "019cc19e97ccb1fb5b88f32749fdb7f91672a892dd867b1a87ec7a5035574140",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_direct_matched_seed20260715",
+      "role": "primary_architectural_control",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_direct_matched_seed20260715/run_summary.json",
+      "seed": 20260715,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "none",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition",
+      "declared_graph": "descriptors -> unsupervised factors learned only from macroscopic observables -> nonnegative population integral -> observables",
+      "factor_target_mode_from_dataset": "none",
+      "model": "population_integral",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111933,
+      "prediction_split_identity_sha256": "14ed955d3321a4fd1947c7bcd3dbb13d3b752911b49e49a34d3902ef1b1d19c9",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_condition",
+      "role": "proposed_architecture",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_condition/run_summary.json",
+      "seed": 20260716,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "not_present_direct_only_model",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition",
+      "declared_graph": "descriptors -> capacity-matched nonlinear direct observable head",
+      "factor_target_mode_from_dataset": "none",
+      "model": "direct_capacity_matched",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111898,
+      "prediction_split_identity_sha256": "14ed955d3321a4fd1947c7bcd3dbb13d3b752911b49e49a34d3902ef1b1d19c9",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_direct_matched_seed20260716",
+      "role": "primary_architectural_control",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_direct_matched_seed20260716/run_summary.json",
+      "seed": 20260716,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "none",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260717",
+      "declared_graph": "descriptors -> unsupervised factors learned only from macroscopic observables -> nonnegative population integral -> observables",
+      "factor_target_mode_from_dataset": "none",
+      "model": "population_integral",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111933,
+      "prediction_split_identity_sha256": "6d7e97c0da8f82031084e68a1814a51dd4be0dcab1f71b6c8c67f69926804c03",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_condition_seed20260717",
+      "role": "proposed_architecture",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_condition_seed20260717/run_summary.json",
+      "seed": 20260717,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "not_present_direct_only_model",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260717",
+      "declared_graph": "descriptors -> capacity-matched nonlinear direct observable head",
+      "factor_target_mode_from_dataset": "none",
+      "model": "direct_capacity_matched",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111898,
+      "prediction_split_identity_sha256": "6d7e97c0da8f82031084e68a1814a51dd4be0dcab1f71b6c8c67f69926804c03",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_direct_matched_seed20260717",
+      "role": "primary_architectural_control",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_direct_matched_seed20260717/run_summary.json",
+      "seed": 20260717,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "none",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260718",
+      "declared_graph": "descriptors -> unsupervised factors learned only from macroscopic observables -> nonnegative population integral -> observables",
+      "factor_target_mode_from_dataset": "none",
+      "model": "population_integral",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111933,
+      "prediction_split_identity_sha256": "f929120ded776189dca83b2b3727bbef684860af69ea552af38a3ee0ba86b4e2",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_condition_seed20260718",
+      "role": "proposed_architecture",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_condition_seed20260718/run_summary.json",
+      "seed": 20260718,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "not_present_direct_only_model",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260718",
+      "declared_graph": "descriptors -> capacity-matched nonlinear direct observable head",
+      "factor_target_mode_from_dataset": "none",
+      "model": "direct_capacity_matched",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111898,
+      "prediction_split_identity_sha256": "f929120ded776189dca83b2b3727bbef684860af69ea552af38a3ee0ba86b4e2",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_direct_matched_seed20260718",
+      "role": "primary_architectural_control",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_direct_matched_seed20260718/run_summary.json",
+      "seed": 20260718,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "none",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260719",
+      "declared_graph": "descriptors -> unsupervised factors learned only from macroscopic observables -> nonnegative population integral -> observables",
+      "factor_target_mode_from_dataset": "none",
+      "model": "population_integral",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111933,
+      "prediction_split_identity_sha256": "df8b0a99e59ff0a32b98793dc361e4e1bfd9e8be0f337d22d5f671358b13a0bd",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_condition_seed20260719",
+      "role": "proposed_architecture",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_condition_seed20260719/run_summary.json",
+      "seed": 20260719,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    },
+    {
+      "auxiliary_supervision_from_run": "not_present_direct_only_model",
+      "data_dir": "data/virtual_worlds/labp_v3_statefree_condition_seed20260719",
+      "declared_graph": "descriptors -> capacity-matched nonlinear direct observable head",
+      "factor_target_mode_from_dataset": "none",
+      "model": "direct_capacity_matched",
+      "observable_target_path_from_dataset": "state_free_continuous_dimensionless_fields",
+      "observable_targets_use_state_probabilities_from_dataset": false,
+      "paired_truth_max_abs_difference_log10": 0.0,
+      "parameter_count": 111898,
+      "prediction_split_identity_sha256": "df8b0a99e59ff0a32b98793dc361e4e1bfd9e8be0f337d22d5f671358b13a0bd",
+      "predictions_match_dataset_split": true,
+      "result_dir": "results/labp/labp_v3_statefree_direct_matched_seed20260719",
+      "role": "primary_architectural_control",
+      "run_seed_matches_split_seed": true,
+      "run_summary": "results/labp/labp_v3_statefree_direct_matched_seed20260719/run_summary.json",
+      "seed": 20260719,
+      "selection_metric": "observable_mse",
+      "source_integral_reconstruction_from_dataset": null
+    }
+  ],
+  "schema_version": 1,
+  "seeds": [
+    20260715,
+    20260716,
+    20260717,
+    20260718,
+    20260719
+  ]
+}

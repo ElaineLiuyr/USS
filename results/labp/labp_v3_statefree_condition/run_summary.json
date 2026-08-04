@@ -1,0 +1,36 @@
+{
+  "run_name": "labp_v3_statefree_condition",
+  "seed": 20260716,
+  "device": "cuda",
+  "best_epoch": 205,
+  "best_val_loss": 0.17654016493079472,
+  "selection_metric": "observable_mse",
+  "epoch_limit": 1000,
+  "epochs_completed": 345,
+  "parameter_count": 111933,
+  "checkpoint": "models/labp_mechanistic/labp_v3_statefree_condition.pt",
+  "figure": "figures/draft/labp_v3_statefree_condition.png",
+  "condition_disjoint": true,
+  "condition_overlap_counts": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "source_integral_max_relative_error": null,
+  "training_graph": "descriptors -> unsupervised factors learned only from macroscopic observables -> nonnegative population integral -> observables",
+  "model_graph": "dimensionless_population_integral",
+  "direct_observable_head": false,
+  "observable_path": "integral",
+  "auxiliary_supervision": "none",
+  "factor_target_mode": "none",
+  "cell_response_target_mode": "neutral_dimension_driven_not_generator_supervised",
+  "effective_gate_power": 0.0,
+  "loss_weights": {
+    "observable": 1.0,
+    "population": 0.0,
+    "radius_state": 0.0,
+    "radius_reverse_kl": 0.0,
+    "cell_rate": 0.0,
+    "cell_gate": 0.0
+  }
+}

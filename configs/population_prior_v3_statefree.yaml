@@ -1,0 +1,75 @@
+run:
+  name: population_prior_v3_statefree
+  seed: 20260716
+
+surrogate:
+  balanced_checkpoint: models/single_bubble_surrogate/surrogate_v1_moe_mlp_baseline.pt
+  chemical_checkpoint: models/single_bubble_surrogate/surrogate_v1_moe_mlp_target_weighted.pt
+  failure_risk_checkpoint: models/single_bubble_surrogate/surrogate_v1_failure_risk_hgb.joblib
+  use_checkpoint: balanced
+
+conditions:
+  reactor_types: [uniform, standing_wave, horn_near_field]
+  frequencies_Hz: [20000.0, 40000.0, 80000.0, 150000.0, 300000.0, 500000.0, 1000000.0, 2000000.0]
+  pressures_Pa: [120000.0, 200000.0, 350000.0, 500000.0, 650000.0, 800000.0]
+  temperature_K: 298.15
+  viscosity_Pa_s: 0.001
+  surface_tension_N_m: 0.072
+  gas_saturation: 0.8
+
+space:
+  points_per_reactor: 24
+  height_m: 0.06
+  radius_m: 0.025
+  horn_lz_m: 0.018
+  horn_lr_m: 0.010
+
+radius_grid:
+  count: 48
+  min_m: 1.0e-7
+  max_m: 3.0e-5
+
+radius_state_bins:
+  count: 12
+  min_m: 1.0e-7
+  max_m: 3.0e-5
+
+worlds:
+  count_per_condition: 15
+  nuclei_modes: [small_nuclei, resonant, broad_tail]
+  number_density_range_m3: [5.0e6, 1.0e10]
+  eta_ac_range: [0.20, 0.90]
+  attenuation_strength_range: [0.0, 1.5]
+  spatial_focus_range: [0.0, 2.5]
+  fragmentation_strength_range: [0.0, 0.65]
+
+# States are annotations of the bubble-dynamics trajectory only.  They are
+# appended after state-free observable construction.
+state_prior:
+  mode: mechanical_only
+
+observable_targets:
+  mode: state_free_dimensionless
+  analyzed_cycles: 3.0
+  population_reference_m3: 1.0e+12
+  columns:
+    sl: Z_SL_low
+    oh: Z_OH_low
+    h2o2_bubble: Z_H2O2_bubble_low
+    h2o2_recomb: Z_H2O2_recomb_low
+    hot_loss: Z_hot_loss_low
+  weights:
+    sl: 1.0
+    oh: 1.0
+    h2o2_bubble: 1.0
+    h2o2_recomb: 1.0
+    h2o2_hot_loss: 0.25
+    ki_oh: 1.0
+    ki_h2o2: 1.0
+    ki_hot_loss: 0.35
+    failure_risk_damping: 0.5
+
+outputs:
+  outdir: data/virtual_worlds/population_prior_v3_statefree
+  results_dir: results/virtual_worlds/population_prior_v3_statefree
+  figure: figures/draft/population_prior_v3_statefree.png

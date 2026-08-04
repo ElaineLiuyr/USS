@@ -1,0 +1,152 @@
+audit:
+  name: statefree_dimensionless_claim_evidence_reconciliation_v2
+  bootstrap_draws: 20000
+  bootstrap_seed: 20260716
+  manuscript_files:
+    - manuscript_short/manuscript_short.tex
+    - manuscript_short/supplementary_information.tex
+    - manuscript_short/highlights.txt
+  output_dir: results/claim_evidence_reconciliation
+
+evidence:
+  proxy_config: configs/dimensionless_proxy_v1.yaml
+  proxy_audit: results/proxy_normalization/dimensionless_proxy_reference_audit.json
+  target_separation_audit: results/proxy_normalization/statefree_target_separation_audit.json
+  radius_repair_audit: results/proxy_normalization/statefree_radius_observable_decomposition_repair.json
+  generation_metadata: data/virtual_worlds/population_prior_v3_statefree/generation_metadata.yaml
+  macro_targets: data/virtual_worlds/population_prior_v3_statefree/macro_observables.csv
+  primary_config: configs/labp_v3_statefree_condition.yaml
+  aggregate_metrics: results/labp/statefree_primary_comparison/aggregate_metrics.csv
+  seed_metrics: results/labp/statefree_primary_comparison/seed_metrics.csv
+  observable_seed_metrics: results/labp/statefree_primary_comparison/observable_seed_metrics.csv
+  paired_contrasts: results/labp/statefree_primary_comparison/paired_contrasts.csv
+  primary_integrity: results/labp/statefree_primary_comparison/integrity.json
+  figure_derived_statistics: results/figures/statefree_manuscript_suite/derived_statistics.json
+  radius_world_summaries: results/figures/statefree_manuscript_suite/radius_contribution_world_summaries.csv
+  surrogate_run_summary: results/surrogate/surrogate_v1_moe_mlp_baseline/run_summary.json
+  surrogate_metrics: results/surrogate/surrogate_v1_moe_mlp_baseline/metrics.csv
+  surrogate_metrics_by_target: results/surrogate/surrogate_v1_moe_mlp_baseline/metrics_by_target.csv
+
+excluded_evidence_prefixes:
+  - results/labp/mechanistic_condition_model_comparison/
+  - results/labp/mechanistic_condition_validation/
+  - results/labp/strict_grouped_validation_4state/
+  - results/labp/supervision_pathway_factorial/
+  - results/labp/structural_ood_benchmark/
+  - results/observables/head_sensitivity/
+  - results/frozen_external_computational_benchmark_v1/
+
+superseded_claim_families:
+  - former_claims: old_P1_and_Dcap_primary_metrics
+    replacement: clean_radius_only_population_integral_and_capacity_matched_control
+    reason: the former runs used state/factor-supervised or superseded radius-state graphs and are excluded from the authoritative five-seed summary
+  - former_claims: scalar_dimension_and_four_state_factorization_claims
+    replacement: statefree_dependency_and_no_factor_label_audits
+    reason: the current model has one 12-cell radius axis and makes no state-identification or factor-recovery claim
+  - former_claims: B1_B2_B4_supervision_factorial_and_branch_decision
+    replacement: paired_clean_graph_architectural_control
+    reason: the deleted stress generators are not part of the current manuscript evidence chain
+  - former_claims: grouped_holdout_head_weight_and_frozen_numerical_stress
+    replacement: no_submission_claim
+    reason: these development diagnostics are not cited as evidence in the current complete manuscript
+  - former_claims: literature_compatibility_validation_ledger
+    replacement: literature_used_as_context_with_explicit_no_calibration_boundary
+    reason: the current reported performance contains no experimental or published-data validation result
+
+protocols:
+  - protocol_id: dimensionless_reference_audit
+    role: native_dimension_and_frozen_reference_reconciliation
+    model: dimensionless_proxy_v1
+    split: separate_100k_single_bubble_reference_design
+    selection_metric: positive_value_q95_among_99830_valid_trajectories
+    uncertainty: deterministic_recomputation_tolerance
+    permitted_claims: dimensional_closure_and_reference_reproducibility
+    prohibited_use: chemical_yield_calibration_or_reaction_rate_validation
+  - protocol_id: statefree_dependency_audit
+    role: target_model_graph_separation_and_generation_provenance
+    model: statefree_continuous_dimensionless_targets
+    split: all_2160_virtual_worlds_and_five_prepared_condition_splits
+    selection_metric: deterministic_runtime_and_artifact_checks
+    uncertainty: exact_float64_interventions_and_declared_tolerances
+    permitted_claims: absence_of_active_state_or_generator_factor_supervision
+    prohibited_use: independence_of_shared_population_simulator
+  - protocol_id: five_seed_primary
+    role: submission_primary_held_condition_forward_emulation
+    model: radius_only_population_integral
+    split: five_condition_splits_96_24_24_conditions
+    selection_metric: validation_observable_mse
+    uncertainty: mean_and_sample_sd_over_five_split_training_seeds
+    permitted_claims: performance_on_statefree_virtual_targets
+    prohibited_use: experimental_inverse_or_physical_factor_recovery
+  - protocol_id: paired_architectural_control
+    role: internal_no_bypass_calculation_path_control
+    model: population_integral_vs_capacity_matched_direct
+    split: five_identical_paired_condition_splits
+    selection_metric: validation_observable_mse_for_both_paths
+    uncertainty: paired_seed_bootstrap_20000_draws_seed_20260716
+    permitted_claims: implemented_integral_path_inductive_bias
+    prohibited_use: external_benchmark_or_universal_architecture_superiority
+  - protocol_id: virtual_landscape_description
+    role: descriptive_non_equivalence_within_the_frozen_virtual_design
+    model: four_statefree_dimensionless_targets
+    split: 144_condition_medians_over_15_nuisance_worlds
+    selection_metric: none
+    uncertainty: descriptive_condition_ordering_only
+    permitted_claims: target_ranking_reversals_and_frequency_optima
+    prohibited_use: ranking_of_real_reactors_or_independent_chemistry_discovery
+  - protocol_id: radius_bookkeeping_audit
+    role: generator_side_target_decomposition_and_numerical_closure
+    model: fixed_radius_reporting_bins
+    split: all_positive_target_worlds_as_applicable
+    selection_metric: none
+    uncertainty: descriptive_quartiles_and_deterministic_closure_tolerance
+    permitted_claims: frozen_generator_radius_accounting
+    prohibited_use: learned_population_recovery_or_universal_active_radius_law
+  - protocol_id: global_reconciliation
+    role: manuscript_wide_authoritative_artifact_and_wording_consistency
+    model: statefree_radius_only_submission
+    split: not_applicable
+    selection_metric: deterministic_artifact_and_text_checks
+    uncertainty: not_applicable
+    permitted_claims: protocol_qualified_computational_conclusions
+    prohibited_use: any_extension_excluded_by_component_protocols
+
+baseline_registry:
+  - baseline_id: population_integral
+    label: radius-only population-integral primary model
+    role: proposed_architecture
+    path: no_bypass_nonnegative_integral
+    auxiliary_supervision: none
+    generator_factor_labels: none
+  - baseline_id: direct_capacity_matched
+    label: capacity-matched direct internal control
+    role: primary_architectural_control
+    path: direct_observable_decoder
+    auxiliary_supervision: none
+    generator_factor_labels: none
+
+manuscript_rules:
+  required_fragments:
+    - "state-free"
+    - "dimensionless"
+    - "0.893\\pm0.135"
+    - "0.811\\pm0.048"
+    - "1.010\\pm0.116"
+    - "0.782\\pm0.040"
+    - "0.071--0.173"
+    - "signal-specific response-kernel projections of a shared latent active-bubble population"
+    - "integration coordinates rather than identified physical subpopulations"
+    - "direct network having nearly the same number of parameters"
+    - "These targets were defined independently of the compact model used to predict them"
+    - "integrated prediction does not uniquely determine its internal factorization"
+    - "Quantitative correspondence with chemical yields or reactor-total experimental signals"
+  prohibited_fragments:
+    - "0.743\\pm0.111"
+    - "0.176--0.304"
+    - "four-state primary & $0.703"
+    - "strict_four_state"
+    - "P1_integral_full"
+    - "D0 minus P0"
+    - "D1 minus P1"
+    - "B1/B2/B4"
+    - "external computational validation"

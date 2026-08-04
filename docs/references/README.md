@@ -27,17 +27,19 @@ docs/references/pdfs/
 
 ## 文献清单
 
-完整清单：
+核心已下载 PDF 清单：
 
 ```text
 docs/references/literature_manifest.csv
 ```
 
-BibTeX：
+投稿主文的完整 BibTeX 文献库：
 
 ```text
 docs/references/references.bib
 ```
+
+其中 `literature_manifest.csv` 只记录本地已下载或已抽取的核心 PDF/数据源；`references.bib` 还包括通过 DOI/Crossref/期刊页核对、但未在本地保存 PDF 的基础文献。
 
 ## 文本与图像抽取
 

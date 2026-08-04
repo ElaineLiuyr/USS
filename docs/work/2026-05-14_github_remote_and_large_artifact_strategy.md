@@ -22,15 +22,15 @@ release_artifacts/uss_review_artifacts_v1.tar.gz.sha256
 release_artifacts/review_artifact_file_manifest.csv
 ```
 
-- The generated archive is 237 MB and contains 980 files plus the manifest header.
+- The latest generated archive is 239 MB and contains 1000 files plus the manifest header.
 - SHA256:
 
 ```text
-38d2fb5273edbdedbf72f2f5d5fd8408d6ce964c8c1030c989bb4cb9e7ce86f8
+871de056063b1e2b099a92bebcbe6ccc9a7efa6397e242fa72c62a06a254ddde
 ```
 - Attempted non-interactive source push with `GIT_TERMINAL_PROMPT=0 git push -u origin main`; push did not complete because the current machine has no GitHub HTTPS credentials available.
-- Completed a local clean-clone artifact check from commit `945fed0`: cloned the repository to `/tmp`, extracted the local review archive at the clone root, and ran `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only`.
-- The local clean-clone check passed all 16 artifact-mode steps and reported `dirty=False`.
+- Completed a local clean-clone artifact check after adding the cycle-convergence diagnostic: cloned the repository to `/tmp`, extracted the local review archive at the clone root, and ran `conda run -n SNN python scripts/reproduce_all.py --config configs/reproduce_all.yaml --check-only`.
+- The local clean-clone check passed all 18 artifact-mode steps and reported `dirty=False`.
 
 ## Release strategy
 

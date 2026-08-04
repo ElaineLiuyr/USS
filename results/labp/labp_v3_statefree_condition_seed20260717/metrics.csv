@@ -1,0 +1,4 @@
+split,rows,conditions,factor_target_mode,obs_log10_mae_mean,obs_log10_rmse_mean,obs_r2_mean,obs_r2_defined_observables,population_log10_mae,radius_state_fraction_mae_mean,radius_state_kl_mean,state_fraction_mae_mean,cell_rate_positive_log10_mae,cell_gate_accuracy
+train,1440,96,none,0.20175701129357695,0.3089304450287382,0.9952201590730134,4,,,,,,
+val,360,24,none,0.6267424194758701,1.3065758169659687,0.8977578434661946,4,,,,,,
+test,360,24,none,0.7375801775439479,1.5616937392095804,0.837443405979029,4,,,,,,

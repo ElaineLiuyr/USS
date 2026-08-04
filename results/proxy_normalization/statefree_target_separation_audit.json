@@ -1,0 +1,253 @@
+{
+  "audit": "statefree_target_model_graph_separation_v1",
+  "audit_pass": true,
+  "checks": {
+    "clean_primary_graph": true,
+    "decomposition_consistent": true,
+    "diagnostic_pi_mutation_invariant": true,
+    "generation_provenance": true,
+    "runtime_boundary": true
+  },
+  "claim_boundary": "This audit removes labelled-state/response-factor target leakage; it does not establish independence of the shared upstream population simulator.",
+  "decomposition": {
+    "diagnostic_pi_columns_mutated": [
+      "pi_diagnostic_m0_quiescent",
+      "pi_diagnostic_m1_stable_expansion",
+      "pi_diagnostic_m2_inertial_collapse",
+      "pi_diagnostic_m3_hot_collapse",
+      "pi_diagnostic_m4_extreme_collapse"
+    ],
+    "diagnostic_state_rows": 129600,
+    "fraction_sum_errors": {
+      "Y_H2O2_fraction": 6.661338147750939e-16,
+      "Y_KI_fraction": 5.551115123125783e-16,
+      "Y_OH_fraction": 6.661338147750939e-16,
+      "Y_SL_fraction": 7.771561172376096e-16,
+      "population_fraction": 9.992007221626409e-16
+    },
+    "macro_reconstruction_errors": {
+      "Y_H2O2": {
+        "max_absolute_error": 9.900121087508262e-17,
+        "max_relative_error": 8.255860650549094e-13
+      },
+      "Y_KI": {
+        "max_absolute_error": 9.803898144700174e-17,
+        "max_relative_error": 6.061413713736903e-13
+      },
+      "Y_OH": {
+        "max_absolute_error": 7.310233147983514e-17,
+        "max_relative_error": 7.264759595046459e-13
+      },
+      "Y_SL": {
+        "max_absolute_error": 8.4500006818089e-17,
+        "max_relative_error": 7.085800521141201e-13
+      },
+      "active_population_integral": {
+        "max_absolute_error": 9.5367431640625e-07,
+        "max_relative_error": 4.892763334082584e-16
+      }
+    },
+    "max_fraction_sum_error": 9.992007221626409e-16,
+    "max_relative_macro_reconstruction_error": 8.255860650549094e-13,
+    "pass": true,
+    "pi_mutation_invariant": true,
+    "pi_mutation_max_absolute_target_difference": 0.0,
+    "radius_target_rows": 25920,
+    "relative_tolerance": 5e-12
+  },
+  "generation": {
+    "checks": {
+      "all_macro_state_probability_flags_false": true,
+      "macro_target_path_state_free": true,
+      "metadata_target_path_state_free": true,
+      "metadata_uses_state_probabilities_false": true,
+      "no_pi_columns_in_target_artifacts": true
+    },
+    "conditions": 144,
+    "diagnostic_state_table_is_separate": true,
+    "directory": "data/virtual_worlds/population_prior_v3_statefree",
+    "files_sha256": {
+      "data/virtual_worlds/population_prior_v3_statefree/generation_metadata.yaml": "e3dab79c7b40af404aeef1d9118d7a0c07dcaa95ae478b3821301eb793af0a6c",
+      "data/virtual_worlds/population_prior_v3_statefree/macro_observables.csv": "d8d129b19a6d31d1ae2a652137129f3c56261b9286ea489fd5eecfc113f88098",
+      "data/virtual_worlds/population_prior_v3_statefree/radius_observable_decomposition.csv": "2d061c7e50b832c2c574e042dc0b3ce8593ac4eb5c189e756891b2c6b4e44749",
+      "data/virtual_worlds/population_prior_v3_statefree/radius_state_decomposition.csv": "a367aacc4d87466432421f9be650a139272b1f4f527ed20cbc8dd6388a252c2c"
+    },
+    "macro_rows_using_state_probabilities": 0,
+    "pass": true,
+    "pi_columns_in_macro_or_radius_target_artifacts": [],
+    "target_paths": [
+      "state_free_dimensionless"
+    ],
+    "uses_state_probabilities_metadata": false,
+    "worlds": 2160
+  },
+  "prepared_primary": {
+    "active_generator_factor_labels": 0,
+    "array_shapes": {
+      "test": {
+        "X": [
+          360,
+          15
+        ],
+        "radius_cell_mass_bookkeeping": [
+          360,
+          12
+        ],
+        "radius_mass_bookkeeping": [
+          360,
+          1
+        ],
+        "y_obs_raw": [
+          360,
+          4
+        ]
+      },
+      "train": {
+        "X": [
+          1440,
+          15
+        ],
+        "radius_cell_mass_bookkeeping": [
+          1440,
+          12
+        ],
+        "radius_mass_bookkeeping": [
+          1440,
+          1
+        ],
+        "y_obs_raw": [
+          1440,
+          4
+        ]
+      },
+      "val": {
+        "X": [
+          360,
+          15
+        ],
+        "radius_cell_mass_bookkeeping": [
+          360,
+          12
+        ],
+        "radius_mass_bookkeeping": [
+          360,
+          1
+        ],
+        "y_obs_raw": [
+          360,
+          4
+        ]
+      }
+    },
+    "auxiliary_supervision": "none",
+    "checks": {
+      "all_factor_loss_weights_zero": true,
+      "auxiliary_supervision_none": true,
+      "descriptor_X_has_no_state_or_target_columns": true,
+      "diagnostic_state_mutation_does_not_change_X": true,
+      "dimensionless_integral_graph": true,
+      "factor_labels_absent": true,
+      "factor_target_mode_none": true,
+      "no_cell_response_factor_labels": true,
+      "no_mechanical_semantics_in_latent_names": true,
+      "observable_target_state_free": true,
+      "prepared_targets_match_frozen_macro_at_storage_precision": true,
+      "radius_only_axis_exact": true,
+      "radius_only_cells_exact": true,
+      "radius_state_source_not_read": true,
+      "state_source_not_read": true,
+      "worlds_form_one_complete_partition": true
+    },
+    "composition_factor_labels_present": false,
+    "conditions_by_split": {
+      "test": 24,
+      "train": 96,
+      "val": 24
+    },
+    "config": "configs/labp_v3_statefree_condition.yaml",
+    "config_radius_state_csv": null,
+    "config_state_csv": null,
+    "dataset_directory": "data/virtual_worlds/labp_v3_statefree_condition",
+    "factor_labels_present": false,
+    "factor_loss_weights": {
+      "cell_gate_loss_weight": 0.0,
+      "cell_rate_loss_weight": 0.0,
+      "population_loss_weight": 0.0,
+      "radius_state_loss_weight": 0.0,
+      "radius_state_reverse_kl_weight": 0.0
+    },
+    "factor_target_mode": "none",
+    "files_sha256": {
+      "configs/labp_v3_statefree_condition.yaml": "575535979feee1aa661f233496481a3ec4b126462363cd970d8ec8e7a1398743",
+      "data/virtual_worlds/labp_v3_statefree_condition/test.npz": "bc4eab559d194c0dc28fe24f8c4870e0646fcebd903600aa890e5b32a069642f",
+      "data/virtual_worlds/labp_v3_statefree_condition/train.npz": "4d2a3d8903a0190963398310f44e38558f2b6911a0e0052e319d277758a00af0",
+      "data/virtual_worlds/labp_v3_statefree_condition/transforms.json": "cb58b0fadcfd0d58f83cd81b542e1d9bc2bc9a7abc7f0dabdf9766cae05b22d2",
+      "data/virtual_worlds/labp_v3_statefree_condition/val.npz": "066f2d90b21ace4571a3fc8c1dabe6f0ba5d477fe3666317d0d0ac741c01cfd3"
+    },
+    "forbidden_input_features": [],
+    "forbidden_mechanical_semantic_labels": [],
+    "generator_factor_sources": null,
+    "input_features": [
+      "log10_frequency_Hz",
+      "pressure_MPa",
+      "log10_number_density_m3",
+      "eta_ac",
+      "attenuation_strength",
+      "spatial_focus",
+      "fragmentation_strength",
+      "Pa_eff_mean_over_pressure",
+      "Pa_eff_max_over_pressure",
+      "reactor_type=uniform",
+      "reactor_type=standing_wave",
+      "reactor_type=horn_near_field",
+      "nuclei_mode=small_nuclei",
+      "nuclei_mode=resonant",
+      "nuclei_mode=broad_tail"
+    ],
+    "latent_axis": [
+      "radius_mass"
+    ],
+    "max_X_difference_after_arbitrary_stored_state_mutation": 0.0,
+    "max_relative_error_for_storage_representable_macro_targets": 0.0,
+    "max_relative_prepared_vs_storage_quantized_macro_target_error": 0.0,
+    "pass": true,
+    "population_factor_label_present": false,
+    "positive_macro_values_underflowed_by_raw_target_storage": 0,
+    "prepared_target_relative_tolerance": 2e-07,
+    "radius_only_cells": 12,
+    "raw_target_storage_dtypes": {
+      "test": "float64",
+      "train": "float64",
+      "val": "float64"
+    },
+    "response_factor_labels_present": false,
+    "rows_by_split": {
+      "test": 360,
+      "train": 1440,
+      "val": 360
+    },
+    "source_radius_state_csv": null,
+    "source_state_csv": null,
+    "stored_state_arrays_role": "radius-mass bookkeeping slots only; not physical state labels, X inputs, or active losses",
+    "total_rows": 2160,
+    "unique_worlds": 2160
+  },
+  "runtime_boundary": {
+    "all_pi_columns_rejected": true,
+    "clean_round_trip_max_absolute_target_difference": 0.0,
+    "comparison": "exact_float64",
+    "each_pi_column_rejected": {
+      "pi_arbitrary": true,
+      "pi_legacy_s0": true,
+      "pi_mech_m4_extreme_collapse": true
+    },
+    "explicit_drop_then_mutate_max_absolute_target_difference": 0.0,
+    "pass": true,
+    "pi_columns_tested": [
+      "pi_legacy_s0",
+      "pi_mech_m4_extreme_collapse",
+      "pi_arbitrary"
+    ]
+  },
+  "scope": "state-free target boundary, generated provenance, radius decomposition, and clean-primary active inputs/supervision"
+}

@@ -1,0 +1,475 @@
+%% Full-length submission manuscript.
+%% Supplementary Information is provided as a separate TeX/PDF.
+\documentclass[preprint,12pt,nopreprintline]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage[hyphens]{url}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\captionsetup[figure]{name=Fig.,labelsep=period}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\sloppy
+
+\journal{Ultrasonics Sonochemistry}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{A latent active-bubble population framework for modeling non-equivalent sonochemical dosimetry signals}
+
+\author[inst1,inst2]{Yirong Liu\corref{cor1}}
+\ead{19601799@hebmu.edu.cn}
+\author[inst3]{Tenghui Deng}
+\author[inst2]{Dongyan Liu}
+\author[inst2]{Xiaonan Han}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={Postdoctoral Mobile Station of Biology, Hebei Medical University},
+            city={Shijiazhuang},
+            country={China}}
+\affiliation[inst2]{organization={School of Medical Imaging, Hebei Medical University},
+            city={Shijiazhuang},
+            country={China}}
+\affiliation[inst3]{organization={College of Mathematics Science, Inner Mongolia Normal University},
+            city={Hohhot},
+            country={China}}
+
+\begin{abstract}
+Optical and chemical dosimeters probe distinct physical and chemical consequences of acoustic cavitation, providing complementary views of sonochemical activity. Here, we represent these non-equivalent signals as signal-specific response-kernel projections of a shared latent active-bubble population (LABP) distributed over equilibrium radius and reactor position. A simulation-based framework combined Keller--Miksis single-bubble calculations with prescribed acoustic fields and bubble populations. Channel-wise nondimensionalization was applied before the single-bubble response scores were combined into separate kernels for sonoluminescence (SL), OH/terephthalate (OH/TA), H$_2$O$_2$-like and KI/I$_3^-$-like signals. Population integration and reactor-volume averaging then yielded four dimensionless response proxies for 2160 simulated cases. The four projections exhibited common trends but differed in their preferred frequencies, operating-condition rankings and dominant bubble sizes. Thus, the formulation retained both shared and signal-specific behavior without reducing the signals to a single cavitation-intensity measure. A compact 12-cell LABP model predicted the four proxies for held-out operating conditions and reduced mean test log$_{10}$ MAE by 11.6\% relative to a direct network with nearly the same number of parameters across five paired train--test divisions. Within this simulated system, the shared population captured common variation, while the signal-specific kernels preserved dosimeter non-equivalence, providing an interpretable basis for joint multi-dosimeter modeling of sonochemical reactors.
+\end{abstract}
+
+\begin{keyword}
+Acoustic cavitation \sep Sonochemical dosimetry \sep Active-bubble population \sep Response-kernel modeling
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Acoustic cavitation is the central physical driver of sonochemistry, linking bubble growth and collapse to transient gas heating, radical formation, light emission, interfacial reactions and transport into the surrounding liquid \cite{suslick1990sonochemistry,suslick1990origin,suslick1999chemicalConsequences,brenner2002singleBubbleSL,ashokkumar2011characterization}. At reactor scale, these processes are measured indirectly through signals such as sonoluminescence (SL), sonochemiluminescence (SCL), terephthalic-acid hydroxyl-radical dosimetry (OH/TA), accumulated H$_2$O$_2$ and KI/I$_3^-$ oxidation \cite{koda2003standardMethod,iida2005dosimetry,mason1994terephthalate,fang1996terephthalatePartI,mark1998terephthalatePartII,price1997medicalUltrasoundTA,ebrahiminia2013iodideTA,rajamma2021dosimetryComparison}. These signals are often compared as measures of cavitation activity or sonochemical performance, yet their relative strengths can change with frequency, pressure amplitude, dissolved gas, available nuclei, power density and reactor geometry \cite{rooze2013dissolvedGas,wood2017parametricReview}. An operating condition that enhances light emission therefore need not maximize radical escape, H$_2$O$_2$ accumulation or net iodide oxidation \cite{hua1997advancedOxidation,kanthale2008frequencyPower,beckett2001frequencyImpact,juretic2015batchFlowOH,wood2019disparities,zhu2025rscCorrelation}.
+
+This non-equivalence is mechanistically informative. SL is weighted toward hot, light-emitting collapses, whereas OH/TA records hydroxyl radicals that reach the liquid and form a fluorescent product. H$_2$O$_2$ accumulation reflects formation, transport and loss, while KI/I$_3^-$ records a net oxidative outcome. SCL adds further dependencies on radical transfer, luminol chemistry, optical collection and image analysis \cite{hatanaka2002singleBubbleSCL,tiong2017sclImaging}. Disagreement among these measurements therefore need not indicate poor calibration of one universal activity scale. It may instead show that different bubble sizes, reactor regions and response pathways contribute differently to each signal.
+
+Existing models capture important parts of this problem but rarely connect them in one observable-specific population formulation. Single-bubble calculations describe how initial radius, driving frequency and pressure affect bubble expansion, collapse speed, temperature and chemical output \cite{keller1980largeAmplitude,prosperetti1986compressibleBubble,brenner2002singleBubbleSL,storey2000waterVapor,didenko2002energyEfficiency,yasui2005singleBubbleSonochemistry}. Population and active-bubble-density models show that reactor-scale activity also depends on the number and distribution of active bubbles and on bubble--field coupling \cite{yasui2008activeRadius,merouani2013activeBubbleSize,merouani2015activeBubbles,dehane2022numberDensity,fattahi2024clusterActivity,commander1989bubblyLiquids,louisnard2012propagationPartI,louisnard2012propagationPartII}. Data-driven and dimensionless-group models can predict outputs from operating descriptors \cite{zhu2025catboostPi,zhu2025dimensionlessRegression}. Measured bubble-size distributions further show that SL-emitting bubbles can be larger on average than bubbles producing SCL, providing direct precedent for signal-specific weighting over a heterogeneous population \cite{brotchie2009bubbleSize}. A bridge is therefore needed between single-bubble response, population-level cavitation structure and the distinct signals recorded by different dosimeters.
+
+Here, we propose a physically interpretable representation in which non-equivalent sonochemical signals are jointly modeled as signal-specific response-kernel projections of a shared latent active-bubble population. The relevant reactor-scale object is not a single cavitation-activity scalar, but a population distributed over bubble radius and reactor position. A common population term represents the bubbles available to all dosimeters, while a separate response kernel specifies how each signal weights that population. ``Latent'' indicates that the population is not observed directly from the macroscopic responses, while ``active'' indicates that activation, survival and fragmentation are included in its description. SCL provides experimental motivation for signal-specific weighting but is not a modeled output in the present study.
+
+We evaluated this representation using a simulation-based latent active-bubble population (LABP) framework. Low-fidelity Keller--Miksis calculations supplied local bubble-response summaries. Each summary was placed on a unit-free scale before unlike quantities were combined into separate SL-, OH-, H$_2$O$_2$- and KI-like response kernels. Projecting these kernels over prescribed bubble populations and idealized reactor fields produced four reactor-volume-averaged dimensionless response proxies for 2160 simulated cases. These targets were defined independently of the compact model used to predict them. A compact 12-cell LABP model was then evaluated on complete operating conditions excluded from training and compared with a direct network having nearly the same number of parameters.
+
+This study makes three contributions. First, it formulates non-equivalent sonochemical signals as signal-specific response-kernel projections of a shared active-bubble population, avoiding reduction to one universal activity scale. Second, it provides a dimensionally consistent route from simulated single-bubble motion to reactor-volume-averaged response proxies and a radius-resolved decomposition of their contributing bubble sizes. Third, it evaluates the predictive value of retaining the population-projection structure on unseen operating conditions through comparison with a direct network of nearly the same size.
+
+\section{Methods}
+
+\subsection{LABP formulation}
+
+The LABP formulation expresses each modeled reactor-scale signal as a response-kernel projection of a shared active-bubble population (\figref{fig:workflow}). For signal $m$, the normalized projection is
+
+\begin{equation}
+\begin{aligned}
+Y_m(\xi,u)
+&=\frac{1}{n_*V_\Omega}
+\int_{\Omega}\int_{\mathcal R}n(x,R_0\mid\xi,u)\\
+&\quad{}\times
+\left[1-\frac{1}{2}r(x,R_0\mid\xi,u)\right]
+Q_m(x,R_0\mid\xi,u)\,dR_0\,dV,
+\end{aligned}
+\label{eq:labp-population}
+\end{equation}
+
+Here $x\in\Omega$ denotes reactor position, $R_0\in\mathcal R$ denotes equilibrium bubble radius, $dV$ is the physical volume element and $V_\Omega=\int_\Omega dV$. The operating descriptor $\xi$ specifies reactor-field type, driving frequency and nominal pressure. The vector $u$ specifies controlled variations in the initial radius distribution, bubble number density, acoustic coupling, attenuation, spatial focusing and fragmentation/survival strength. Together, $(\xi,u)$ determine the active-bubble number density per unit radius $n$ (m$^{-4}$), the signal-specific dimensionless kernel $Q_m$ and the predicted numerical unreliability probability $r\in[0,1]$. The fixed reference density is $n_*=10^{12}$ m$^{-3}$, and $1-0.5r$ is a bounded caution factor.
+
+Equation~\ref{eq:labp-population} integrates over radius and averages over reactor volume. Consequently, $Y_m$ is a dimensionless reactor-averaged response proxy, not a reactor-total amount. The population $n$ and caution factor are shared across the SL-, OH-, H$_2$O$_2$- and KI-like projections, whereas $Q_m$ differs among signals. This separation between a common population and observable-specific weighting is the central LABP modeling assumption. The formulation was implemented at two computational levels. To generate the targets, $100\,000$ single-bubble simulations supplied local trajectories, and a response surrogate reproduced their outputs efficiently across prescribed reactor fields and radius distributions. Normalized integration then produced four response proxies for 2160 simulated reactor cases. To predict these targets, the compact LABP model approximated Eq.~\ref{eq:labp-population} with 12 radius cells. A direct network predicted the same four targets without an explicit population sum and served as a size-matched comparison. The following sections describe the single-bubble responses, simulated reactor populations, response kernels and numerical integration before introducing the two predictive models and their evaluation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{Fig1_cropped.png}
+\caption{LABP framework for non-equivalent sonochemical signals. Reactor and bubble-population inputs define a shared latent active-bubble population. Signal-specific response kernels project this population onto four reactor-volume-averaged dimensionless response proxies through radius integration and volume averaging.}
+\label{fig:workflow}
+\end{figure}
+\FloatBarrier
+
+\subsection{Single-bubble dynamics}
+
+For a prescribed equilibrium radius $R_0$, driving frequency $f$ and local pressure amplitude $P_a$, a Keller--Miksis-type model \cite{keller1980largeAmplitude,brenner2002singleBubbleSL,yasui2005singleBubbleSonochemistry,kerboua2021frequencyScaling} simulated bubble motion. For radius $R$, wall velocity $\dot R$, liquid density $\rho$ and sound speed $c$,
+
+\begin{equation}
+\left(1-\frac{\dot R}{c}\right)R\ddot R+
+\frac{3}{2}\left(1-\frac{\dot R}{3c}\right)\dot R^2=
+\frac{1}{\rho}\left(1+\frac{\dot R}{c}\right)F+
+\frac{R}{\rho c}\frac{dF}{dt},
+\end{equation}
+
+\begin{equation}
+F=p_B-p_\infty(t)-\frac{2\sigma}{R}-\frac{4\mu\dot R}{R},
+\qquad p_\infty(t)=p_0-P_a\sin(2\pi ft),
+\end{equation}
+
+with simplified pressure and temperature relations
+
+\begin{equation}
+p_B=p_v+\left(p_0+\frac{2\sigma}{R_0}-p_v\right)
+\left(\frac{R_0}{R}\right)^{3\gamma},
+\qquad
+T_g=T_0\left(\frac{R_0}{R}\right)^{3(\gamma-1)}.
+\end{equation}
+
+This simplified air--vapor model supplied the gas temperature $T_g$ used in the later response calculations. Four acoustic cycles were simulated, and the final three formed the analysis period $T_w=3/f$. Solving the bubble equation at every position and radius in all 2160 reactor cases would be computationally expensive. We therefore trained a fast model, termed the response surrogate, to reproduce the single-bubble calculations. It was then evaluated at 24 positions and 48 bubble radii in each case. On single-bubble cases excluded from training, this approximation gave a mean log-scale $R^2$ of 0.919; values for individual outputs ranged from 0.888 for SL to 0.919 for the bubble H$_2$O$_2$ score. Errors were largest for responses close to zero. These errors propagate into the virtual targets.
+
+Seven scores were calculated over time from each simulated bubble. They summarize activity at the bubble surface, light-emitting volume, recombination-like activity, hot-collapse loss and collapse work, and are used to construct the four response kernels. This separation is motivated by experimental and mechanistic evidence that photons, radicals and longer-lived oxidants are formed and transferred through different pathways \cite{didenko2002energyEfficiency,yasui2005singleBubbleSonochemistry,yasui2021mbslTheory}. Because these calculations use area, volume or wall motion, they have different physical units: the OH, bubble-phase H$_2$O$_2$ and interface scores have dimension $L^2T$; the recombination score has $L^4T$; the SL and hot-loss scores have $L^3T$; and the collapse-work score has $L$. Score definitions, response surrogate details, solver settings and output-specific accuracy results are provided in Supplementary Section S1 and Supplementary Table S4. The reactor-scale distributions of $R_0$ and $P_a$ used to sample these local responses are described next.
+
+\subsection{Reactor fields and bubble populations}
+
+Three simplified acoustic fields were used: a uniform field, a one-dimensional standing wave and an axisymmetric horn field. They provide different pressure patterns and regions of active bubble motion. At calculation point $x_i$, the pressure amplitude before bubble shielding is
+
+\begin{equation}
+P_a^0(x_i;\xi,u)=\eta_uP_{\mathrm{drive}}h_r(x_i),
+\qquad \max_i h_r(x_i)=1,
+\label{eq:unattenuated-field}
+\end{equation}
+
+where $\eta_u$, ranging from 0.20 to 0.90, represents how strongly the applied pressure couples into the liquid. The horn field decays over fixed axial and radial distances of 18 and 10 mm, and the standing wave includes a nonzero background pressure. Each field was evaluated at 24 weighted spatial points. Bubble shielding reduces the local pressure according to
+
+\begin{equation}
+P_a^{\mathrm{eff}}(x_i)=P_a^0(x_i)\exp[-\lambda_uC_u(x_i)],
+\label{eq:shielding}
+\end{equation}
+
+where $\lambda_u\in[0,1.5]$ controls the shielding strength and $C_u\in[0,1]$ represents the bubble density accumulated along the acoustic path.
+
+Bubble radii were drawn from mixtures of lognormal distributions. Their centers were set relative to the Minnaert resonance radius,
+
+\begin{equation}
+\begin{aligned}
+R_{\mathrm{res}}(f)&=\frac{1}{2\pi f}
+\left(\frac{3\gamma p_0}{\rho}\right)^{1/2},\\
+p_R(R_0\mid f,u)&=\sum_k a_{k,u}\,
+\operatorname{LogNormal}
+\!\left[R_0;\ln(b_{k,u}R_{\mathrm{res}}),\sigma_{k,u}\right].
+\end{aligned}
+\label{eq:radius-prior}
+\end{equation}
+
+An input setting selects a small-nuclei, resonance-centered or broad-tail size distribution. This allows the simulated bubble population to vary between reactor cases.
+
+\subsection{Detailed and compact implementations}
+
+The shared-population projection was evaluated through a detailed calculation and approximated by a compact neural implementation:
+
+\begin{equation}
+\begin{aligned}
+(R_0,P_a^{\mathrm{eff}},f,m)&\longrightarrow
+\{\Phi_j\}\longrightarrow\{\Psi_j,Z_j\}\longrightarrow\mathbf Y,\\
+(\xi,u)&\longrightarrow(p,\mathbf g,\mathbf q)\longrightarrow\hat{\mathbf Y}.
+\end{aligned}
+\label{eq:separated-graphs}
+\end{equation}
+
+The first path calculates bubble responses on a detailed grid of bubble sizes and reactor positions and applies the normalized projection in Eq.~\ref{eq:labp-population} to obtain the dimensionless target vector $\mathbf Y$. The second path uses the 12-cell neural model to predict the same four targets, $\hat{\mathbf Y}$, directly from the reactor inputs $(\xi,u)$. It retains the same factorization into shared population weights and signal-specific responses, but learns these components from the four reactor-volume-averaged targets. The direct network introduced below omits this factorization and provides an architectural comparison.
+
+\subsection{Dimensionless response kernels}
+
+Before different bubble-motion scores were combined, each was divided by a reference quantity with the same physical units (\tabref{tab:dimensions}). This produced unit-free values while preserving the relative variation within each score.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Physical units of the bubble-motion scores and the reference quantities used to remove those units. $R_*=1~\mu$m, $A_*=4\pi R_*^2$, $V_*=4\pi R_*^3/3$, $U_*=1$ m s$^{-1}$ and $T_w=3/f$.}
+\label{tab:dimensions}
+\begin{tabularx}{\textwidth}{@{}L{0.31\textwidth}L{0.18\textwidth}X@{}}
+\toprule
+bubble-motion score & physical dimension & reference quantity \\
+\midrule
+$\Phi_{\mathrm{OH}}$, $\Phi_{\mathrm{H,b}}$, $\Phi_{\mathrm{int}}$ & $L^2T$ & $A_*T_w$ \\
+$\Phi_{\mathrm{H,r}}$ & $L^4T$ & $A_*^2T_w$ \\
+$\Phi_{\mathrm{SL}}$, $\Phi_{\mathrm{loss}}$ & $L^3T$ & $V_*T_w$ \\
+$\Phi_{\mathrm{cw}}$ & $L$ & $U_*T_w$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Let $R_*=1\,\mu\mathrm m$, $A_*=4\pi R_*^2$, $V_*=4\pi R_*^3/3$ and $U_*=1\,\mathrm{m\,s^{-1}}$. The resulting unit-free scores are
+
+\begin{equation}
+\begin{aligned}
+\Psi_{\mathrm{OH}}&=\frac{\Phi_{\mathrm{OH}}}{A_*T_w}, &
+\Psi_{\mathrm{H,b}}&=\frac{\Phi_{\mathrm{H,b}}}{A_*T_w}, &
+\Psi_{\mathrm{H,r}}&=\frac{\Phi_{\mathrm{H,r}}}{A_*^2T_w},\\
+\Psi_{\mathrm{SL}}&=\frac{\Phi_{\mathrm{SL}}}{V_*T_w}, &
+\Psi_{\mathrm{int}}&=\frac{\Phi_{\mathrm{int}}}{A_*T_w}, &
+\Psi_{\mathrm{loss}}&=\frac{\Phi_{\mathrm{loss}}}{V_*T_w},\\
+\Psi_{\mathrm{cw}}&=\frac{\Phi_{\mathrm{cw}}}{U_*T_w}.&&
+\end{aligned}
+\label{eq:psi-normalization}
+\end{equation}
+
+To place the channels on comparable numerical ranges, $q_{95,j}$ was set to the 95th percentile of the positive $\Psi_j$ values in the 100000-trajectory reference dataset. These scales were fixed before the reactor cases were generated or divided into training and test sets. The scaled scores are
+
+\begin{equation}
+Z_j=\ln\left(1+\frac{\Psi_j}{q_{95,j}}\right).
+\label{eq:z-transform}
+\end{equation}
+
+The logarithm therefore acts on a unit-free ratio. The H$_2$O$_2$- and KI-like kernels combine the relevant scaled scores while retaining separate terms for bubble-phase production, recombination-like activity and hot-collapse loss:
+
+\begin{equation}
+H=\left[Z_{\mathrm{H,b}}+Z_{\mathrm{H,r}}-0.25Z_{\mathrm{loss}}\right]_+,
+\qquad
+K=\left[Z_{\mathrm{OH}}+Z_{\mathrm{H,b}}+Z_{\mathrm{H,r}}-0.35Z_{\mathrm{loss}}\right]_+,
+\label{eq:local-hk}
+\end{equation}
+
+where $[a]_+=\max(a,0)$. The coefficients 0.25 and 0.35 set the contribution of the loss term in the simulated H$_2$O$_2$ and KI signals. The four response kernels used to project the shared population are therefore $Z_{\mathrm{SL}}$, $Z_{\mathrm{OH}}$, $H$ and $K$. For every underlying score, the scaling maps its positive 95th percentile to $\ln2$. This supplies a common numerical reference without making the four kernels equivalent.
+
+\subsection{LABP population projection}
+
+Using the acoustic fields and bubble-size distributions above, the number of active bubbles at each position and radius was
+
+\begin{equation}
+n_u(x,R_0\mid\xi,u)=N_u\,\omega_x(x\mid u)\,p_R(R_0\mid f,u)\,
+S(R_0,P_a^{\mathrm{eff}}(x),f,u),
+\end{equation}
+
+where $S$ accounts for bubble activation, survival and fragmentation. For calculation cell $i$, let
+$w_i=\Delta V_i/V_\Omega$ be its dimensionless spatial-volume weight, with
+$\sum_iw_i=1$ over the 24 spatial cells, let $\Delta R_i$ be its radius interval and let $r_i\in[0,1]$ be its numerical unreliability probability. Its unit-free population weight is
+
+\begin{equation}
+\bar W_i=\frac{n_i\Delta R_iw_i(1-0.5r_i)}{n_*},
+\qquad n_*=10^{12}\,\mathrm{m^{-3}}.
+\label{eq:population-weight}
+\end{equation}
+
+Because $n_i\Delta R_i$ and $n_*$ have the same units, while $w_i$ and the reliability factor are dimensionless, $\bar W_i$ is unit-free. Thus Eq.~\ref{eq:population-weight} is the discrete counterpart of the volume normalization in Eq.~\ref{eq:labp-population}. The same population weight is used for all four response proxies, but each proxy has its own response kernel:
+
+\begin{equation}
+\begin{aligned}
+Y_{\mathrm{SL}}&=\sum_i\bar W_iZ_{\mathrm{SL},i}, &
+Y_{\mathrm{OH}}&=\sum_i\bar W_iZ_{\mathrm{OH},i},\\
+Y_{\mathrm{H_2O_2}}&=\sum_i\bar W_iH_i, &
+Y_{\mathrm{KI}}&=\sum_i\bar W_iK_i.
+\end{aligned}
+\label{eq:state-free-targets}
+\end{equation}
+
+Equation~\ref{eq:state-free-targets} calculates four projections of the same population by integrating over the same 48 bubble radii and volume-averaging over the same 24 positions. The shared weights $\bar W_i$ describe the reactor-averaged active-bubble population relative to $n_*$, while $Z_{\mathrm{SL}}$, $Z_{\mathrm{OH}}$, $H$ and $K$ supply the signal-specific weighting. No factor of $V_\Omega$ is applied to these targets; reactor volume is used separately only in the energy-feasibility calculation described in Supplementary Section S3. The dataset contained 144 reactor--frequency--pressure conditions. For each condition, 15 variations in bubble-population and acoustic parameters gave 2160 cases in total.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Computational design used to evaluate the shared-population projection formulation.}
+\label{tab:design}
+\begin{tabularx}{\textwidth}{@{}L{0.35\textwidth}X@{}}
+\toprule
+component & specification \\
+\midrule
+field families & uniform, one-dimensional standing wave, horn near field \\
+frequencies & 20, 40, 80, 150, 300, 500, 1000 and 2000 kHz \\
+nominal pressures & 0.12, 0.20, 0.35, 0.50, 0.65 and 0.80 MPa \\
+bubble-size distributions & small-nuclei, resonance-centered and broad-tail families \\
+detailed calculation grid & 24 spatial points $\times$ 48 radii from 0.1 to 30 $\mu$m \\
+operating conditions and cases & 144 conditions; 15 parameter variations each; 2160 total \\
+compact LABP implementation & 12 fixed log-spaced radius cells \\
+train/validation/test split & 96/24/24 complete operating conditions \\
+quantities predicted & four reactor-volume-averaged dimensionless response proxies \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The labels SL, OH, H$_2$O$_2$ and KI identify the four reactor-volume-averaged dimensionless response proxies and are used below as shorthand for them. The $[\,]_+$ operation in Eq.~\ref{eq:local-hk} sets a chemical-like proxy to zero when the loss term is larger than the positive terms.
+
+\subsection{Predictive models and evaluation}
+
+The compact LABP model approximates the shared-population projection with 12 fixed, logarithmically spaced radius cells. The inputs comprise reactor type, frequency, pressure, bubble-population settings and summary measures of the effective pressure field. Three shared network layers, containing 256, 256 and 128 units, process these inputs. For each radius cell $b$, the model then returns the dimensionless population-ratio scale $p$, the fraction $g_b$ assigned to that cell and a separate response $q_{b,m}$ for each proxy:
+
+\begin{equation}
+p=\log_{10}\nu,\qquad
+g_b=\operatorname{softmax}_b(\ell_b),\qquad
+q_{b,m}=\log_{10}\rho_{b,m}.
+\end{equation}
+
+Each predicted signal was obtained from
+
+\begin{equation}
+\hat Y_m=10^p\sum_b g_b10^{q_{b,m}}.
+\label{eq:primary-integral}
+\end{equation}
+
+The 12 cells are integration coordinates rather than identified physical subpopulations; no radius-distribution or state-recovery score is reported. For model training, each signal used the following zero-handling transform and standardized form:
+
+\begin{equation*}
+\ell_m(y)=\log_{10}\!\left[\max(y,\epsilon_m)\right],
+\qquad
+\widetilde\ell_m(y)=\frac{\ell_m(y)-\mu_m}{\sigma_m},
+\end{equation*}
+
+where
+\(\epsilon_m=\max[0.1\min(Y_m\mid Y_m>0),10^{-100}]\)
+and the positive minimum was evaluated on the training partition. Thus, $\epsilon_m$ is a lower floor, not an additive pseudocount. The mean $\mu_m$ and population standard deviation $\sigma_m$ were also evaluated on the training partition. The model minimized
+
+\begin{equation}
+\mathcal L=\frac{1}{4}\sum_m
+\left\{\widetilde\ell_m(\hat Y_m)-
+\widetilde\ell_m(Y_m)\right\}^2,
+\label{eq:observable-loss}
+\end{equation}
+
+which allows exact-zero responses to be included without changing positive values above the floor. Model accuracy was evaluated in the unstandardized transformed coordinate: $\ell_m(\hat Y_m)$ for the compact LABP model was compared with $\ell_m(Y_m)$. The network weights were adjusted to reduce this error, and training stopped when the error on the validation conditions no longer improved. All input scaling and zero-handling values were estimated from the training data only. The optimization method and complete network settings are listed in Supplementary Section S6.
+
+The direct network received the same inputs and predicted the four standardized transformed responses directly, without the population sum in Eq.~\ref{eq:primary-integral}. It contained nearly the same number of parameters as the compact LABP model. The 144 complete operating conditions were divided into 96 for training, 24 for model selection and 24 for testing; all 15 parameter variations of a condition remained in the same group. This division was repeated five times. Results are reported as the mean and standard deviation across these five paired tests. The 95\% intervals for model differences were obtained by resampling the five paired results 20000 times.
+
+\section{Results}
+
+\subsection{Shared trends and signal non-equivalence}
+
+\begin{figure}[t]
+\centering
+\captionsetup{skip=12pt}
+\includegraphics[width=\textwidth]{Fig3_statefree_target_landscape}
+\caption{Signal-specific projections of the shared simulated active-bubble population. Cells show medians over 15 population and acoustic realizations for each reactor--frequency--pressure condition. Gray indicates zero. Each signal uses an independent 5th--95th percentile color scale; colors are comparable within, but not across, columns.}
+\label{fig:target-landscape}
+\end{figure}
+
+All four projections used the same pressure fields and bubble populations, and their rank correlations (Spearman's $\rho$) ranged from 0.933 to 0.996. This common variation is consistent with the population term shared by construction. Despite these strong correlations, the separate response kernels produced different preferred operating conditions (\figref{fig:target-landscape}). After pooling reactor types and pressures, the median SL signal was highest at 40 kHz, whereas the median OH-, H$_2$O$_2$- and KI-like signals were highest at 150 kHz. Across the 18 reactor--pressure combinations, the optimal SL frequency was 40 kHz in 9 groups, 80 kHz in 5 and 150 kHz in 4. By contrast, OH was highest at 150 kHz in 13 groups.
+
+The highest-ranked conditions also differed between signals. Of the 15 conditions with the largest SL values, only 5 were also in the OH top 15 and only 4 were in either chemical-like top 15. For many pairs of operating conditions, changing from one dosimeter to another reversed which condition ranked higher: this occurred for 6.7\% of SL--OH comparisons and approximately 9\% of comparisons between SL and either net chemical-like signal. Thus, separate kernels transformed one shared population into related but non-identical signal projections. H$_2$O$_2$ and KI were most similar because their kernels share several terms in Eq.~\ref{eq:local-hk}. Across reactor types, the horn field gave the lowest median SL and OH signals because a smaller part of this simulated field reached high pressure. The standing-wave and uniform fields gave similar median chemical responses but different ranges, showing that the spatial pressure pattern affects the population projections.
+
+\subsection{Dimensionless response scores}
+
+The seven single-bubble response scores are derived from surface, volume and wall-motion integrals and consequently have different native dimensions. They cannot be combined directly across channels. Each score was divided by a reference quantity with matching units before scores were combined. This transformation ensures that only dimensionless quantities enter the cross-channel combinations in Eq.~\ref{eq:local-hk}. For example, the bubble-peroxide term with units $L^2T$ and the recombination term with units $L^4T$ are combined only after their respective units have been removed.
+
+The normalization mapped the positive 95th percentile of every score to the common value $\ln2$ (\figref{fig:proxy-audit}a). This reference point placed the seven channels on a comparable numerical scale without allowing their original units to determine their relative magnitudes. It did not make the normalized scores statistically identical: their distributions retained different shapes and upper ranges, with maximum values ranging from 1.67 for collapse work to 11.76 for the recombination-like score, and their rank-correlation structure remained nonuniform (\figref{fig:proxy-audit}b). The normalization therefore permits dimensionally consistent kernel construction while preserving the component-level differences required for signal-specific weighting.
+
+\begin{figure}[t]
+\centering
+\captionsetup{skip=12pt}
+\includegraphics[width=\textwidth]{Fig2_dimensionless_proxy_audit}
+\caption{Dimensionless LABP response scores. (a) Positive-score distributions for 99,830 retained trajectories; the 95th percentile of each score maps to $\ln2$. (b) Rank correlations among the scaled scores.}
+\label{fig:proxy-audit}
+\end{figure}
+
+\subsection{Bubble-size contributions}
+
+Using the detailed LABP calculation rather than the internal variables of the compact neural model, we grouped the population projection into 12 logarithmically spaced radius intervals to determine which bubble sizes contributed to each proxy (\figref{fig:radius-contributions}). Adding the 12 contributions reproduced the four dimensionless targets to numerical precision.
+
+Within the assumed bubble-size distributions, the signal projections were more strongly influenced by large bubbles than bubble number alone would suggest (\figref{fig:radius-contributions}a,b). The bubble size contributing most to the signals decreased with increasing frequency, consistent with the resonance-centered size distributions (\figref{fig:radius-contributions}c). The radius below which half of the population contribution accumulated decreased from 23.65 $\mu$m at 20 kHz to 1.37 $\mu$m at 2 MHz; for the signal contributions, the corresponding values were 23.65 and 2.20 $\mu$m. At 80 kHz, half of the SL contribution accumulated below 14.71 $\mu$m, compared with 23.65 $\mu$m for OH and the net chemical-like signals. Each response kernel therefore emphasizes a different part of the same bubble-size distribution.
+
+\begin{figure}[t]
+\centering
+\captionsetup{skip=10pt}
+\includegraphics[width=0.90\textwidth]{Fig6_statefree_radius_contributions}
+\caption{Bubble-size decomposition of the four population projections. (a) Mean population and response fractions across 12 radius intervals. (b) Radius enclosing 50\% of each contribution. (c) Contribution-weighted mean radius by frequency. Response curves in (a) include positive-target cases.}
+\label{fig:radius-contributions}
+\end{figure}
+\subsection{Prediction on unseen conditions}
+
+The compact LABP model predicted all four signals for operating conditions excluded from training (\figref{fig:prediction-agreement}). Each of the five train--test divisions contained 360 test cases. On the logarithmic axes, exact-zero H$_2$O$_2$- and KI-like targets were mapped to the target-specific floor $\epsilon_m$ fitted on the corresponding training partition. The mean absolute errors (MAEs) were $1.388\pm0.259$ for SL, $0.680\pm0.146$ for OH, $0.769\pm0.086$ for H$_2$O$_2$ and $0.735\pm0.155$ for KI on the $\log_{10}$ scale (\tabref{tab:performance}). The corresponding mean $R^2$ values were $0.816\pm0.058$, $0.876\pm0.036$, $0.770\pm0.079$ and $0.783\pm0.079$. SL had the largest MAE and the greatest variation between splits because rare, very weak signals produced large errors on the logarithmic scale.
+
+Prediction error varied more with frequency than with the assumed bubble-size distribution. Averaged over the four signals, the absolute error was 2.55 log$_{10}$ units at 20 kHz, 1.57 at 40 kHz and 0.31 at 500 kHz. In contrast, averages for the three bubble-size distributions ranged only from 0.86 to 0.93. The median error per case was 0.40, much lower than the mean of 0.89, confirming that a small number of very weak-signal cases produced most of the total error.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\caption{Performance on held-out operating conditions across five paired divisions (mean $\pm$ SD), evaluated as $\ell_m(y)=\log_{10}[\max(y,\epsilon_m)]$; $\epsilon_m$ was fitted to each training partition.}
+\label{tab:performance}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{compact LABP model} & \multicolumn{2}{c}{direct network} \\
+target & MAE & $R^2$ & MAE & $R^2$ \\
+\midrule
+SL & $1.388\pm0.259$ & $0.816\pm0.058$ & $1.539\pm0.199$ & $0.743\pm0.100$ \\
+OH & $0.680\pm0.146$ & $0.876\pm0.036$ & $0.751\pm0.133$ & $0.839\pm0.035$ \\
+H$_2$O$_2$ & $0.769\pm0.086$ & $0.770\pm0.079$ & $0.885\pm0.054$ & $0.770\pm0.056$ \\
+KI & $0.735\pm0.155$ & $0.783\pm0.079$ & $0.865\pm0.134$ & $0.776\pm0.053$ \\
+\midrule
+four-signal mean & $0.893\pm0.135$ & $0.811\pm0.048$ & $1.010\pm0.116$ & $0.782\pm0.040$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\captionsetup{skip=12pt}
+\includegraphics[width=\textwidth]{Fig4_statefree_prediction_agreement}
+\caption{Predicted versus simulated responses across five condition-grouped test sets of 360 cases. The diagonal denotes perfect agreement. Exact-zero H$_2$O$_2$ and KI targets are shown at $\log_{10}\epsilon_m$, using the target-specific floor estimated from the corresponding training partition.}
+\label{fig:prediction-agreement}
+\end{figure}
+\FloatBarrier
+
+\subsection{Architectural comparison}
+
+Across the five paired tests, the compact LABP model achieved a four-signal mean MAE of $0.893\pm0.135$ and mean $R^2$ of $0.811\pm0.048$ on the log scale. The direct network gave $1.010\pm0.116$ and $0.782\pm0.040$, respectively. The compact LABP model had lower MAE in all five tests (\figref{fig:architectural-control}a). Relative to the direct network, it reduced the four-signal mean log$_{10}$ MAE by 11.6\%, with target-specific reductions of 9.8\% for SL, 9.5\% for OH, 13.1\% for H$_2$O$_2$ and 15.0\% for KI. The paired absolute reduction was 0.117 log$_{10}$ units, with a 95\% interval of 0.071--0.173, and the mean $R^2$ increased by 0.029. The two models contained 111933 and 111898 parameters, a difference of only 0.031\%. Thus, when trained on the same data and given nearly the same number of parameters, the model retaining the LABP projection structure predicted the four signals more accurately. Within this simulated dataset, the shared-population sum acted as a useful constraint for learning common and signal-specific behavior.
+
+\begin{figure}[!htbp]
+\centering
+\captionsetup{skip=12pt}
+\includegraphics[width=\textwidth]{Fig5_statefree_architectural_control}
+\caption{Architectural comparison between the compact LABP model, which retains the population sum, and a size-matched direct network over five paired train--test divisions. (a) Four-signal mean test MAE. (b) Mean log-scale $R^2$. (c) Signal-specific MAE difference (direct network minus LABP); positive values indicate lower LABP error.}
+\label{fig:architectural-control}
+\end{figure}
+\FloatBarrier
+
+\section{Discussion}
+
+\subsection{Shared-population representation}
+
+The central outcome of this simulation study is a demonstration of modeling feasibility: several non-equivalent sonochemical responses can be organized as different projections of one shared active-bubble population without treating them as measurements of one universal cavitation intensity. Equation~\ref{eq:labp-population} factorizes each response into a common population term and a signal-specific kernel. Within the simulated system, the population term carries variation shared across signals, while the kernels retain different frequency optima, condition rankings and contributing bubble sizes. This organization is physically plausible because SL, OH/TA, accumulated peroxide and iodide oxidation record different stages of bubble activity and subsequent chemistry \cite{kanthale2008frequencyPower,juretic2015batchFlowOH,wood2019disparities,zhu2025rscCorrelation}.
+
+The correlations above 0.93 arise under a population shared by construction and therefore should not be interpreted as independent evidence that a unique latent population has been identified. Instead, their coexistence with different optima and ranking reversals shows that the proposed representation can express common variation and non-equivalence at the same time. Experimental comparisons make this a testable physical hypothesis: some chemical dosimeters correlate strongly, yet TA, iodide, SL and SCL can differ in absolute radical yield, spatial distribution or operating-condition response \cite{ebrahiminia2013iodideTA,rajamma2021dosimetryComparison,wood2019disparities,zhu2025rscCorrelation}. The especially similar H$_2$O$_2$- and KI-like projections illustrate how mechanistic overlap can be encoded by response kernels that share several terms in Eq.~\ref{eq:local-hk}.
+
+Scaling each bubble-motion score by a reference quantity with the same units makes these projections dimensionally consistent. Different physical quantities are combined only after conversion to unit-free values, and every logarithm acts on a unit-free ratio. The kernels can later incorporate more detailed reaction kinetics, transfer across the bubble surface, scavenging, transport, vapor effects, plasma formation and light transport \cite{didenko1999hotSpot,flannigan2005plasma,nikitenko2017plasmaParadigm,kalmar2022chemicalMechanisms,yasui2021numericalSimulations} without changing the shared-population projection in Eq.~\ref{eq:labp-population}.
+
+\subsection{Projection structure as a predictive constraint}
+
+The compact neural implementation preserves the normalized projection structure: it estimates a dimensionless active-population ratio, distributes it among 12 radius cells and assigns a separate dosimeter response to each cell. Its lower MAE than the direct network in all five tests shows that this factorization is a useful predictive constraint within the simulated dataset. The improvement for every proxy indicates that the constraint benefits both optical and chemical-like responses.
+
+Both networks used the same training and test cases, inputs and response scaling and had nearly the same number of parameters. Their performance difference therefore mainly reflects the explicit population-sum design. The mean MAE reduction of 0.117 log$_{10}$ units measures the benefit of this inductive bias in the present dataset; it is not an external validation of the physical population. The same architectural comparison can be used to test other numbers of radius cells or alternative projection parameterizations. The detailed simulation and compact predictor consequently play different roles: single-bubble dynamics, prescribed populations and response kernels define the simulated projections, whereas the neural implementation learns how their integrated values vary with operating conditions. Bubble physics, population assumptions, observable definitions and numerical resolution can therefore be developed as separate but connected components.
+
+\subsection{Bubble-size interpretation}
+
+The detailed bubble-size analysis decomposes each projection into the product of the shared population weight and its signal-specific kernel. The dominant sizes shift with frequency because the prescribed population is centered around acoustic resonance. The downward shift in active bubble size with increasing frequency is consistent with experimental and theoretical studies \cite{brotchie2009bubbleSize,yasui2008activeRadius,merouani2013activeBubbleSize,kerboua2021frequencyScaling}, although the exact contributing radii reported here remain specific to the assumed population. Differences among the dominant sizes for SL-, OH- and net chemical-like signals arise because their kernels weight the same bubble population differently.
+
+The detailed formulation shows how each radius range contributes, while the compact 12-cell LABP model carries the same population organization into an efficient predictor. The kernels describe differences among signals, and the shared population supplies their common reference. Together, these components allow optical emission, radical transfer and accumulated-product pathways to be compared over the same range of bubble sizes.
+
+\subsection{Experimental implications}
+
+Experimental application of the shared-population framework would combine simultaneous measurements from several dosimeters. Concordant trends among the signals can indicate operating changes that act mainly through the common bubble population, whereas shifts in rankings or optimal conditions can reveal differences in the signal-specific response kernels. Differences among dosimeters can thus provide mechanistic information about response pathways rather than being treated only as measurement inconsistency \cite{rajamma2021dosimetryComparison,wood2019disparities,zhu2025rscCorrelation}.
+
+For reactor-specific implementation, the shared-population model can be evaluated on held-out operating conditions alongside a single-activity model and models that treat each signal independently. Such a comparison examines whether the shared model captures common variation while its separate kernels reproduce signal-specific rankings and dominant bubble sizes. The relative transfer performance of fully separate models can further delineate the operating range over which the proposed factorization remains informative.
+
+Simultaneous SL, OH/TA, H$_2$O$_2$ and KI measurements provide observations for estimating the response kernels. Pressure-field measurements, calorimetric power, dissolved-gas history, nuclei information, temperature and geometry offer independent constraints on the active-bubble population \cite{koda2003standardMethod,ashokkumar2011characterization,wood2017parametricReview,wong2023convergingOH}. Detector response, light-collection geometry, reagent conditions and residence time provide complementary constraints on the observable-specific kernels \cite{juretic2015batchFlowOH,tiong2017sclImaging}. More detailed descriptions of heat transfer, mass transfer, reaction chemistry and acoustic attenuation can be incorporated while preserving the separation between the shared population and signal-specific weighting.
+
+\subsection{Limitations and future work}
+
+The current implementation uses a reduced single-bubble description, prescribed acoustic fields and phenomenological dimensionless kernels to examine the population--projection hypothesis in a controlled setting. Quantitative correspondence with chemical yields or reactor-total experimental signals would additionally benefit from reactor-specific calibration. Because integrated responses can admit more than one latent factorization, the learned variables are best viewed as an interpretable computational decomposition. Independent population measurements and additional physical constraints could connect this decomposition more directly to experimentally resolved size distributions.
+
+Building on this foundation, future studies can fit and evaluate the shared-population projection using data from physical reactors. Hydrophone measurements or validated acoustic simulations, calorimetric power and nuclei characterization can constrain the population, while simultaneous optical and chemical dosimetry can constrain the response kernels. Incorporating more detailed heat and mass transfer, reaction kinetics and product transport would further strengthen their physical basis \cite{yasui2005singleBubbleSonochemistry,kalmar2022chemicalMechanisms,yasui2021numericalSimulations}. Evaluation across reactor geometries, frequencies and operating ranges can then assess the transferability of the shared-population representation relative to single-scalar and signal-independent alternatives.
+
+\section{Conclusion}
+
+This study formulated non-equivalent sonochemical signals as signal-specific response-kernel projections of a shared latent active-bubble population. In 2160 simulated cases, this representation produced strongly correlated SL-, OH-, H$_2$O$_2$- and KI-like proxies while retaining different frequency optima, operating-condition rankings and dominant bubble sizes. The population term supplied their common structure, and the separate kernels supplied their non-equivalence. A compact 12-cell LABP model preserved this factorization and reduced mean test log$_{10}$ MAE from 1.010 to 0.893 relative to a direct network with nearly the same number of parameters. These results establish the internal consistency, interpretability and predictive value of the LABP representation within the simulated system, but not experimental identification of a unique latent population. Reactor-specific acoustic characterization, independent bubble-population constraints and simultaneous multi-dosimeter measurements therefore provide a practical route for applying the shared-population projection to real sonochemical reactors.
+
+\section*{CRediT authorship contribution statement}
+
+Yirong Liu: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing--original draft, Writing--review and editing, Project administration, Funding acquisition. Tenghui Deng: Methodology, Formal analysis. Dongyan Liu: Writing--review and editing. Xiaonan Han: Writing--review and editing.
+
+\section*{Data and code availability}
+
+Source code and data are available at \url{https://github.com/ElaineLiuyr/USS.git}.
+
+\section*{Funding}
+
+This work was supported by the Postdoctoral Fund of Hebei Medical University [grant number 385803], the China Postdoctoral Science Foundation [grant number 2026M793172], the Postdoctoral Fund of Hebei Province [grant number B2025005020], the Health Commission of Hebei Province [grant number 20250177], and the Hebei Provincial Department of Science and Technology [grant number H2025206298].
+
+\bibliographystyle{elsarticle-num}
+\bibliography{../docs/references/references}
+
+\end{document}

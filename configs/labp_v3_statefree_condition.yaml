@@ -1,0 +1,78 @@
+run:
+  name: labp_v3_statefree_condition
+  seed: 20260716
+
+inputs:
+  macro_csv: data/virtual_worlds/population_prior_v3_statefree/macro_observables.csv
+
+outputs:
+  dataset_dir: data/virtual_worlds/labp_v3_statefree_condition
+  results_dir: results/labp/labp_v3_statefree_condition
+  model_dir: models/labp_mechanistic
+  figure: figures/draft/labp_v3_statefree_condition.png
+
+data:
+  log_epsilon: 1.0e-100
+  log_floor_mode: positive_min_fraction
+  positive_floor_fraction: 0.1
+  train_fraction: 0.70
+  val_fraction: 0.15
+  test_fraction: 0.15
+  split_strategy:
+    type: stratified_group_random
+    group_column: condition_id
+    strata_columns: [reactor_type, frequency_Hz]
+  factor_target_mode: none
+  fixed_response_reference_m3: 1.0e+12
+  observable_target_path: state_free_continuous_dimensionless_fields
+  observable_targets_use_state_probabilities: false
+  # Fixed quadrature geometry only: no state/radius-state generator table is
+  # read. radius_mass is a constant tensor-interface placeholder, not a label.
+  cell_topology: radius_only
+  neutral_radius_grid:
+    radius_bin_count: 12
+    radius_min_m: 1.0e-7
+    radius_max_m: 3.0e-5
+  state_order: [radius_mass]
+  observable_targets: [Y_SL, Y_OH, Y_H2O2, Y_KI]
+  categorical_features:
+    reactor_type: [uniform, standing_wave, horn_near_field]
+    nuclei_mode: [small_nuclei, resonant, broad_tail]
+  numeric_features:
+    - log10_frequency_Hz
+    - pressure_MPa
+    - log10_number_density_m3
+    - eta_ac
+    - attenuation_strength
+    - spatial_focus
+    - fragmentation_strength
+    - Pa_eff_mean_over_pressure
+    - Pa_eff_max_over_pressure
+
+model:
+  graph: dimensionless_population_integral
+  hidden_dims: [256, 256, 128]
+  dropout: 0.03
+  # 111,898 parameters for the nonlinear direct control versus 111,933 for
+  # the radius-only integral graph (0.031% difference).
+  direct_decoder_hidden_dims: [58]
+
+training:
+  device: auto
+  epochs: 1000
+  batch_size: 128
+  learning_rate: 6.0e-4
+  weight_decay: 1.0e-4
+  patience: 140
+  num_workers: 0
+  observable_path: integral
+  auxiliary_supervision: none
+  selection_metric: observable_mse
+  observable_loss_weight: 1.0
+  population_loss_weight: 0.0
+  radius_state_loss_weight: 0.0
+  radius_state_reverse_kl_weight: 0.0
+  cell_rate_loss_weight: 0.0
+  cell_gate_loss_weight: 0.0
+  gate_power: 0.0
+  gradient_clip_norm: 5.0

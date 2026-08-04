@@ -7,6 +7,14 @@ from .state_prior import (
     pi_phys_from_features,
     state_scores_from_features,
 )
+from .mechanical_state_prior import (
+    MECHANICAL_STATE_FEATURES,
+    MECHANICAL_STATE_NAMES,
+    MechanicalStatePriorParams,
+    append_mechanical_state_priors,
+    mechanical_state_scores,
+    pi_mech_from_features,
+)
 from .single_bubble_surrogate import (
     BinaryMLPClassifier,
     FourierFeatureMLPRegressor,
@@ -16,6 +24,8 @@ from .single_bubble_surrogate import (
     build_surrogate_model,
 )
 from .labp_closure import (
+    DimensionlessPopulationIntegralLABP,
+    DirectObservableDecoderLABP,
     LABPClosureArchitecture,
     LABPClosureMLP,
     LABPClosureRadiusMLP,
@@ -47,11 +57,15 @@ from .residual_correction import (
 
 __all__ = [
     "BinaryMLPClassifier",
+    "DimensionlessPopulationIntegralLABP",
+    "DirectObservableDecoderLABP",
     "FourierFeatureMLPRegressor",
     "LABPClosureArchitecture",
     "LABPClosureMLP",
     "LABPClosureRadiusMLP",
     "MLPRegressor",
+    "MECHANICAL_STATE_FEATURES",
+    "MECHANICAL_STATE_NAMES",
     "MixtureLogNormalConfig",
     "MixtureLogNormalPopulationHead",
     "MixtureOfExpertsRegressor",
@@ -62,10 +76,12 @@ __all__ = [
     "StateCorrectionConfig",
     "StateCorrectionHead",
     "StatePriorParams",
+    "MechanicalStatePriorParams",
     "ResidualCorrectionSpec",
     "SurrogateArchitecture",
     "TARGETS",
     "append_state_priors",
+    "append_mechanical_state_priors",
     "build_residual_model",
     "build_surrogate_model",
     "corrected_state_probabilities",
@@ -73,9 +89,11 @@ __all__ = [
     "mixture_lognormal_pdf_np",
     "mixture_lognormal_pdf_torch",
     "pi_phys_from_features",
+    "pi_mech_from_features",
     "population_state_fractions",
     "prepare_features",
     "state_scores_from_features",
+    "mechanical_state_scores",
     "target_frame",
     "valid_training_rows",
 ]

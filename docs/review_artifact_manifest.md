@@ -42,7 +42,7 @@ These paths are checked by `configs/reproduce_all.yaml`. They should be present 
 | virtual_worlds_v1 | `data/virtual_worlds/population_prior_v1_2k/macro_observables.csv` | Baseline population-prior virtual worlds | yes |
 | virtual_worlds_v2_corrected | `data/virtual_worlds/population_prior_v2_corrected/macro_observables.csv` | Reduced-chemistry corrected virtual worlds | yes |
 | labp_v1_radius_model | `models/labp_closure/labp_closure_v1_radius.pt` | Radius-binned LABP v1 checkpoint | no |
-| grouped_validation_summary | `results/labp/grouped_validation/grouped_validation_summary.csv` | Leave-frequency/reactor/nuclei summary | no |
+| grouped_holdout_summary | `results/labp/grouped_validation/grouped_validation_summary.csv` | Leave-frequency/reactor/nuclei out-of-prior summary | no |
 | major_revision_baselines | `results/ablations/major_revision_baselines/summary.csv` | Direct/scalar/radius-only baseline summary | no |
 | integrated_head_summary | `results/labp/labp_integrated_head_v1/comparison_to_joint_v1.csv` | Integrated-head prototype summary | no |
 | labp_v2_formal_model | `models/labp_closure/labp_closure_v2_formal.pt` | Corrected formal LABP v2 checkpoint | no |
@@ -58,7 +58,7 @@ Approximate local size by directory:
 | Directory | Size | Notes |
 |---|---:|---|
 | `data/single_bubble/` | 181 MB | Generated single-bubble datasets and surrogate splits |
-| `data/virtual_worlds/` | 280 MB | LABP and grouped-validation datasets |
+| `data/virtual_worlds/` | 280 MB | LABP and grouped-holdout datasets |
 | `models/` | 19 MB | Trained checkpoints and residual model |
 | `results/` | 138 MB | Diagnostics, summaries and panel data |
 | `figures/` | 22 MB | Manuscript and supplementary figures |

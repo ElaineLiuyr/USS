@@ -1,0 +1,4 @@
+split,state,diagnostic_role,fraction_mae,fraction_rmse,true_mean_fraction,true_p95_fraction,true_max_fraction,pred_mean_fraction
+train,radius_mass,factor_labels_absent,,,,,,
+val,radius_mass,factor_labels_absent,,,,,,
+test,radius_mass,factor_labels_absent,,,,,,
