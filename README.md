@@ -1,97 +1,90 @@
-# LABP sonochemical-dosimetry reproducibility package
+# Reviewer data and code package
 
-This repository supports the full-length manuscript:
+This repository accompanies the manuscript:
 
 **A latent active-bubble population framework for modeling non-equivalent sonochemical dosimetry signals**
 
-The manuscript presents a latent active-bubble population (LABP) framework in which an unobserved active-bubble population is coupled to observable-specific SL-, OH-, H$_2$O$_2$- and KI-like response kernels through the LABP population integral. A compact 12-cell LABP model provides the predictive implementation used for held-condition evaluation, and the direct network is its parameter-matched comparator.
+It provides the manuscript submitted for review, frozen simulation data, held-condition outputs, figure provenance, and executable reproducibility checks. The checks below use committed artifacts; model retraining and regeneration of the single-bubble simulations are not required.
 
-The evidence supports an inductive-bias comparison inside one explicitly population-additive simulation prior. It does not independently validate population additivity, identify a physical radius or state distribution, infer populations from measured dosimetry, or calibrate chemical yields.
+## Review package
 
-## Authoritative submission files
+| Item | File |
+|---|---|
+| Combined manuscript and Supplementary Information | [manuscript_short_with_supplement.pdf](manuscript_short/manuscript_short_with_supplement.pdf) |
+| Main manuscript | [manuscript_short.pdf](manuscript_short/manuscript_short.pdf) · [LaTeX source](manuscript_short/manuscript_short.tex) |
+| Supplementary Information | [supplementary_information.pdf](manuscript_short/supplementary_information.pdf) · [LaTeX source](manuscript_short/supplementary_information.tex) |
+| Figure provenance | [figure_manifest.json](results/figures/statefree_manuscript_suite/figure_manifest.json) |
+| Figure-derived values | [derived_statistics.json](results/figures/statefree_manuscript_suite/derived_statistics.json) |
+| Five-seed model comparison | [summary.md](results/labp/statefree_primary_comparison/summary.md) |
+| Claim–evidence verification record | [audit.md](results/claim_evidence_reconciliation/audit.md) |
 
-- Main source and PDF: `manuscript_short/manuscript_short.tex` and `manuscript_short/manuscript_short.pdf`
-- Supplementary source and PDF: `manuscript_short/supplementary_information.tex` and `manuscript_short/supplementary_information.pdf`
-- Combined review PDF: `manuscript_short/manuscript_short_with_supplement.pdf`
-- Highlights, cover letter and captions: `manuscript_short/highlights.txt`, `manuscript_short/cover_letter.tex` and `manuscript_short/figure_captions.txt`
-- Revision summary and claim boundary: `result.md`
-- Submission checklist: `manuscript_short/submission_checklist.md`
+## Quick verification
 
-Historical state-defined targets, 60-cell radius-state models, generator-factor supervision and the earlier benchmark-style figures are superseded and are not evidence for the current manuscript.
-
-## Environment
-
-Create and activate the recorded environment:
+Create the recorded software environment:
 
 ```bash
 conda env create -f environment.yml
 conda activate SNN
 ```
 
-## Corrected-path audits and tests
-
-Run the dimensional and graph-separation audits:
+Run the dimensional-consistency and target-separation checks:
 
 ```bash
 python scripts/audit_dimensionless_proxy_references.py
 python scripts/audit_statefree_target_separation.py
-python scripts/audit_pure_model_positioning.py
-python scripts/audit_claim_evidence_reconciliation.py
 ```
 
-Run the current test suite:
+Run the focused tests used for the submitted analysis:
 
 ```bash
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q --ignore=tests/test_supervision_pathway_factorial.py
-conda run -n SNN python -m unittest -v tests.test_supervision_pathway_factorial
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q \
+  tests/test_dimensionless_population_integral_model.py \
+  tests/test_dimensionless_proxies.py \
+  tests/test_energy_budget_units.py \
+  tests/test_generator_model_decoupling.py \
+  tests/test_statefree_target_separation_audit.py
 ```
 
-The authoritative audit outputs are under `results/proxy_normalization/`, `results/labp/statefree_primary_comparison/`, `results/claim_evidence_reconciliation/` and `results/simulation_prior_robustness/`.
+Expected result: both audits report `audit_pass: true`; the focused test suite reports `22 passed, 1 skipped`. The archived claim–evidence review records 16/16 checks as passed.
 
-## Rebuild manuscript figures and PDFs
+## Reproduce figures and PDFs
 
-Regenerate the six main figures and the supplementary integrity figure from recorded data:
+Regenerate the data-dependent panels for Figs. 2–6 and the supplementary distribution figure:
 
 ```bash
 python scripts/plot_statefree_manuscript_suite.py
 python scripts/plot_statefree_supplementary_audit.py
 ```
 
-Figure provenance, panel sources and derived statistics are recorded in:
+Generated figures are written to `manuscript_short/figures/`; their source files and derived panel values are recorded in `results/figures/statefree_manuscript_suite/`.
 
-```text
-results/figures/statefree_manuscript_suite/README.md
-results/figures/statefree_manuscript_suite/figure_manifest.json
-results/figures/statefree_manuscript_suite/derived_statistics.json
-```
-
-Compile the authoritative TeX sources and combine the PDFs:
+With a LaTeX installation available, rebuild the main manuscript, Supplementary Information, and combined review PDF:
 
 ```bash
 python scripts/build_supplement_pdf.py --current-tex --compile --combine
 ```
 
-## Primary artifacts
+## Evidence index
 
-- Single-bubble reference design: `data/single_bubble/dataset_v1_100k_low_fidelity.csv`
-- State-free virtual worlds: `data/virtual_worlds/population_prior_v3_statefree/`
-- Clean condition-grouped datasets: `data/virtual_worlds/labp_v3_statefree_condition*/`
-- Frozen single-bubble surrogate and reliability model: `models/single_bubble_surrogate/`
-- Five-seed compact LABP model and direct-network results: `results/labp/statefree_primary_comparison/`
-- Dimensionless proxy implementation: `src/chemistry/dimensionless_proxies.py`
-- State-free target boundary: `src/observables/state_free_targets.py`
-- Compact LABP model: `src/models/labp_closure.py`
+| Manuscript result | Archived data or result |
+|---|---|
+| Dimensionless response scores (Fig. 2) | [single-bubble response table](data/single_bubble/dataset_v1_100k_low_fidelity.csv) · [normalization audit](results/proxy_normalization/) |
+| Shared trends and signal non-equivalence (Fig. 3) | [macro_observables.csv](data/virtual_worlds/population_prior_v3_statefree/macro_observables.csv) |
+| Held-condition prediction (Fig. 4) | [five-seed LABP outputs](results/labp/) |
+| Architectural comparison (Fig. 5 and Table 3) | [statefree_primary_comparison](results/labp/statefree_primary_comparison/) |
+| Bubble-size contributions (Fig. 6) | [radius_observable_decomposition.csv](data/virtual_worlds/population_prior_v3_statefree/radius_observable_decomposition.csv) |
+| Supplementary response distributions (Fig. S1) | [macro_observables.csv](data/virtual_worlds/population_prior_v3_statefree/macro_observables.csv) |
 
-Large frozen artifacts may require Git LFS or a versioned release asset. Preserve the recorded relative paths and SHA-256 identities when packaging them.
+## Frozen datasets
 
-## Data and interpretation boundaries
+| Dataset | Records | Location |
+|---|---:|---|
+| Single-bubble response table | 100,000 | [`data/single_bubble/`](data/single_bubble/) |
+| Virtual-reactor observables | 2,160 | [`population_prior_v3_statefree/`](data/virtual_worlds/population_prior_v3_statefree/) |
+| Radius–observable decomposition | 25,920 | [`radius_observable_decomposition.csv`](data/virtual_worlds/population_prior_v3_statefree/radius_observable_decomposition.csv) |
+| Radius–state diagnostic decomposition | 129,600 | [`radius_state_decomposition.csv`](data/virtual_worlds/population_prior_v3_statefree/radius_state_decomposition.csv) |
+| Five held-condition data splits | 1,440 training, 360 validation, and 360 test cases per split | [`data/virtual_worlds/`](data/virtual_worlds/) |
 
-The SL-, OH-, H2O2- and KI-like outputs are dimensionless virtual scoring rules, not photon energy, molar concentrations or reaction rates. In the LABP framework, ``latent'' means that the population is not directly observed or uniquely identifiable from the macroscopic signals; it does not imply recovery of a physical bubble population. The 12 learned cells of the compact LABP model are computational integration coordinates and are not treated as an identified physical radius distribution. Generator-side radius accounting is descriptive and excluded from model supervision.
+All data in this repository are simulated. No human, animal, clinical, or personally identifiable data are included. Third-party publisher PDFs are not redistributed.
 
-Downloaded publisher PDFs are not redistributed. The repository contains citation metadata and derived analysis records; readers should obtain publications through the cited DOI or publisher.
-
-## Release actions still required
-
-Before journal submission, archive the exact revision, configurations, frozen checkpoints and generated data under a persistent version identifier or DOI. Confirm the code and data licenses, upload any large release assets, and replace the provisional data-availability wording in the manuscript with the final persistent link.
-
-Public repository: <https://github.com/ElaineLiuyr/USS.git>
+Repository: <https://github.com/ElaineLiuyr/USS>
